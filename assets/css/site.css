@@ -662,3 +662,9 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .duel .deal { margin: 6px 0 0; font-size: 0.78rem; color: var(--text-2); line-height: 1.35; }
 .duel .deal b { color: var(--text); letter-spacing: 0.02em; }
 .kind .tm { margin-top: 6px; font-size: 0.72rem; color: var(--text-2); }
+/* TestFlight public beta (30 Nov 2026) */
+.tf-steps { margin: 22px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 17px; }
+.tf-steps a { color: var(--lime); }
+.tf-cta { margin: 26px 0 0; }
+.btn.big { font-size: 19px; padding: 18px 28px; }
+.form-h { margin: 0 0 14px; font-size: 20px; }
