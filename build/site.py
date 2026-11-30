@@ -16,7 +16,7 @@ import guide, tyres_data  # noqa: E402
 VERSION = "20261130"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 FOOT = [
-    ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Get the beta", "https://testflight.apple.com/join/Esu2ZPYF")]),
+    ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Join the waitlist", "/#test")]),
     ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996")]),
@@ -110,7 +110,7 @@ def home():
   <div class="pitch">
     <p class="tagline">Telemetry, redefined.</p>
     <p class="lede">Lap times, sectors, engine data and video for every lap. On iPhone.</p>
-    <div class="cta"><a class="btn primary" href="https://testflight.apple.com/join/Esu2ZPYF">Get the beta</a><a class="btn" href="#app">See the app</a></div>
+    <div class="cta"><a class="btn primary" href="#test">Join the waitlist</a><a class="btn" href="#app">See the app</a></div>
   </div>
 </div></section>"""
 
@@ -154,11 +154,10 @@ def home():
     form = part("tester_form").replace('class="tester-form"', 'class="tester-form form"')
     join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
   <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">The Tracky beta is open. Install it on your iPhone through Apple's TestFlight, free while it is in testing.</p>
-    <ol class="tf-steps"><li>Get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store.</li><li>Tap <b>Join the beta</b> below on your iPhone.</li><li>Tap <b>Install</b>. Tracky is on your home screen.</li></ol>
-    <p class="tf-cta"><a class="btn primary big" href="https://testflight.apple.com/join/Esu2ZPYF">Join the beta on TestFlight</a></p>
+    <p class="lede">The Tracky beta is free on iPhone. We let testers in in batches: join the waitlist and we'll email your invite within 24 hours.</p>
+    <ol class="tf-steps"><li>Join the waitlist here.</li><li>Check your inbox: you're on the list.</li><li>Within 24 hours, your invite to install Tracky through Apple's TestFlight.</li></ol>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
-  <div><h3 class="form-h">Want updates by email too?</h3>
+  <div><h3 class="form-h">Join the waitlist</h3>
   {form}</div>
 </div></section>"""
 
