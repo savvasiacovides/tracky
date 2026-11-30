@@ -110,7 +110,7 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 
 /* ---------- Footer ---------- */
 .foot { background: var(--tarmac); color: var(--on-dark-2); padding: 64px 0 40px; margin-top: 0; font-size: 15px; }
-.foot .grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.foot .grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .foot .mark { color: var(--on-dark); }
 .foot h2 { font-size: 16px; font-stretch: 100%; font-weight: 650; color: var(--on-dark); margin: 0 0 12px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -662,3 +662,12 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .duel .deal { margin: 6px 0 0; font-size: 0.78rem; color: var(--text-2); line-height: 1.35; }
 .duel .deal b { color: var(--text); letter-spacing: 0.02em; }
 .kind .tm { margin-top: 6px; font-size: 0.72rem; color: var(--text-2); }
+/* TestFlight public beta (30 Nov 2026) */
+.tf-steps { margin: 22px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 17px; }
+.tf-steps a { color: var(--lime); }
+.tf-cta { margin: 26px 0 0; }
+.btn.big { font-size: 19px; padding: 18px 28px; }
+.form-h { margin: 0 0 14px; font-size: 20px; }
+.tester-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .tester-form .pair { grid-template-columns: 1fr; } }
+.tester-form .btn.big { width: 100%; }

@@ -198,59 +198,62 @@
   next.addEventListener("click", function () { by(1); });
 })();
 
-// Testers: the form adds one request to the tester list (insert only; nobody can read the list
-// through the website). A repeat of the same email counts as already on the list.
+// Waitlist: the form adds one request to the tester list (insert only; nobody can read the list
+// through the website). The server emails "You're on the waitlist" at once and the invite 24 hours later.
+// A repeat of the same email counts as already on the list.
 (function () {
   var form = document.querySelector(".tester-form");
   if (!form) return;
   var status = form.querySelector(".form-status"), button = form.querySelector("button[type=submit]");
   function say(text, kind) { status.textContent = text; status.className = "form-status" + (kind ? " " + kind : ""); }
-  // Cars and circuits: up to five rows each, added with "+ Add a car" / "+ Add a circuit".
-  var groups = Array.prototype.map.call(form.querySelectorAll("[data-multi]"), function (box) {
-    var kind = box.getAttribute("data-multi"), max = Number(box.getAttribute("data-max")) || 5, one = box.getAttribute("data-one");
-    var list = box.querySelector(".rows"), add = box.querySelector(".add-row"), tpl = document.getElementById("row-" + kind), n = 0;
-    function sync() { add.hidden = list.children.length >= max; add.textContent = list.children.length ? "+ Add another " + one : "+ Add a " + one; }
-    function addRow(focus) {
-      if (list.children.length >= max) return;
-      var li = tpl.content.firstElementChild.cloneNode(true), id = kind + "-" + (n++);
-      li.querySelectorAll("input[type=radio]").forEach(function (r) { r.name = id; });
-      li.querySelector(".del").addEventListener("click", function () {
-        if (list.children.length > 1) li.remove(); else li.querySelectorAll("input[type=text], input:not([type])").forEach(function (i) { i.value = ""; });
-        sync(); add.focus();
-      });
-      list.appendChild(li); sync();
-      if (focus) li.querySelector("input").focus();
-    }
-    add.addEventListener("click", function () { addRow(true); });
-    function reset() { list.textContent = ""; addRow(false); }
-    reset();
-    return { kind: kind, reset: reset, rows: function () { return Array.prototype.slice.call(list.children); } };
+  function bad(text, field) { say(text, "bad"); if (field) field.focus(); }
+  // Date of birth is typed dd/mm/yyyy (slashes added while typing) and stored as yyyy-mm-dd.
+  form.born.addEventListener("input", function (ev) {
+    if (ev.inputType && ev.inputType.indexOf("delete") === 0) return;
+    var d = this.value.replace(/\D/g, "").slice(0, 8);
+    this.value = d.length > 4 ? d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4) : d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
   });
-  function resetCars() { groups.forEach(function (g) { g.reset(); }); }
-  function rowsOf(kind) { var g = groups.filter(function (x) { return x.kind === kind; })[0]; return g ? g.rows() : []; }
+  function isoBirthDate(t) {
+    var m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(String(t || "").trim());
+    if (!m) return null;
+    var d = +m[1], mo = +m[2], y = +m[3], when = new Date(Date.UTC(y, mo - 1, d));
+    if (y < 1900 || when > new Date() || when.getUTCFullYear() !== y || when.getUTCMonth() !== mo - 1 || when.getUTCDate() !== d) return null;
+    return y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+  function ageOn(iso) {
+    var p = iso.split("-").map(Number), now = new Date();
+    return now.getFullYear() - p[0] - ((now.getMonth() + 1 < p[1] || (now.getMonth() + 1 === p[1] && now.getDate() < p[2])) ? 1 : 0);
+  }
+  // Phone: digits with an optional leading +, spaces, dashes and brackets allowed while typing.
+  function cleanPhone(t) {
+    var s = String(t || "").trim(), plus = s.charAt(0) === "+";
+    var digits = s.replace(/\D/g, "");
+    if (s.slice(0, 2) === "00") { plus = true; digits = digits.slice(2); }
+    return digits.length >= 7 && digits.length <= 15 ? (plus ? "+" : "") + digits : null;
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var email = form.email.value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say("Enter your email address.", "bad"); form.email.focus(); return; }
-    if (!form.consent.checked) { say("Tick the box so we can email you about testing.", "bad"); form.consent.focus(); return; }
+    var first = form.first.value.trim(), last = form.last.value.trim(), email = form.email.value.trim().toLowerCase();
+    if (!first) return bad("Enter your first name.", form.first);
+    if (!last) return bad("Enter your surname.", form.last);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("Enter your email address.", form.email);
+    var phone = cleanPhone(form.phone.value);
+    if (!phone) return bad("Enter your phone number, with the country code (for example +357).", form.phone);
+    var born = isoBirthDate(form.born.value);
+    if (!born) return bad("Enter your date of birth as dd/mm/yyyy.", form.born);
+    if (ageOn(born) < 16) return bad("Tracky is for drivers aged 16 and over.", form.born);
+    if (!form.consent.checked) return bad("Tick the box so we can email you your invite.", form.consent);
     var cfg = window.TRACKY_ACCOUNTS;
-    if (!cfg) { say("This form isn't available right now. Write to info@trackyapp.eu instead.", "bad"); return; }
-    var gear = Array.prototype.map.call(form.querySelectorAll("input[name=gear]:checked"), function (c) { return c.value; });
-    var cars = rowsOf("cars").map(function (row) {
-      var on = row.querySelector("input[type=radio]:checked");
-      return { name: row.querySelector("input[name=car]").value.trim(), use: on ? on.value : "race" };
-    }).filter(function (c) { return c.name; }).slice(0, 5);
-    var tracks = rowsOf("tracks").map(function (row) { return row.querySelector("input[name=track]").value.trim(); })
-      .filter(Boolean).slice(0, 5);
+    if (!cfg) return bad("This form isn't available right now. Write to info@trackyapp.eu instead.");
     button.disabled = true; say("Sending…");
     fetch(cfg.url + "/rest/v1/tester_requests", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key, Prefer: "return=minimal" },
-      body: JSON.stringify({ email: email, iphone: form.iphone.value || null, gear: gear, cars: cars,
-        tracks: tracks, frequency: form.frequency.value || null, note: form.note.value.trim() || null, consent: true })
+      body: JSON.stringify({ first_name: first.slice(0, 60), last_name: last.slice(0, 60), email: email, phone: phone,
+        birth_date: born, source: (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || null, consent: true })
     }).then(function (r) {
-      if (r.ok || r.status === 409) { form.reset(); resetCars(); say(r.status === 409 ? "You're already on the list. We'll be in touch." : "Thanks. You're on the tester list: check your inbox for our email.", "ok"); }
+      if (r.ok || r.status === 409) { form.reset(); say(r.status === 409 ? "You're already on the waitlist. Your invite is on its way." : "You're on the waitlist. Check your inbox: your invite follows within 24 hours.", "ok"); }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
       .then(function () { button.disabled = false; });

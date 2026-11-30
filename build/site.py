@@ -13,12 +13,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261127"  # bump to refresh cached CSS and JS
+VERSION = "20261130"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 FOOT = [
-    ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Join the test", "/#join")]),
+    ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Join the waitlist", "/#test")]),
     ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
+    ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996")]),
 ]
 e = html.escape
 
@@ -109,7 +110,7 @@ def home():
   <div class="pitch">
     <p class="tagline">Telemetry, redefined.</p>
     <p class="lede">Lap times, sectors, engine data and video for every lap. On iPhone.</p>
-    <div class="cta"><a class="btn primary" href="#join">Become a tester</a><a class="btn" href="#app">See the app</a></div>
+    <div class="cta"><a class="btn primary" href="#test">Join the waitlist</a><a class="btn" href="#app">See the app</a></div>
   </div>
 </div></section>"""
 
@@ -153,9 +154,11 @@ def home():
     form = part("tester_form").replace('class="tester-form"', 'class="tester-form form"')
     join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
   <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">Testers get each new build through Apple's TestFlight app and tell us how it does at the track.</p>
+    <p class="lede">The Tracky beta is free on iPhone. We let testers in in batches: join the waitlist and we'll email your invite within 24 hours.</p>
+    <ol class="tf-steps"><li>Join the waitlist here.</li><li>Check your inbox: you're on the list.</li><li>Within 24 hours, your invite to install Tracky through Apple's TestFlight.</li></ol>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
-  {form}
+  <div><h3 class="form-h">Join the waitlist</h3>
+  {form}</div>
 </div></section>"""
 
     body = hero + app + looks + plans + gear + circuits + join + part("lap_data")
