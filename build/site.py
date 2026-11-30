@@ -53,6 +53,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 {sheets}{head_extra}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "e4aba04328e44c40b4e5ca9dd2594708"}}'></script>
 </head>
 <body class="{'dark' if dark else 'light'} page-{key}">
 <a class="skip" href="#main">Skip to content</a>
