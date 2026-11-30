@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://xswidfhggjivmahccxef.supabase.co; form-action 'none'; base-uri 'none'">
+<title>Tracky admin</title>
+<link rel="icon" href="/assets/icon-96.png">
+<link rel="stylesheet" href="/admin/admin.css?v=20261130">
+</head>
+<body>
+<!-- Tracky admin dashboard (Engineering, 30 November 2026). Holds no data: everything comes from the
+     database function admin_dashboard(), which answers only admins who signed in with password AND
+     authenticator code. Only this page's own script runs (Content-Security-Policy above). -->
+<header class="top">
+  <div class="brand"><img src="/assets/icon-96.png" alt="" width="28" height="28"> Tracky admin</div>
+  <div class="who" id="who" hidden><span id="who-name"></span>
+    <select id="days" aria-label="Period"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="365">1 year</option></select>
+    <button type="button" id="refresh">Refresh</button><button type="button" id="signout" class="quiet">Sign out</button></div>
+</header>
+
+<main>
+  <section id="signin" class="card narrow" hidden>
+    <h1>Sign in</h1>
+    <p class="note">Admins only. Your password, then the code from your authenticator app.</p>
+    <form id="signin-form" novalidate>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Continue</button>
+      <p class="status" id="signin-status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="enrol" class="card narrow" hidden>
+    <h1>Set up two-step sign-in</h1>
+    <p class="note">Once only. Scan this with an authenticator app (Google Authenticator, 1Password, Apple Passwords), then type the 6-digit code it shows.</p>
+    <img id="enrol-qr" alt="QR code for your authenticator app" width="200" height="200">
+    <p class="note">Can't scan? Enter this key: <code id="enrol-secret"></code></p>
+    <form id="enrol-form" novalidate>
+      <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button type="submit">Confirm</button>
+      <p class="status" id="enrol-status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="code" class="card narrow" hidden>
+    <h1>Authenticator code</h1>
+    <p class="note">The 6-digit code from your authenticator app.</p>
+    <form id="code-form" novalidate>
+      <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button type="submit">Continue</button>
+      <p class="status" id="code-status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <p class="stamp" id="stamp"></p>
+
+    <h2>Testers</h2>
+    <div class="tiles" id="t-funnel"></div>
+    <div class="grid2"><div class="card"><h3>Sign-ups a day</h3><div class="chart" id="c-signups"></div></div>
+      <div class="card"><h3>Where they came from</h3><table id="tb-sources"></table></div></div>
+    <div class="card"><h3>Waitlist</h3><div class="scroll"><table id="tb-people"></table></div></div>
+
+    <h2>Accounts and use</h2>
+    <div class="tiles" id="t-accounts"></div>
+    <div class="grid2"><div class="card"><h3>New accounts a day</h3><div class="chart" id="c-accounts"></div></div>
+      <div class="card"><h3>Drivers using Tracky a day <span class="hint">(those who allowed usage statistics)</span></h3><div class="chart" id="c-usage"></div></div></div>
+    <div class="grid2"><div class="card"><h3>Time by place</h3><table id="tb-places"></table></div>
+      <div class="card"><h3>Features used</h3><table id="tb-features"></table></div></div>
+    <div class="card"><h3>Newest accounts</h3><div class="scroll"><table id="tb-accounts"></table></div></div>
+
+    <h2>App health</h2>
+    <div class="tiles" id="t-health"></div>
+    <div class="grid2"><div class="card"><h3>Installs reporting a day</h3><div class="chart" id="c-installs"></div></div>
+      <div class="card"><h3>Builds</h3><table id="tb-builds"></table></div></div>
+    <div class="grid2"><div class="card"><h3>Problems</h3><div class="scroll"><table id="tb-problems"></table></div></div>
+      <div class="card"><h3>Phones</h3><table id="tb-phones"></table></div></div>
+
+    <h2>Paddock</h2>
+    <div class="tiles" id="t-paddock"></div>
+    <div class="card"><h3>Posts, stories and messages a day</h3><div class="chart" id="c-paddock"></div></div>
+  </section>
+
+  <p class="status page" id="page-status" role="status"></p>
+</main>
+<script src="/account/config.js?v=20261130"></script>
+<script src="/admin/admin.js?v=20261130"></script>
+</body>
+</html>
