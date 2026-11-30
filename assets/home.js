@@ -199,7 +199,7 @@
 })();
 
 // Waitlist: the form adds one request to the tester list (insert only; nobody can read the list
-// through the website). The server emails "You're on the waitlist" at once and the invite 24 hours later.
+// through the website). The server emails the invite with the TestFlight link at once.
 // A repeat of the same email counts as already on the list.
 (function () {
   var form = document.querySelector(".tester-form");
@@ -253,7 +253,7 @@
       body: JSON.stringify({ first_name: first.slice(0, 60), last_name: last.slice(0, 60), email: email, phone: phone,
         birth_date: born, source: (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || null, consent: true })
     }).then(function (r) {
-      if (r.ok || r.status === 409) { form.reset(); say(r.status === 409 ? "You're already on the waitlist. Your invite is on its way." : "You're on the waitlist. Check your inbox: your invite follows within 24 hours.", "ok"); }
+      if (r.ok || r.status === 409) { form.reset(); say(r.status === 409 ? "You're already on the waitlist. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.", "ok"); }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
       .then(function () { button.disabled = false; });

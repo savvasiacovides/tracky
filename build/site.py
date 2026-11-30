@@ -154,8 +154,8 @@ def home():
     form = part("tester_form").replace('class="tester-form"', 'class="tester-form form"')
     join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
   <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">The Tracky beta is free on iPhone. We let testers in in batches: join the waitlist and we'll email your invite within 24 hours.</p>
-    <ol class="tf-steps"><li>Join the waitlist here.</li><li>Check your inbox: you're on the list.</li><li>Within 24 hours, your invite to install Tracky through Apple's TestFlight.</li></ol>
+    <p class="lede">The Tracky beta is free on iPhone. Join the waitlist and we'll email you the install link straight away.</p>
+    <ol class="tf-steps"><li>Join the waitlist here.</li><li>Open our email: it has your link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
   <div><h3 class="form-h">Join the waitlist</h3>
   {form}</div>
