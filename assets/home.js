@@ -253,7 +253,7 @@
       body: JSON.stringify({ first_name: first.slice(0, 60), last_name: last.slice(0, 60), email: email, phone: phone,
         birth_date: born, source: (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || null, consent: true })
     }).then(function (r) {
-      if (r.ok || r.status === 409) { form.reset(); say(r.status === 409 ? "You're already on the waitlist. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.", "ok"); }
+      if (r.ok || r.status === 409) { form.reset(); say((r.status === 409 ? "You're already on the waitlist. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok"); }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
       .then(function () { button.disabled = false; });

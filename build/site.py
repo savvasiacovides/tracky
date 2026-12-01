@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261130"  # bump to refresh cached CSS and JS
+VERSION = "20261201"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Join the waitlist", "/#test")]),
