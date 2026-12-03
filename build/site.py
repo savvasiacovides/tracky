@@ -267,8 +267,13 @@ def support():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 23 November 2026, version 2.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 3 December 2026, version 3.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
+
+
+def delete_account():
+    prose_page("delete-account", "delete_body", "Delete your Tracky account", "How to delete your account and its data, with or without the app.",
+               "Tracky – Delete your account", "Delete your Tracky: Track Day Coach account and its data: on the web, by email or in the app. What is deleted and what is kept.")
 
 
 # ---------------------------------------------------------------- Account
@@ -280,4 +285,4 @@ def account():
 
 
 if __name__ == "__main__":
-    home(); gear(); tyres(); support(); privacy(); account()
+    home(); gear(); tyres(); support(); privacy(); delete_account(); account()
