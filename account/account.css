@@ -256,3 +256,37 @@ dialog.people::backdrop { background: rgba(0,0,0,.6); }
 .inline-form .btn { min-height: 36px; }
 .dform label.keep { display: flex; align-items: center; gap: 10px; font-weight: 500; }
 .dform label.keep input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, #c6f432); }
+
+/* ---------- Graphs (8 Dec 2026): a session's laps along the track, the map and the charts moving together ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.add-session { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 8px; }
+.add-session .btn { cursor: pointer; }
+.add-session .btn:focus-within { outline: 3px solid var(--lime); outline-offset: 2px; }
+.tv { margin-top: 40px; }
+.tv h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 8px; }
+.tv .btn { margin-top: 12px; }
+.tv-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 8px 0 4px; }
+.tv-pick { display: grid; gap: 4px; font-size: 13px; color: var(--on-dark-2); font-weight: 600; }
+.tv-pick span::before { content: ""; display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin: 0 6px 3px 0; vertical-align: middle; }
+.tv-pick.mine span::before { background: var(--lime); }
+.tv-pick.ref span::before { background: #ff5fa2; }
+.tv-pick select { font: 500 15px "Archivo", sans-serif; color: var(--on-dark); background: var(--tarmac-2); border: 1.5px solid var(--tarmac-3); border-radius: 6px; min-height: 42px; padding: 0 10px; max-width: 320px; color-scheme: dark; }
+.tv-bar .btn.small { min-height: 42px; padding: 0 14px; margin: 0; }
+.tv-chans { position: relative; }
+.tv-chans summary { cursor: pointer; list-style: none; min-height: 42px; display: inline-flex; align-items: center; padding: 0 14px; border: 1.5px solid var(--tarmac-3); border-radius: 6px; font-weight: 600; }
+.tv-chans summary::-webkit-details-marker { display: none; }
+.tv-chan-list { position: absolute; z-index: 5; top: 48px; left: 0; display: grid; gap: 8px; padding: 14px 16px; background: var(--tarmac-2); border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.5); min-width: 220px; }
+.tv-chan-list label { display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
+.tv-status:empty { display: none; }
+.tv-stage { display: grid; grid-template-columns: minmax(260px, 4fr) minmax(0, 8fr); gap: 16px; margin-top: 12px; align-items: start; }
+.tv-map { position: sticky; top: 80px; background: var(--tarmac-2); border-radius: 10px; padding: 8px; }
+.tv-map canvas { display: block; width: 100%; aspect-ratio: 1 / 1; touch-action: none; }
+.tv-read { font-size: 13px; color: var(--on-dark-2); padding: 4px 6px 2px; font-variant-numeric: tabular-nums; }
+.tv-charts { display: grid; gap: 6px; }
+.tv-row { background: var(--tarmac-2); border-radius: 8px; padding: 8px 10px 6px; }
+.tv-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; }
+.tv-row-head b { font-weight: 650; }
+.tv-val { font-variant-numeric: tabular-nums; color: var(--on-dark-2); }
+.tv-val.ahead { color: #4cd964; } .tv-val.behind { color: #ff6961; }
+.tv-chart { display: block; width: 100%; height: 96px; touch-action: pan-y; cursor: crosshair; }
+@media (max-width: 860px) { .tv-stage { grid-template-columns: 1fr; } .tv-map { position: static; } .tv-map canvas { aspect-ratio: 4 / 3; } }

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261208d"  # bump to refresh cached CSS and JS
+VERSION = "20261208e"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Join the beta", "/#join")
@@ -311,7 +311,7 @@ def privacy():
 def account():
     body = part("account_body")
     write("account/index.html", shell("account", "Tracky – Your account", "Your Tracky account on the web: your profile, sessions, best laps, what you share, your cars and your choices.",
-                                      "/account/", body, css=("/account/account.css",), js=("/account/config.js", "/account/tracky-file.js", "/account/account.js"), dark=True))
+                                      "/account/", body, css=("/account/account.css",), js=("/account/config.js", "/account/tracky-file.js", "/account/telemetry.js", "/account/account.js"), dark=True))
 
 
 def account_delete():
