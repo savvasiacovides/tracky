@@ -583,10 +583,11 @@
     if (src.length) t.appendChild(el("p", "hint", "Recorded with " + src.join(" and ") + "."));
     head.appendChild(t);
     box.appendChild(head);
-    if (s.notes) box.appendChild(el("p", "notes", s.notes));
-    box.appendChild(lapTable(s));
+    // Graphs right under the header (owner, 8 December 2026: no scrolling down to a button), then the laps.
     var f = data.files.find(function (x) { return x.name === s.file; });
     if (f) box.appendChild(graphs(s, function () { return media(f.media_key); }));
+    if (s.notes) box.appendChild(el("p", "notes", s.notes));
+    box.appendChild(lapTable(s));
   }
 
   // The session's charts and map, opened on request (the whole file is downloaded: a few MB to tens of MB).
@@ -595,6 +596,9 @@
     var go = el("button", "btn primary", "Open the graphs" + (s.bytes ? " (" + (s.bytes / 1048576).toFixed(1) + " MB)" : "")); go.type = "button";
     var note = el("p", "hint", "Every lap along the track with speed, revs, pedals and g, compared with another lap. Opens here in your browser.");
     sec.appendChild(note); sec.appendChild(go);
+    // On a computer the graphs open by themselves when the file is not too large; on a phone (mobile data) on request.
+    var auto = window.matchMedia && window.matchMedia("(min-width: 900px)").matches && (!s.bytes || s.bytes <= 25 * 1048576);
+    if (auto) setTimeout(function () { if (!go.disabled && go.isConnected) go.click(); }, 0);
     go.addEventListener("click", async function () {
       go.disabled = true; go.textContent = "Opening…";
       try {

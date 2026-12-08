@@ -262,7 +262,7 @@ dialog.people::backdrop { background: rgba(0,0,0,.6); }
 .add-session { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 8px; }
 .add-session .btn { cursor: pointer; }
 .add-session .btn:focus-within { outline: 3px solid var(--lime); outline-offset: 2px; }
-.tv { margin-top: 40px; }
+.tv { margin-top: 28px; }
 .tv h2 { font-size: clamp(26px, 3vw, 36px); margin: 0 0 8px; }
 .tv .btn { margin-top: 12px; }
 .tv-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 8px 0 4px; }
