@@ -915,8 +915,18 @@
   async function setPassword(ev) {
     ev.preventDefault(); var f = ev.target;
     if (f.password.value.length < SHORTEST_PASSWORD) return say("Please use at least " + SHORTEST_PASSWORD + " characters.", true);
+    if (f.password2 && f.password.value !== f.password2.value) return say("The two passwords don't match. Type the same new password twice.", true);
     busy(f, true);
-    try { await call("auth/v1/user", { method: "PUT", auth: true, body: { password: f.password.value } }); f.reset(); say("Your new password is saved."); if (ev.target.id === "set-password") show(); }
+    try {
+      await call("auth/v1/user", { method: "PUT", auth: true, body: { password: f.password.value } });
+      f.reset();
+      // Owner, 8 December 2026: a changed password signs the account out everywhere (the phones too, within the hour),
+      // and here at once, so the new one is used to sign in again.
+      try { await call("auth/v1/logout", { method: "POST", auth: true, query: { scope: "global" } }); } catch (e2) {}
+      save(null); history.replaceState(null, "", HERE);
+      say("Your new password is saved. Sign in again with it, here and on your phones.");
+      show();
+    }
     catch (e) { say(e.message, true); }
     busy(f, false);
   }

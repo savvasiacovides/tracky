@@ -39,6 +39,7 @@
   <div class="out-card">
     <form id="set-password" class="dform" novalidate>
       <label>New password <span class="hint">At least 12 characters</span><input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+      <label>Repeat the new password<input name="password2" type="password" autocomplete="new-password" minlength="12" required></label>
       <button class="btn primary" type="submit">Save password</button>
     </form>
   </div>
@@ -150,6 +151,7 @@
       </form>
       <form id="change-password" class="block inline-form">
         <label class="grow">New password <span class="hint">At least 12 characters</span><input name="password" type="password" autocomplete="new-password" minlength="12"></label>
+        <label class="grow">Repeat it<input name="password2" type="password" autocomplete="new-password" minlength="12"></label>
         <button class="btn" type="submit">Change password</button>
       </form>
       <div class="block danger">
