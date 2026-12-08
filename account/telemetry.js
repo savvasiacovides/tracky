@@ -214,11 +214,38 @@
         var val = el("span", "tv-val"); head.appendChild(val);
         r.appendChild(head);
         var cv = canvas("tv-chart"); r.appendChild(cv);
+        var hgt = heights[c.key]; if (hgt) cv.style.height = hgt + "px";
+        r.appendChild(grip(cv, c.key));
         charts.appendChild(r);
         rows.push({ c: c, cv: cv, val: val });
         hook(cv);
       });
     }
+    // Each chart's height, chosen by dragging the bar under it, kept in this browser per chart (as the
+    // app keeps chart sizes, owner 8 December 2026). Double-click the bar for the normal height.
+    var heights = {};
+    try { heights = JSON.parse(localStorage.getItem("tracky.chartHeights")) || {}; } catch (e) {}
+    function keepHeights() { try { localStorage.setItem("tracky.chartHeights", JSON.stringify(heights)); } catch (e) {} }
+    function grip(target, key, min, max) {
+      var g = el("div", "tv-grip"); g.setAttribute("role", "separator"); g.setAttribute("aria-label", "Drag to change the height");
+      g.tabIndex = 0;
+      var start = null;
+      function set(h) {
+        h = Math.round(Math.min(max || 420, Math.max(min || 56, h)));
+        target.style.height = h + "px"; heights[key] = h; draw();
+      }
+      g.addEventListener("pointerdown", function (e) { start = { y: e.clientY, h: target.getBoundingClientRect().height }; g.setPointerCapture(e.pointerId); e.preventDefault(); });
+      g.addEventListener("pointermove", function (e) { if (start) set(start.h + e.clientY - start.y); });
+      function end() { if (start) { start = null; keepHeights(); } }
+      g.addEventListener("pointerup", end); g.addEventListener("pointercancel", end);
+      g.addEventListener("dblclick", function () { delete heights[key]; target.style.height = ""; keepHeights(); draw(); });
+      g.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault(); set(target.getBoundingClientRect().height + (e.key === "ArrowDown" ? 16 : -16)); keepHeights();
+      });
+      return g;
+    }
+
     function drawChans() {
       chanList.textContent = "";
       chans.forEach(function (c) {
@@ -367,6 +394,12 @@
       state.from = 0; state.to = 1; state.pos = 0;
       project(); drawChans(); buildRows(); draw();
     }
+    // The map's height too (its width follows the page).
+    if (heights.__map) { map.style.aspectRatio = "auto"; map.style.height = heights.__map + "px"; }
+    var mapGrip = grip(map, "__map", 160, 900);
+    mapGrip.addEventListener("pointerdown", function () { map.style.aspectRatio = "auto"; });
+    mapGrip.addEventListener("dblclick", function () { map.style.aspectRatio = ""; });
+    mapWrap.insertBefore(mapGrip, read);
     lapSel.addEventListener("change", choose);
     refSel.addEventListener("change", choose);
     lapSel.value = "lap:" + best.number;
