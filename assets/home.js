@@ -201,11 +201,11 @@
 // Beta sign-up: the form adds one request to the tester list (insert only; nobody can read the list
 // through the website). The server emails the invite with the TestFlight link at once.
 // A repeat of the same email counts as already on the list.
-// Platform (8 December 2026): public.tester_requests has no column for it yet, and the server emails
-// every new row the TestFlight link. So an Android sign-up is not sent until the column exists and
-// the email knows Android; then set PLATFORM_COLUMN to true and "platform" goes into the insert.
+// Platform (8 December 2026): "platform" goes into the insert (column added by RUN ME 46). The server sends an
+// Android sign-up "you're on the list" until Google has approved open testing, then the Google Play link.
+// PLATFORM_COLUMN false would close Android sign-ups again (shows the "email us" note instead).
 (function () {
-  var PLATFORM_COLUMN = false;
+  var PLATFORM_COLUMN = true;
   var form = document.querySelector(".tester-form");
   if (!form) return;
   var status = form.querySelector(".form-status"), button = form.querySelector("button[type=submit]");
@@ -301,7 +301,12 @@
       headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key, Prefer: "return=minimal" },
       body: JSON.stringify(row)
     }).then(function (r) {
-      if (r.ok || r.status === 409) { form.reset(); showPlatform(); say((r.status === 409 ? "You're already signed up. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok"); }
+      if (r.ok || r.status === 409) {
+        form.reset(); choose(which);
+        say((r.status === 409 ? "You're already signed up. Check your inbox." : which === "android"
+          ? "You're in. Check your inbox: we'll email you the Google Play link as soon as Tracky for Android opens for testing."
+          : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok");
+      }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
       .then(function () { button.disabled = false; });
