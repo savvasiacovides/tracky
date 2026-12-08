@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261208h"  # bump to refresh cached CSS and JS
+VERSION = "20261208i"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Join the beta", "/#join")
