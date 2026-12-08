@@ -254,3 +254,5 @@ dialog.people::backdrop { background: rgba(0,0,0,.6); }
 /* Shorter fields, as on the rest of the site (owner 25 Nov) */
 .acc input:not([type=checkbox]):not([type=radio]), .acc select { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 16px; }
 .inline-form .btn { min-height: 36px; }
+.dform label.keep { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.dform label.keep input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, #c6f432); }
