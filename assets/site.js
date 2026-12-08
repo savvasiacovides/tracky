@@ -11,6 +11,11 @@
     menu.setAttribute("aria-expanded", String(open));
     menu.textContent = open ? "Close" : "Menu";
   });
+  // A link to a place on this page (Join the beta, Features on the home page) closes the menu.
+  head.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".mainnav a");
+    if (a && menu && head.classList.contains("open") && a.pathname === location.pathname && a.hash) menu.click();
+  });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && head.classList.contains("open")) { menu.click(); menu.focus(); }
   });

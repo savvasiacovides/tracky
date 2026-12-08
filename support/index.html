@@ -14,39 +14,43 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/screens.css?v=20261201"><link rel="stylesheet" href="/assets/css/site.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261208"><link rel="stylesheet" href="/assets/css/site.css?v=20261208">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
 </head>
 <body class="light page-support">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
-  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/" aria-current="page">Support</a></li></ul></nav>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/" aria-current="page">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Join the beta</a></li></ul></nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
   <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
 </div></header>
 <main id="main">
 <div class="wrap page-head"><h1>Support</h1><p class="lede">Answers to common questions. If yours isn't here, write to us.</p></div>
 <div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#getting-tracky">Getting Tracky</a></li><li><a href="#lap-timing">Lap timing</a></li><li><a href="#devices">Devices</a></li><li><a href="#video">Video</a></li><li><a href="#your-account-and-data">Your account and data</a></li><li><a href="#contact">Contact</a></li></ul></aside><article class="prose">
-<div class="contact-card"><a href="mailto:support@trackyapp.eu">support@trackyapp.eu</a><p>Tell us your iPhone model, the Tracky version (Settings › Try Tracky) and, for a device problem, its make and model. We answer within two working days.</p></div>
+<div class="contact-card"><a href="mailto:support@trackyapp.eu">support@trackyapp.eu</a><p>Tell us your phone (iPhone or Android, and the model), the Tracky version (Settings › Try Tracky) and, for a device problem, its make and model. We answer within two working days.</p></div>
 
   <h2 id="getting-tracky">Getting Tracky</h2>
-  <details open><summary>How do I get Tracky?</summary>
-    <p>Tracky is in beta on Apple's TestFlight, free while it is in testing. <a href="/#test">Join the waitlist</a> and we email you straight away. The email has the link and the three steps: get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store, tap the link on your iPhone, tap Install.</p></details>
+  <details open><summary>How do I get Tracky on iPhone?</summary>
+    <p>Tracky for iPhone is in public beta on Apple's TestFlight, free while it is in testing. <a href="/#join">Join the beta</a> and we email you straight away. The email has the link and the three steps: get <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store, tap the link on your iPhone, tap Install. Not in your inbox? Look in Promotions, Updates or spam.</p></details>
+  <details><summary>Is Tracky on Android?</summary>
+    <p>Yes. Tracky for Android goes to open testing on Google Play once Google has reviewed it, for phones on Android 10 or later. To hear when it opens, write to <a href="mailto:info@trackyapp.eu?subject=Tracky%20for%20Android">info@trackyapp.eu</a>.</p></details>
+  <details><summary>Does Tracky cost anything?</summary>
+    <p>No. Everything in Tracky is free while it is in testing.</p></details>
 
   <h2 id="lap-timing">Lap timing</h2>
   <details><summary>Do I need to set up the track first?</summary>
-    <p>No. At a circuit Tracky knows, the start line is found for you. Anywhere else, Tracky places the line on your first lap. You can also draw your own start, finish and sector lines under You › Tracks.</p></details>
-  <details><summary>Why does my lap time look a little off with the iPhone's GPS?</summary>
-    <p>The iPhone's own GPS gives one position a second, so a lap can be out by a fraction of a second. A GPS receiver that sends ten or more positions a second makes timing much more precise.</p></details>
+    <p>No. At a circuit Tracky knows, the start line is found for you. Anywhere else, Tracky places the line on your first lap. You can also draw your own start, finish and sector lines with Draw a track.</p></details>
+  <details><summary>Why does my lap time look a little off with the phone's own GPS?</summary>
+    <p>A phone's own GPS gives about one position a second, so a lap can be out by a fraction of a second. A GPS receiver that sends ten or more positions a second makes timing much more precise.</p></details>
   <details><summary>Can Tracky tell me my lap times while I drive?</summary>
-    <p>Yes. Switch on spoken lap times in Settings. They are spoken while Tracky is on screen.</p></details>
+    <p>Yes. Switch on Speak lap times in Settings.</p></details>
 
   <h2 id="devices">Devices</h2>
   <details><summary>My GPS receiver or OBD reader doesn't appear</summary>
-    <p>Make sure it is switched on, charged and not connected to another app or phone. Open Drive › Devices › Add. Readers such as the OBDLink MX+ and receivers such as the VBOX Sport pair through the iPhone's Bluetooth settings first. The add screen also lists the reasons a device may be missing.</p></details>
+    <p>Make sure it is switched on, charged and not connected to another app or phone. Open Drive › Devices › Add. On iPhone, readers such as the OBDLink MX+ and receivers such as the VBOX Sport pair through the iPhone's Bluetooth settings first; on Android, Tracky finds them in the same search as everything else. On Android, allow Tracky to use Nearby devices (Location on Android 10 and 11). The add screen also lists the reasons a device may be missing.</p></details>
   <details><summary>Which OBD values can Tracky read?</summary>
-    <p>Whatever your car offers through the standard OBD interface, usually revs, speed, throttle, accelerator pedal, engine load and temperatures. Brake pressure is not part of the standard and is not available.</p></details>
+    <p>Whatever your car offers through the standard OBD interface, usually revs, speed, throttle, accelerator pedal, engine load and temperatures. Brake pressure and steering are not part of the standard, so on most cars they are not available.</p></details>
   <details><summary>How do I connect a GoPro?</summary>
     <p>Put the camera in pairing mode the first time, then add it in Devices. Tracky starts and stops filming with START and Stop and lines the video up with your data.</p></details>
 
@@ -60,7 +64,7 @@
   <details><summary>Do I need an account?</summary>
     <p>No. Recording and reviewing your own laps works without one. An account is only needed for online features such as leaderboards and the community.</p></details>
   <details><summary>How do I delete my account?</summary>
-    <p>In the app, go to Settings › Account and choose Delete account. Your account and its data are deleted. See the <a href="/privacy/">Privacy Policy</a> for details, or write to <a href="mailto:privacy@trackyapp.eu">privacy@trackyapp.eu</a>.</p></details>
+    <p>In the app, go to Settings › Account and choose Delete account. Your account and its data are deleted. Without the app, see <a href="/account/delete/">Delete your account</a>. See the <a href="/privacy/">Privacy Policy</a> for details, or write to <a href="mailto:privacy@trackyapp.eu">privacy@trackyapp.eu</a>.</p></details>
 
   <h2 id="contact">Contact</h2>
   <p>Email <a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a>, or message us on <a href="https://www.instagram.com/tracky.app/">Instagram</a> or <a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a>.</p>
@@ -70,11 +74,11 @@
 <footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
   <div class="grid">
     <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
-      <p>Telemetry, redefined. On iPhone, in testing now.</p></div>
-    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#pro">Free and Pro</a></li><li><a href="/#test">Join the waitlist</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li></ul></div>
+      <p>Telemetry, redefined. On iPhone and Android, in testing now.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Join the beta</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261201" defer></script>
+<script src="/assets/site.js?v=20261208" defer></script>
 </body>
 </html>

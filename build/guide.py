@@ -22,7 +22,7 @@ ICON = {
 # status: ("yes", text) tested by us; ("soon", text); ("", text) supported, not tested by us
 KINDS = [
  dict(id="gps", nav="GPS", icon="gps", title="GPS receiver: sharper lap times",
-  why="The iPhone gives Tracky one position a second. At 160 km/h that is 44 metres between points, so the line, the sectors and the lap time are partly guessed. A 25 Hz receiver gives Tracky a point every 1.8 metres at the same speed.",
+  why="A phone's own GPS gives Tracky about one position a second. At 160 km/h that is 44 metres between points, so the line, the sectors and the lap time are partly guessed. A 25 Hz receiver gives Tracky a point every 1.8 metres at the same speed.",
   verdict=[("Our pick: RaceBox Mini.", "It is the receiver Tracky is developed and tested with, Tracky wakes it when you press START, and it fixes the biggest weakness of timing with a phone. Buy the Mini S instead only if you want the receiver to keep recording when the phone is not in the car. The Dual XGPS160 gives 10 positions a second, works with many other apps and is approved by Apple for use with Tracky, but we have not tested it with Tracky yet.")],
   prods=[
    dict(name="RaceBox Mini", brand="RaceBox", url=RACEBOX, code="TRACKY20", shop="RaceBox", badge="Our pick", top=True, forwho="For anyone timing laps with Tracky",
@@ -35,13 +35,13 @@ KINDS = [
         status=("","Approved by Apple for Tracky, not yet tested by us"), facts=[("10 Hz","positions a second"),("~10 h","battery, maker’s figure"),("1400 mAh","battery"),("5","devices at once")],
         pros=["Apple approved it for use with Tracky","Works with flight, racing and map apps too"], cons=["10 Hz, below the 25 Hz RaceBoxes","Not yet tested with Tracky"]),
   ],
-  table=dict(cols=["iPhone alone","RaceBox Mini","RaceBox Mini S","Dual XGPS160"], pick=1, rows=[
+  table=dict(cols=["Phone alone","RaceBox Mini","RaceBox Mini S","Dual XGPS160"], pick=1, rows=[
    ("Positions a second",["1","25","25","10"],[1,2]),
    ("Records laps without the phone",["No","No","Yes","No"],[2]),
    ("Tested with Tracky",["Yes","Yes","Not yet","Not yet"],[0,1]),
    ("Price",["Free","AMZ:B0B46TK6R9","AMZ:B0C8JCB8TZ","AMZ:B00E65TNYE"],[]),
   ]),
-  own="<b>Already have a receiver?</b> Tracky also reads Qstarz, PGEAR, Columbus, Racebox.cc and other Bluetooth LE receivers, and Garmin GLO through the iPhone. Add a device in Tracky to see the full list."),
+  own="<b>Already have a receiver?</b> Tracky also reads Qstarz, PGEAR, Columbus, Racebox.cc and other Bluetooth LE receivers, and the Garmin GLO. Add a device in Tracky to see the full list."),
 
  dict(id="obd", nav="Engine data", icon="obd", title="OBD reader: see what the engine did",
   why="Your lap tells you where you were slow. The OBD reader tells you why: revs, throttle, speed and temperatures from the car itself, on the same graph as every lap.",
@@ -51,7 +51,7 @@ KINDS = [
         status=("yes","Tested with Tracky in our cars"), facts=[("~30 / s","rev readings in our car"),("STN2255","chip, faster than ELM327"),("MS-CAN, SW-CAN","extra networks"),("Classic","Bluetooth, made for iPhone")],
         pros=["The quickest data we have measured","Also reads MS-CAN and SW-CAN networks"], cons=["The most expensive here"]),
    dict(name="Carista OBD", brand="Carista", asin="B0BBS73F6J", badge="Best value", forwho="For engine data on a budget",
-        status=("yes","Tested with Tracky"), facts=[("Bluetooth LE","connects to iPhone"),("ELM327","v1.4 command set"),("Diagnostics","in Carista’s own app")],
+        status=("yes","Tested with Tracky"), facts=[("Bluetooth LE","connects to iPhone and Android"),("ELM327","v1.4 command set"),("Diagnostics","in Carista’s own app")],
         pros=["Works with Tracky out of the box","Costs a fraction of the MX+"], cons=["We have not measured its data rate yet"]),
    dict(name="OBDLink CX", shown="OBDLink® CX™", brand="OBDLink", asin="B08NFLL3NT", badge="For BMW and MINI", forwho="For BMW and MINI owners who code",
         status=("","Supported by Tracky, not yet tested by us"), facts=[("Bluetooth 5.1","LE"),("HS-CAN","pins 6 and 14 only"),("<1 mA","sleep current"),("BimmerCode","co-developed")],
@@ -90,7 +90,7 @@ KINDS = [
    ("Tested with Tracky",["Yes","Not yet","Not yet"],[0]),
    ("Price",["AMZ:B0GWFKMJYG","AMZ:B0DCQVQDQ7","AMZ:B0FM3X3DW5"],[]),
   ]),
-  own="<b>Already have a camera?</b> Tracky starts and stops GoPro HERO9 and newer, MAX2 and the MISSION 1 series. Video from any other camera can be added from Photos: Tracky lines it up with your laps by the time it was recorded."),
+  own="<b>Already have a camera?</b> Tracky starts and stops GoPro HERO9 and newer, MAX2 and the MISSION 1 series. Video from any other camera can be added to a session afterwards: Tracky lines it up with your laps by the time it was recorded."),
 
  dict(id="heart", nav="Heart rate", icon="hr", title="Heart-rate strap: see the stress",
   why="Your heart rate shows where a lap is hard work: the corners you brace for, the traffic you fight, the stint where you start to tire. Tracky records it with every lap. It stays private unless you choose to share it.",
@@ -183,7 +183,7 @@ def col(k, name, idx, side, hidden):
     return out
 
 def duel(k):
-    t = k["table"]; pk = t["pick"]; others = sorted((i for i in range(len(t["cols"])) if i != pk), key=lambda i: t["cols"][i] == "iPhone alone")
+    t = k["table"]; pk = t["pick"]; others = sorted((i for i in range(len(t["cols"])) if i != pk), key=lambda i: t["cols"][i] == "Phone alone")
     a = col(k, t["cols"][pk], pk, "a", False)
     bs = [col(k, t["cols"][i], i, "b", n > 0) for n, i in enumerate(others)]
     # Interleave: each row of the pick beside the same row of every challenger (only one shown).

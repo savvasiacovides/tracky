@@ -671,3 +671,30 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .tester-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 560px) { .tester-form .pair { grid-template-columns: 1fr; } }
 .tester-form .btn.big { width: 100%; }
+
+/* ---------- Revamp, 8 December 2026: the beta in the menu, iPhone and Android, the sign-up form ---------- */
+.mainnav a.nav-cta { background: var(--lime); color: var(--ink-on); border-radius: var(--radius); margin-left: 6px; }
+.mainnav a.nav-cta::after { display: none; }
+.mainnav a.nav-cta:hover { background: #e6ff9a; }
+@media (max-width: 860px) {
+  .mainnav a.nav-cta { margin: 14px 0 0; text-align: center; border-bottom: 0; }
+}
+.hero .platforms { margin: 14px 0 0; font-size: 14px; }
+.hero .platforms a { color: inherit; opacity: .8; }
+.phone-cards { display: grid; gap: 16px; }
+.phone-card { background: var(--panel); border-radius: var(--radius); padding: clamp(20px, 3vw, 28px); }
+.phone-card h3 { font-size: 28px; margin: 0 0 4px; }
+.phone-card .state { margin: 0 0 12px; font-weight: 600; color: var(--text-2); }
+.phone-card ul { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 6px; }
+.join-grid .steps-h { font-size: 20px; margin: 22px 0 6px; }
+.join-grid .tf-steps { margin-top: 0; }
+.form .fld { display: grid; gap: 6px; min-width: 0; }
+.form .fld > label { font-weight: 600; font-size: 15px; }
+.form .hint { margin: 0; font-size: 14px; font-weight: 400; color: var(--text-2); }
+.form .err { margin: 0; font-size: 14px; font-weight: 600; color: var(--red); }
+.form input[aria-invalid="true"] { border-color: var(--red); }
+.form .tf-details { display: grid; gap: 18px; }
+.form .tf-details[hidden], .form .tf-android[hidden] { display: none; }
+.form .tf-android { border-left: 4px solid var(--lime); padding: 4px 0 4px 14px; }
+.form .tf-android p { margin: 0 0 8px; }
+.form .platform .chips span { min-width: 96px; text-align: center; }

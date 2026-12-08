@@ -13,10 +13,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261201"  # bump to refresh cached CSS and JS
+VERSION = "20261208"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
+# The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
+JOIN = ("Join the beta", "/#join")
 FOOT = [
-    ("Tracky", [("Features", "/#app"), ("Free and Pro", "/#pro"), ("Join the waitlist", "/#test")]),
+    ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Join the beta", "/#join")]),
     ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996")]),
@@ -28,9 +30,10 @@ def part(name):
     return open(os.path.join(HERE, "parts", name + ".html")).read()
 
 
-def shell(key, title, description, path, body, css=(), js=(), dark=False, head_extra=""):
+def shell(key, title, description, path, body, css=(), js=(), dark=False, head_extra="", body_extra=""):
     links = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if k == key else ""}>{e(label)}</a></li>' for k, label, href in NAV)
+    links += f'<li class="nav-join"><a class="nav-cta" href="{JOIN[1]}">{e(JOIN[0])}</a></li>'
     foot = "".join(
         f'<div><h2>{e(h)}</h2><ul>{"".join(f"<li><a href=\"{u}\">{e(t)}</a></li>" for t, u in items)}</ul></div>' for h, items in FOOT)
     sheets = "".join(f'<link rel="stylesheet" href="{c}?v={VERSION}">' for c in ("/assets/css/screens.css", "/assets/css/site.css", *css))
@@ -55,7 +58,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 {sheets}{head_extra}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "e4aba04328e44c40b4e5ca9dd2594708"}}'></script>
 </head>
-<body class="{'dark' if dark else 'light'} page-{key}">
+<body class="{'dark' if dark else 'light'} page-{key}{(" " + body_extra) if body_extra else ""}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
@@ -69,7 +72,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
   <div class="grid">
     <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
-      <p>Telemetry, redefined. On iPhone, in testing now.</p></div>
+      <p>Telemetry, redefined. On iPhone and Android, in testing now.</p></div>
     {foot}
   </div>
   <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
@@ -110,61 +113,76 @@ def home():
   <div class="stage">{part("hero_phone")}</div>
   <div class="pitch">
     <p class="tagline">Telemetry, redefined.</p>
-    <p class="lede">Lap times, sectors, engine data and video for every lap. On iPhone.</p>
-    <div class="cta"><a class="btn primary" href="#test">Join the waitlist</a><a class="btn" href="#app">See the app</a></div>
+    <p class="lede">Lap times, sectors, engine data and video for every lap of your track day. On iPhone and Android.</p>
+    <div class="cta"><a class="btn primary" href="#join">Join the beta</a><a class="btn" href="#app">See the app</a></div>
+    <p class="platforms"><a href="#phones">iPhone: public beta on TestFlight. Android: open testing on Google Play, after Google's review.</a></p>
   </div>
 </div></section>"""
 
     app = f"""<section class="sec app-sec on-dark" id="app" aria-labelledby="app-h"><div class="wrap">
   <div class="sec-head"><h2 id="app-h">One app. Every lap.</h2>
-    <p class="lede">Drive, look back at every lap, then share it. These are Tracky's own screens, drawn here with example figures.</p></div>
+    <p class="lede">Press START: Tracky finds the circuit, times every lap and sector, and records your speed, the car's engine data and video. Then see where the time went, and share it in the Paddock. These are Tracky's own screens, drawn here with example figures.</p></div>
   <div class="tour">{tour}</div>
 </div></section>"""
 
     looks = f"""<section class="sec looks-sec" aria-labelledby="looks-h"><div class="wrap">
   <div class="sec-head"><h2 id="looks-h">Your lap. Your overlay.</h2>
-    <p class="lede">Tracky draws your speed, revs, gap and the map over every lap you film, lined up to the frame. The same real lap as above.</p></div>
+    <p class="lede">Film with a GoPro or the phone's own camera. Tracky draws your speed, revs, gap and the map over every lap, lined up to the frame, in the look you choose. The same real lap as above.</p></div>
   {part("looks_stage")}
 </div></section>"""
 
-    plans = f"""<section class="sec plans" id="pro" aria-labelledby="plans-h"><div class="wrap">
-  <div class="sec-head"><h2 id="plans-h">Free to time. Pro to get faster.</h2>
-    <p class="lede">Everything you need on track is free: timing, devices, graphs and the Paddock. Tracky Pro adds the coach, CarPlay, your crew live and Tracky Cloud. One payment, kept for good.</p></div>
+    phones = f"""<section class="sec phones-sec" id="phones" aria-labelledby="phones-h"><div class="wrap">
+  <div class="sec-head"><h2 id="phones-h">iPhone and Android.</h2>
+    <p class="lede">One Tracky on both phones: the same timing, devices, graphs, video, coach and Paddock, with one account. Everything is free while Tracky is in testing.</p></div>
   <div class="plans-grid">
-    <div class="sheet">{part("compare")}</div>
+    <div class="phone-cards">
+      <article class="phone-card" aria-labelledby="ph-ios">
+        <h3 id="ph-ios">Tracky for iPhone</h3>
+        <p class="state">Public beta on Apple's TestFlight</p>
+        <ul><li>iPhone on iOS 26</li><li>CarPlay: the gap to your best, large, on the car's screen</li><li>Install link by email, straight after you sign up</li></ul>
+        <a class="btn primary" href="#join" data-platform="iphone">Join the iPhone beta</a>
+      </article>
+      <article class="phone-card" aria-labelledby="ph-and">
+        <h3 id="ph-and">Tracky for Android</h3>
+        <p class="state">Open testing on Google Play, after Google's review</p>
+        <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Open to everyone once Google has reviewed it</li></ul>
+        <a class="btn" href="#join" data-platform="android">Hear when it opens</a>
+      </article>
+    </div>
     <div>{part("carplay")}</div>
   </div>
-  <p class="fine">Price in euros including VAT. Tracky Pro arrives with the App Store release.</p>
 </div></section>"""
 
     gear = f"""<section class="sec gear-sec on-dark" id="kit" aria-labelledby="gear-h"><div class="wrap">
   <div class="sec-head"><h2 id="gear-h">Plug in. Find time.</h2>
-    <p class="lede">Start with just your iPhone. Add a GPS receiver for sharper times, an OBD reader for the engine, a GoPro and a heart-rate strap. <a href="/gear/">What we would buy</a>.</p></div>
+    <p class="lede">Start with just your phone. Add a GPS receiver for sharper times, an OBD reader for the engine, a GoPro and a heart-rate strap. <a href="/gear/">What we would buy</a>.</p></div>
   {part("gear_row")}
   <p class="small" style="margin-top:18px">Product names are trademarks of their owners. Drawings are illustrations.</p>
 </div></section>"""
 
     circuits = f"""<section class="sec circ-sec" aria-labelledby="circ-h"><div class="wrap">
   <div class="sec-head"><h2 id="circ-h">Any circuit. Every corner.</h2>
-    <p class="lede">Tracky finds the start line by itself, at any circuit you drive. At the Nürburgring it uses the published lines: Bridge to Gantry on tourist days, full laps on track days, the GP circuit and the 24h layout.</p></div>
+    <p class="lede">Tracky finds the start line by itself. More than a thousand circuits are known, and you can draw your own start, finish and sectors anywhere else. At the Nürburgring it uses the published lines: Bridge to Gantry on tourist days, full laps on track days, the GP circuit and the 24h layout.</p></div>
   </div>
   {part("circ_strip")}
   <div class="wrap"><p class="fine">Outlines from the <a href="https://github.com/TUMFTM/racetrack-database">TUM racetrack-database</a> (LGPL-3.0), based on © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p></div>
 </section>"""
 
-    form = part("tester_form").replace('class="tester-form"', 'class="tester-form form"')
     join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
   <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">The Tracky beta is free on iPhone. Join the waitlist and we'll email you the install link straight away.</p>
-    <ol class="tf-steps"><li>Join the waitlist here.</li><li>Open our email: it has your link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
+    <p class="lede">Tracky is in testing and free. Choose your phone, leave your details, and we'll email you the way in.</p>
+    <h3 class="steps-h">iPhone</h3>
+    <ol class="tf-steps"><li>Sign up here.</li><li>Open our email: it has your install link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
+    <h3 class="steps-h">Android</h3>
+    <p>Tracky for Android opens for testing on Google Play once Google has reviewed it.</p>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
-  <div><h3 class="form-h">Join the waitlist</h3>
-  {form}</div>
+  <div><h3 class="form-h" id="form-h">Join the beta</h3>
+  {part("tester_form")}</div>
 </div></section>"""
 
-    body = hero + app + looks + plans + gear + circuits + join + part("lap_data")
-    write("index.html", shell("home", "Tracky: telemetry, redefined. Lap timing, data and video for track days",
-                              "Telemetry, redefined. Tracky times every lap and sector on iPhone, records engine data and video, and shows where the time went.",
+    body = hero + app + looks + phones + gear + circuits + join + part("lap_data")
+    write("index.html", shell("home", "Tracky: telemetry, redefined. Lap timing, data and video for track days, on iPhone and Android",
+                              "Telemetry, redefined. Tracky times every lap and sector on iPhone and Android, records engine data and video, and shows where the time went.",
                               "/", body, js=("/account/config.js", "/assets/home.js")))
 
 
@@ -191,7 +209,7 @@ def guide_page(key, title, h1, lede, kinds, extra_top="", honest="", rules="", h
 
 def gear():
     guide_page("gear", "Gear", "Gear that works with Tracky",
-               "Tracky times laps with the iPhone alone. Add a GPS receiver for more exact laps, an OBD reader for engine data, a camera for video and a heart-rate strap. For each, the one we would buy, compared with the alternatives. Tyres are on <a href=\"/tyres/\">their own page</a>.",
+               "Tracky times laps with the phone alone, on iPhone or Android. Add a GPS receiver for more exact laps, an OBD reader for engine data, a camera for video and a heart-rate strap. For each, the one we would buy, compared with the alternatives. Tyres are on <a href=\"/tyres/\">their own page</a>.",
                guide.KINDS,
                honest="“Tested with Tracky” means we have used it with Tracky in our own cars. Everything else here works with Tracky’s published support but has not been through our own testing yet, and we say so.",
                rules='<div><b>Facts, not hype</b><p>Every figure is the maker’s own unless it says ours. We say plainly what we have tested and what we have not.</p></div>'
@@ -267,7 +285,7 @@ def support():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 23 November 2026, version 2.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 7 December 2026, version 3.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
@@ -279,5 +297,10 @@ def account():
                                       "/account/", body, css=("/account/account.css",), js=("/account/config.js", "/account/tracky-file.js", "/account/account.js"), dark=True))
 
 
+def account_delete():
+    write("account/delete/index.html", shell("privacy", "Tracky – Delete your account", "How to delete your Tracky account and the data kept with it.",
+                                             "/account/delete/", part("account_delete_body"), body_extra="page-delete"))
+
+
 if __name__ == "__main__":
-    home(); gear(); tyres(); support(); privacy(); account()
+    home(); gear(); tyres(); support(); privacy(); account(); account_delete()
