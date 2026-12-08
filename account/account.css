@@ -290,3 +290,8 @@ dialog.people::backdrop { background: rgba(0,0,0,.6); }
 .tv-val.ahead { color: #4cd964; } .tv-val.behind { color: #ff6961; }
 .tv-chart { display: block; width: 100%; height: 96px; touch-action: pan-y; cursor: crosshair; }
 @media (max-width: 860px) { .tv-stage { grid-template-columns: 1fr; } .tv-map { position: static; } .tv-map canvas { aspect-ratio: 4 / 3; } }
+.tv-grip { height: 12px; margin: 2px -10px -6px; cursor: ns-resize; touch-action: none; display: grid; place-items: center; border-radius: 0 0 8px 8px; }
+.tv-grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.22); }
+.tv-grip:hover::before, .tv-grip:focus-visible::before { background: var(--lime); }
+.tv-grip:focus-visible { outline: none; }
+.tv-map .tv-grip { margin: 4px 0 0; }
