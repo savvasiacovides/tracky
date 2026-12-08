@@ -304,9 +304,20 @@
   // A session another driver recorded (its file says which account recorded it): listed, named
   // as theirs, and never counted in this account's totals, bests or achievements. Older
   // recordings carry no such stamp and count as before.
+  // The file does not carry the account's id but a mark worked out from it (the apps'
+  // `RecorderIdentity.mark`: two 64-bit FNV-1a sums of "tracky-recorder", the kind and the id).
+  function recorderMark(id, kind) {
+    var M = (1n << 64n) - 1n, P = 0x00000100000001b3n;
+    var bytes = Array.from(new TextEncoder().encode("tracky-recorder\n" + kind + "\n" + String(id).toLowerCase()));
+    function fnv(list, basis) { var h = basis; list.forEach(function (b) { h = ((h ^ BigInt(b)) * P) & M; }); return h.toString(16).padStart(16, "0"); }
+    return fnv(bytes, 0xcbf29ce484222325n) + fnv(bytes.slice().reverse(), 0x6c62272e07bb0142n);
+  }
+  var myMark = null;
   function byOther(s) {
     var r = s && s.recorder;
-    return !!(r && r.account && session && session.user && String(r.account).toLowerCase() !== String(session.user.id).toLowerCase());
+    if (!(r && r.account && session && session.user)) return false;
+    if (!myMark || myMark.id !== session.user.id) myMark = { id: session.user.id, mark: recorderMark(session.user.id, "account") };
+    return String(r.account).toLowerCase() !== myMark.mark;
   }
   function own() { return data.sessions.filter(function (s) { return !byOther(s); }); }
   // Totals and achievements: counted from the synced sessions, nothing estimated.
