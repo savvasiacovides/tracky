@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261208c"  # bump to refresh cached CSS and JS
+VERSION = "20261208d"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Join the beta", "/#join")
@@ -44,6 +44,9 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}">
@@ -217,7 +220,7 @@ def guide_page(key, title, h1, lede, kinds, extra_top="", honest="", rules="", h
 {'<div class="wrap"><div id="size-results" class="results" aria-live="polite"></div></div>' if extra_top else ''}
 {"".join(kind_fn(k) for k in kinds)}
 {f'<section class="kind guide-end" aria-labelledby="how-h"><div class="wrap"><h2 id="how-h">How we choose</h2><div class="rules">{rules}</div></div></section>' if extra_top else ''}
-{guide.DUEL_SCRIPT}"""
+<script src="/assets/duel.js?v={VERSION}" defer></script>"""
     write(path.strip("/") + "/index.html", shell(key, head_title, desc, path, body, js=js))
 
 

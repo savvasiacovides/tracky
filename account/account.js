@@ -22,14 +22,37 @@
   var session = load(), me = null, data = { sessions: [], files: [], cars: [], shared: [], posts: [], pro: null };
 
   // ---------------------------------------------------------------- storage
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  // Where the sign-in is kept (owner, 8 December 2026): only until this tab closes, unless the driver
+  // ticked "Keep me signed in" (then in this browser until they sign out). Passwords are never kept;
+  // no cookies are used. A sign-in kept the old way (always in the browser) moves to this tab only.
+  var KEEP = "tracky.keep";
+  function store() { try { return localStorage.getItem(KEEP) === "1" ? localStorage : sessionStorage; } catch (e) { return sessionStorage; } }
+  function setKeep(on) {
+    try {
+      if (on) localStorage.setItem(KEEP, "1"); else localStorage.removeItem(KEEP);
+      var other = on ? sessionStorage : localStorage;
+      [KEY, ME, CACHE].forEach(function (k) { other.removeItem(k); });
+    } catch (e) {}
+  }
+  (function migrate() {
+    try {
+      if (localStorage.getItem(KEEP) !== "1" && localStorage.getItem(KEY)) {
+        [KEY, ME].forEach(function (k) { var v = localStorage.getItem(k); if (v) sessionStorage.setItem(k, v); localStorage.removeItem(k); });
+        localStorage.removeItem(CACHE);
+      }
+    } catch (e) {}
+  })();
+  function load() { try { return JSON.parse(store().getItem(KEY)) || null; } catch (e) { return null; } }
   function save(s) {
     session = s;
-    try { if (s) localStorage.setItem(KEY, JSON.stringify(s)); else { localStorage.removeItem(KEY); localStorage.removeItem(ME); } } catch (e) {}
+    try {
+      if (s) store().setItem(KEY, JSON.stringify(s));
+      else { [localStorage, sessionStorage].forEach(function (st) { [KEY, ME, CACHE].forEach(function (k) { st.removeItem(k); }); }); localStorage.removeItem(KEEP); }
+    } catch (e) {}
     if (window.trackyChip) window.trackyChip();
   }
-  function cacheGet() { try { return JSON.parse(localStorage.getItem(CACHE)) || {}; } catch (e) { return {}; } }
-  function cachePut(c) { try { localStorage.setItem(CACHE, JSON.stringify(c)); } catch (e) { /* full: skip */ } }
+  function cacheGet() { try { return JSON.parse(store().getItem(CACHE)) || {}; } catch (e) { return {}; } }
+  function cachePut(c) { try { store().setItem(CACHE, JSON.stringify(c)); } catch (e) { /* full: skip */ } }
 
   // ---------------------------------------------------------------- requests
   async function call(path, opt) {
@@ -169,7 +192,7 @@
     data.cars = got[1] || []; data.files = (got[3] || []).filter(function (f) { return /\.tracky$/i.test(f.name); });
     data.shared = got[4] || []; data.pro = got[5];
     try {
-      localStorage.setItem(ME, JSON.stringify({ username: me.username || null, initials: initials(me.driver_name, session.user.email),
+      store().setItem(ME, JSON.stringify({ username: me.username || null, initials: initials(me.driver_name, session.user.email),
         photo: me.photo_key ? mediaURL(me.photo_key) : null }));
     } catch (e) {}
     if (window.trackyChip) window.trackyChip();
@@ -733,7 +756,7 @@
 
   $("signin").addEventListener("submit", async function (ev) {
     ev.preventDefault(); var f = ev.target; busy(f, true); say("");
-    try { keep(await call("auth/v1/token", { method: "POST", query: { grant_type: "password" }, body: { email: clean(f.email.value), password: f.password.value } })); f.reset(); location.hash = "#profile"; show(); }
+    try { var t = await call("auth/v1/token", { method: "POST", query: { grant_type: "password" }, body: { email: clean(f.email.value), password: f.password.value } }); setKeep(f.keep.checked); keep(t); f.reset(); location.hash = "#profile"; show(); }
     catch (e) { say(e.message, true); }
     busy(f, false);
   });

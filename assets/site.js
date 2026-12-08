@@ -25,8 +25,9 @@
   var chip = head.querySelector("[data-acct]");
   function me() {
     try {
-      if (!localStorage.getItem("tracky.session")) return null;
-      return JSON.parse(localStorage.getItem("tracky.me") || "null") || {};
+      var st = localStorage.getItem("tracky.keep") === "1" ? localStorage : sessionStorage;
+      if (!st.getItem("tracky.session")) return null;
+      return JSON.parse(st.getItem("tracky.me") || "null") || {};
     } catch (e) { return null; }
   }
   window.trackyChip = function () {
