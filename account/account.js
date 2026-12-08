@@ -301,10 +301,19 @@
     });
   }
 
+  // A session another driver recorded (its file says which account recorded it): listed, named
+  // as theirs, and never counted in this account's totals, bests or achievements. Older
+  // recordings carry no such stamp and count as before.
+  function byOther(s) {
+    var r = s && s.recorder;
+    return !!(r && r.account && session && session.user && String(r.account).toLowerCase() !== String(session.user.id).toLowerCase());
+  }
+  function own() { return data.sessions.filter(function (s) { return !byOther(s); }); }
   // Totals and achievements: counted from the synced sessions, nothing estimated.
   function totals() {
-    var t = { sessions: data.sessions.length, laps: 0, distance: 0, time: 0, tracks: {}, cars: {}, top: 0, days: {} };
-    data.sessions.forEach(function (s) {
+    var mine = own();
+    var t = { sessions: mine.length, laps: 0, distance: 0, time: 0, tracks: {}, cars: {}, top: 0, days: {} };
+    mine.forEach(function (s) {
       t.laps += s.laps.filter(function (l) { return !l.invalid; }).length;
       if (s.distanceM) t.distance += s.distanceM;
       if (s.durationMs) t.time += s.durationMs;
@@ -334,7 +343,7 @@
   function pbCount() {
     // Times a session set a new best lap at its track (in date order).
     var best = {}, n = 0;
-    data.sessions.slice().sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); }).forEach(function (s) {
+    own().sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); }).forEach(function (s) {
       if (!s.track || !s.bestMs) return;
       if (best[s.track] == null || s.bestMs < best[s.track]) { if (best[s.track] != null) n++; best[s.track] = s.bestMs; }
     });
@@ -353,7 +362,7 @@
     return { level: reached.length, of: tiers.length, next: next, p: Math.max(0, Math.min(1, p)) };
   }
   function sec(ms) { return (ms / 1000).toFixed(ms < 1000 ? 3 : 2) + " s"; }
-  function byDate() { return data.sessions.slice().sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); }); }
+  function byDate() { return own().sort(function (a, b) { return (a.startedAt || 0) - (b.startedAt || 0); }); }
   function validLaps(s) { return s.laps.filter(function (l) { return !l.invalid && l.ms > 0; }).sort(function (a, b) { return a.number - b.number; }); }
   function pbCount() {
     // Times a session set a new best lap at its track (in date order).
@@ -387,7 +396,7 @@
   // Tightest run of three laps in a row (max minus min), across all sessions.
   function consistency() {
     var bestRun = null;
-    data.sessions.forEach(function (s) {
+    own().forEach(function (s) {
       var v = validLaps(s);
       for (var i = 0; i + 2 < v.length; i++) {
         if (v[i + 1].number !== v[i].number + 1 || v[i + 2].number !== v[i].number + 2) continue;
@@ -400,7 +409,7 @@
   // How close a session's best lap came to its best sectors put together.
   function idealGap() {
     var out = null;
-    data.sessions.forEach(function (s) {
+    own().forEach(function (s) {
       var v = validLaps(s).filter(function (l) { return l.sectors && l.sectors.length; });
       if (v.length < 2 || !s.bestMs) return;
       var n = v[0].sectors.length, ideal = 0;
@@ -459,7 +468,7 @@
   // ---------------------------------------------------------------- sessions
   function bestByTrack() {
     var b = {};
-    data.sessions.forEach(function (s) { if (s.track && s.bestMs && (b[s.track] == null || s.bestMs < b[s.track])) b[s.track] = s.bestMs; });
+    own().forEach(function (s) { if (s.track && s.bestMs && (b[s.track] == null || s.bestMs < b[s.track])) b[s.track] = s.bestMs; });
     return b;
   }
   function sessionRow(s, best) {
@@ -467,13 +476,13 @@
     a.appendChild(outline(s.outline));
     var mid = el("span", "mid");
     mid.appendChild(el("b", null, s.name || s.track || s.title || "Session"));
-    mid.appendChild(el("span", null, [day(s.startedAt, true), s.car].filter(Boolean).join(", ")));
+    mid.appendChild(el("span", null, [day(s.startedAt, true), s.car, byOther(s) ? (s.driver || "Another driver") : null].filter(Boolean).join(", ")));
     var valid = s.laps.filter(function (l) { return !l.invalid; }).length;
     mid.appendChild(el("span", null, valid + (valid === 1 ? " lap" : " laps") + (s.distanceM ? ", " + km(s.distanceM) + " km" : "")));
     a.appendChild(mid);
     var right = el("span", "right");
     right.appendChild(el("b", "fig", lap(s.bestMs)));
-    if (s.track && s.bestMs && best[s.track] === s.bestMs) right.appendChild(el("span", "pb", "Best here"));
+    if (s.track && s.bestMs && best[s.track] === s.bestMs && !byOther(s)) right.appendChild(el("span", "pb", "Best here"));
     else if (s.track && s.bestMs && best[s.track]) right.appendChild(el("span", "behind", gap(s.bestMs - best[s.track])));
     a.appendChild(right);
     return a;
@@ -569,7 +578,7 @@
     head.appendChild(outline(s.outline, "big"));
     var t = el("div");
     t.appendChild(el("h1", null, s.name || s.track || s.title || "Session"));
-    t.appendChild(el("p", "sub", [day(s.startedAt, true), s.track && s.name ? s.track : null, s.car, s.driver].filter(Boolean).join(", ")));
+    t.appendChild(el("p", "sub", [day(s.startedAt, true), s.track && s.name ? s.track : null, s.car, byOther(s) ? "Recorded by " + (s.driver || "another driver") : s.driver].filter(Boolean).join(", ")));
     var figs = el("ul", "figs");
     [["Best lap", lap(s.bestMs), "fastest"], ["Optimal", s.optimalMs ? lap(s.optimalMs) : "–"], ["Top speed", kmh(s.topSpeedMps)],
      ["Laps", String(s.laps.filter(function (l) { return !l.invalid; }).length)], ["Distance", s.distanceM ? km(s.distanceM) + " km" : "–"],
@@ -609,7 +618,7 @@
         var others = data.sessions.filter(function (o) { return o !== s && s.trackID && o.trackID === s.trackID && o.bestMs; })
           .sort(function (a, b) { return a.bestMs - b.bestMs; }).slice(0, 10).map(function (o) {
             var of = data.files.find(function (x) { return x.name === o.file; });
-            return { label: [day(o.startedAt), o.car, lap(o.bestMs)].filter(Boolean).join(" · "),
+            return { label: [day(o.startedAt), o.car, byOther(o) ? (o.driver || "Another driver") : null, lap(o.bestMs)].filter(Boolean).join(" · "),
               load: async function () { if (!of) throw new Error("not in your account"); var b = window.TrackyTelemetry.bestLapOf(await window.TrackyTelemetry.read(await media(of.media_key))); if (!b) throw new Error("no lap with GPS positions"); return b; } };
           });
         var host = el("div"); sec.appendChild(host);
@@ -672,7 +681,7 @@
   function drawBests() {
     var box = $("bests"); box.textContent = "";
     var by = {};
-    data.sessions.forEach(function (s) { if (!s.track || !s.bestMs) return; (by[s.track] = by[s.track] || []).push(s); });
+    own().forEach(function (s) { if (!s.track || !s.bestMs) return; (by[s.track] = by[s.track] || []).push(s); });
     var names = Object.keys(by).sort(function (a, b) { return by[b].length - by[a].length || a.localeCompare(b); });
     if (!names.length) { box.appendChild(emptyState()); return; }
     names.forEach(function (name) {
@@ -771,7 +780,7 @@
       var more = [car.power_hp ? car.power_hp + " hp" : null, car.weight_kg ? car.weight_kg + " kg" : null, car.drive, car.tyres].filter(Boolean).join(", ");
       if (spec || more) t.appendChild(el("span", null, [spec, more].filter(Boolean).join(" · ")));
       if (car.show_on_card) t.appendChild(el("span", "oncard", "On your card"));
-      var count = data.sessions.filter(function (s) { return s.car === car.name; }).length;
+      var count = own().filter(function (s) { return s.car === car.name; }).length;
       if (count) t.appendChild(el("span", null, count + (count === 1 ? " synced session" : " synced sessions")));
       top.appendChild(t);
       var edit = el("button", "linkbtn", "Edit"); edit.type = "button";

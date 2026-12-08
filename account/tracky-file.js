@@ -83,6 +83,7 @@
       notes: ins.notes || null,
       car: ins.carName || null,
       driver: ins.driverName || null,
+      recorder: ins.recorder || null,
       startedAt: ins.startedAtUnixMs || summary.startTimeMs || null,
       durationMs: ins.durationMs || ((summary.endTimeMs || 0) - (summary.startTimeMs || 0)) || null,
       distanceM: ins.distanceM || null,
