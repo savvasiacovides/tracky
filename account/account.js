@@ -220,7 +220,7 @@
   }
   function syncLine() {
     var n = data.sessions.length;
-    if (!data.files.length) return data.pro ? "No sessions synced yet." : "Sessions stay on your iPhone.";
+    if (!data.files.length) return data.pro ? "No sessions synced yet." : "Sessions stay on your phone.";
     return n + " session" + (n === 1 ? "" : "s") + " from Tracky Cloud.";
   }
 
@@ -300,9 +300,9 @@
     drawAchievements(t);
   }
   function noSessionsText() {
-    if (data.sessions.length) return "From " + data.sessions.length + " session" + (data.sessions.length === 1 ? "" : "s") + " in Tracky Cloud. Sessions kept only on your iPhone are not counted.";
-    if (!data.files.length && !(me && me.is_pro) && !data.pro) return "Your sessions are kept on your iPhone. With Tracky Pro they are kept in your account too, and appear here.";
-    if (!data.files.length) return "Nothing synced yet. Open Tracky on your iPhone while signed in to this account: sessions go up by themselves.";
+    if (data.sessions.length) return "From " + data.sessions.length + " session" + (data.sessions.length === 1 ? "" : "s") + " in Tracky Cloud. Sessions kept only on your phone are not counted.";
+    if (!data.files.length && !(me && me.is_pro) && !data.pro) return "Your sessions are kept on your phone. With Tracky Pro they are kept in your account too, and appear here.";
+    if (!data.files.length) return "Nothing synced yet. Open Tracky on your phone while signed in to this account: sessions go up by themselves.";
     return "";
   }
   function pbCount() {

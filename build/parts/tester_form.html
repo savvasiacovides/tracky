@@ -1,14 +1,41 @@
-<form class="form tester-form" novalidate>
-        <div class="pair">
-          <label>First name<input name="first" autocomplete="given-name" required maxlength="60"></label>
-          <label>Surname<input name="last" autocomplete="family-name" required maxlength="60"></label>
+<form class="form tester-form" novalidate aria-labelledby="form-h">
+        <fieldset class="platform">
+          <legend>Your phone</legend>
+          <div class="chips">
+            <label><input type="radio" name="platform" value="iphone" checked><span>iPhone</span></label>
+            <label><input type="radio" name="platform" value="android"><span>Android</span></label>
+          </div>
+        </fieldset>
+        <div class="tf-android" id="tf-android" hidden>
+          <p><strong>Tracky for Android opens for testing on Google Play once Google has reviewed it.</strong> Until then, this sign-up is for iPhone.</p>
+          <p>To hear when it opens, <a href="mailto:info@trackyapp.eu?subject=Tracky%20for%20Android&amp;body=Please%20tell%20me%20when%20Tracky%20for%20Android%20is%20open%20for%20testing.">email info@trackyapp.eu</a>.</p>
         </div>
-        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
-        <div class="pair">
-          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="+357 99 123456"></label>
-          <label>Date of birth<input name="born" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/yyyy" maxlength="10" required></label>
+        <div class="tf-details" id="tf-details">
+          <div class="pair">
+            <div class="fld"><label for="tf-first">First name</label>
+              <input id="tf-first" name="first" autocomplete="given-name" required maxlength="60" aria-describedby="tf-first-err">
+              <p class="err" id="tf-first-err" hidden></p></div>
+            <div class="fld"><label for="tf-last">Surname</label>
+              <input id="tf-last" name="last" autocomplete="family-name" required maxlength="60" aria-describedby="tf-last-err">
+              <p class="err" id="tf-last-err" hidden></p></div>
+          </div>
+          <div class="fld"><label for="tf-email">Email</label>
+            <input id="tf-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="tf-email-hint tf-email-err">
+            <p class="hint" id="tf-email-hint">Your invite goes here.</p>
+            <p class="err" id="tf-email-err" hidden></p></div>
+          <div class="pair">
+            <div class="fld"><label for="tf-phone">Phone</label>
+              <input id="tf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" aria-describedby="tf-phone-hint tf-phone-err">
+              <p class="hint" id="tf-phone-hint">With the country code, such as +357 99 123456.</p>
+              <p class="err" id="tf-phone-err" hidden></p></div>
+            <div class="fld"><label for="tf-born">Date of birth</label>
+              <input id="tf-born" name="born" type="text" inputmode="numeric" autocomplete="bday" maxlength="10" required aria-describedby="tf-born-hint tf-born-err">
+              <p class="hint" id="tf-born-hint">dd/mm/yyyy. Tracky is for drivers aged 16 and over.</p>
+              <p class="err" id="tf-born-err" hidden></p></div>
+          </div>
+          <div class="fld"><label class="consent"><input type="checkbox" id="tf-consent" name="consent" required aria-describedby="tf-consent-err"><span>Add me to the beta and email me my invite. Details in the <a href="/privacy/#testers">Privacy Policy</a>.</span></label>
+            <p class="err" id="tf-consent-err" hidden></p></div>
+          <button class="btn primary big" type="submit">Join the iPhone beta</button>
         </div>
-        <label class="consent"><input type="checkbox" name="consent" required><span>Add me to the waitlist and email me my invite. Tracky is for drivers aged 16 and over. Details in the <a href="/privacy/#testers">Privacy Policy</a>.</span></label>
-        <button class="btn primary big" type="submit">Join the waitlist</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>

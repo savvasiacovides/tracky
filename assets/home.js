@@ -198,15 +198,58 @@
   next.addEventListener("click", function () { by(1); });
 })();
 
-// Waitlist: the form adds one request to the tester list (insert only; nobody can read the list
+// Beta sign-up: the form adds one request to the tester list (insert only; nobody can read the list
 // through the website). The server emails the invite with the TestFlight link at once.
 // A repeat of the same email counts as already on the list.
+// Platform (8 December 2026): public.tester_requests has no column for it yet, and the server emails
+// every new row the TestFlight link. So an Android sign-up is not sent until the column exists and
+// the email knows Android; then set PLATFORM_COLUMN to true and "platform" goes into the insert.
 (function () {
+  var PLATFORM_COLUMN = false;
   var form = document.querySelector(".tester-form");
   if (!form) return;
   var status = form.querySelector(".form-status"), button = form.querySelector("button[type=submit]");
+  var details = document.getElementById("tf-details"), androidNote = document.getElementById("tf-android");
+  var fields = ["first", "last", "email", "phone", "born", "consent"];
+
+  function platform() { var c = form.querySelector("input[name=platform]:checked"); return c ? c.value : "iphone"; }
+  function showPlatform() {
+    var android = platform() === "android", closed = android && !PLATFORM_COLUMN;
+    details.hidden = closed; androidNote.hidden = !closed;
+    button.textContent = android ? "Join the Android beta" : "Join the iPhone beta";
+    say("");
+  }
+  function choose(p) {
+    var r = form.querySelector("input[name=platform][value=" + p + "]");
+    if (r) { r.checked = true; showPlatform(); }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll("input[name=platform]"), function (r) { r.addEventListener("change", showPlatform); });
+  // An Android phone starts on Android; buttons elsewhere on the page can choose for the visitor.
+  if (/Android/i.test(navigator.userAgent)) choose("android");
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-platform]"), function (a) {
+    a.addEventListener("click", function () { choose(a.getAttribute("data-platform")); });
+  });
+  showPlatform();
+
   function say(text, kind) { status.textContent = text; status.className = "form-status" + (kind ? " " + kind : ""); }
-  function bad(text, field) { say(text, "bad"); if (field) field.focus(); }
+  function errBox(name) { return document.getElementById("tf-" + name + "-err"); }
+  function clearErrors() {
+    fields.forEach(function (n) { var f = form[n], b = errBox(n); f.removeAttribute("aria-invalid"); if (b) { b.hidden = true; b.textContent = ""; } });
+  }
+  function bad(text, name) {
+    if (name) {
+      var f = form[name], b = errBox(name);
+      f.setAttribute("aria-invalid", "true");
+      if (b) { b.textContent = text; b.hidden = false; }
+      f.focus();
+    }
+    say(text, "bad");
+  }
+  fields.forEach(function (n) {
+    form[n].addEventListener(n === "consent" ? "change" : "input", function () {
+      if (this.getAttribute("aria-invalid")) { this.removeAttribute("aria-invalid"); var b = errBox(n); if (b) { b.hidden = true; b.textContent = ""; } }
+    });
+  });
   // Date of birth is typed dd/mm/yyyy (slashes added while typing) and stored as yyyy-mm-dd.
   form.born.addEventListener("input", function (ev) {
     if (ev.inputType && ev.inputType.indexOf("delete") === 0) return;
@@ -234,33 +277,38 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    clearErrors();
+    var which = platform();
+    if (which === "android" && !PLATFORM_COLUMN) return showPlatform();
     var first = form.first.value.trim(), last = form.last.value.trim(), email = form.email.value.trim().toLowerCase();
-    if (!first) return bad("Enter your first name.", form.first);
-    if (!last) return bad("Enter your surname.", form.last);
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("Enter your email address.", form.email);
+    if (!first) return bad("Enter your first name.", "first");
+    if (!last) return bad("Enter your surname.", "last");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad("Enter your email address, such as name@example.com.", "email");
     var phone = cleanPhone(form.phone.value);
-    if (!phone) return bad("Enter your phone number, with the country code (for example +357).", form.phone);
+    if (!phone) return bad("Enter your phone number with the country code, such as +357 99 123456.", "phone");
     var born = isoBirthDate(form.born.value);
-    if (!born) return bad("Enter your date of birth as dd/mm/yyyy.", form.born);
-    if (ageOn(born) < 16) return bad("Tracky is for drivers aged 16 and over.", form.born);
-    if (!form.consent.checked) return bad("Tick the box so we can email you your invite.", form.consent);
+    if (!born) return bad("Enter your date of birth as dd/mm/yyyy, such as 04/07/1990.", "born");
+    if (ageOn(born) < 16) return bad("Tracky is for drivers aged 16 and over.", "born");
+    if (!form.consent.checked) return bad("Tick the box so we can email you your invite.", "consent");
     var cfg = window.TRACKY_ACCOUNTS;
     if (!cfg) return bad("This form isn't available right now. Write to info@trackyapp.eu instead.");
+    var row = { first_name: first.slice(0, 60), last_name: last.slice(0, 60), email: email, phone: phone,
+      birth_date: born, source: (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || null, consent: true };
+    if (PLATFORM_COLUMN) row.platform = which;
     button.disabled = true; say("Sending…");
     fetch(cfg.url + "/rest/v1/tester_requests", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + cfg.key, Prefer: "return=minimal" },
-      body: JSON.stringify({ first_name: first.slice(0, 60), last_name: last.slice(0, 60), email: email, phone: phone,
-        birth_date: born, source: (location.search.match(/[?&]src=([\w-]{1,30})/) || [])[1] || null, consent: true })
+      body: JSON.stringify(row)
     }).then(function (r) {
-      if (r.ok || r.status === 409) { form.reset(); say((r.status === 409 ? "You're already on the waitlist. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok"); }
+      if (r.ok || r.status === 409) { form.reset(); showPlatform(); say((r.status === 409 ? "You're already signed up. Check your inbox for your link." : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok"); }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
       .then(function () { button.disabled = false; });
   });
 })();
 
-// CarPlay example (Pro section): the gap band turns from green (ahead) to red (behind) and back,
+// CarPlay example (iPhone and Android section): the gap band turns from green (ahead) to red (behind) and back,
 // as it does on the car. Still for reduced motion.
 (function () {
   var band = document.querySelector(".cp2 .cp-band");
