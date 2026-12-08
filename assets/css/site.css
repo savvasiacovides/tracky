@@ -698,3 +698,9 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .form .tf-android { border-left: 4px solid var(--lime); padding: 4px 0 4px 14px; }
 .form .tf-android p { margin: 0 0 8px; }
 .form .platform .chips span { min-width: 96px; text-align: center; }
+
+/* Overlays (8 Dec 2026): four looks replaying together instead of behind tabs. */
+.looks-sec .looks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.looks-sec .look-tile { margin: 0; }
+.looks-sec .look-tile figcaption { margin-top: 8px; font-weight: 600; font-size: 15px; }
+@media (max-width: 760px) { .looks-sec .looks-grid { grid-template-columns: 1fr; } }

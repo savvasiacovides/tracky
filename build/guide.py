@@ -175,7 +175,7 @@ def col(k, name, idx, side, hidden):
             buy = (link(p["url"], f'Buy from {p["shop"]}', "button" + (" quiet" if side=="b" else ""))
                    + f'<p class="deal"><span data-deal>20 % off</span> with code <b>{e(p["code"])}</b>, applied by the link</p>')
         elif p.get("url"): buy = link(p["url"], "Buy now", "button" + (" quiet" if side=="b" else ""))
-        elif p.get("asin"): buy = link(p["asin"], "See price on Amazon", "button" + (" quiet" if side=="b" else ""))
+        elif p.get("asin"): buy = link(p["asin"], "Buy now", "button" + (" quiet" if side=="b" else ""))
         else: buy = f'<span class="free">{e(p.get("nobuy", "Not sold by our partners"))}</span>'
         out.append(f'<div class="c-buy {side}" data-c="{idx}"{h}>{buy}</div>')
     else:

@@ -14,7 +14,7 @@ def price(key):
 # Model pages on ReifenDirekt.de. A brand page ("_Reifen.html") is swapped by tyres/search.js for the tyre itself,
 # from the nightly feed. None: ReifenDirekt.de does not sell it (feed checked 25 Nov 2026).
 RD = {
- "pse": "/Bridgestone_Reifen.html",
+ "pse": None,   # 8 Dec 2026: the feed names it "Potenza Sport", like the older tyre; not linked (owner: Pilot Sport 4S is the pick)
  "ps4s": "/reifen/michelin/pilot-sport-4s.html",
  "pzr": "/Pirelli_Reifen.html",
  "trs": "/reifen/pirelli/p-zero-trofeo-rs.html",
@@ -32,21 +32,21 @@ RD = {
 USES = [
  dict(id="road", nav="Road & track days", icon="tyre", wrap=True, title="Road tyres that handle track days",
   why="For a car you drive every day, in all weather, and take on track a few times a season.",
-  verdict=[("Our pick: Bridgestone Potenza Sport Evo.", "It won sport auto’s 2026 summer tyre test, came second in Tyre Reviews’ 2026 performance tyre test and had the shortest dry braking in ACE’s 2026 test. It is also made in 17 inch sizes for smaller cars. The Pirelli P Zero R beat it in Tyre Reviews’ test, best in the dry and quickest in the wet, but Pirelli makes it for sports cars and supercars on 19 inch wheels and up. The Michelin Pilot Sport 4S won ACE’s 2026 test and is the long-standing favourite, with a 300 treadwear grade.")],
+  verdict=[("Our pick: Michelin Pilot Sport 4S.", "It won ACE’s 2026 summer tyre test and is the long-standing favourite, with a 300 treadwear grade, and you can buy it through Tracky in most sizes. The Bridgestone Potenza Sport Evo won sport auto’s 2026 summer tyre test, came second in Tyre Reviews’ 2026 performance tyre test and had the shortest dry braking in ACE’s test, but our partner does not sell it by that name yet. The Pirelli P Zero R won Tyre Reviews’ test, best in the dry and quickest in the wet, but Pirelli makes it for sports cars and supercars on 19 inch wheels and up.")],
   prods=[
-   P("Bridgestone Potenza Sport Evo", "Bridgestone", RD["pse"], "Our pick", "For a fast road car of any size that does track days", "Road, with track grip",
-     ["Won sport auto’s 2026 summer test", "Shortest dry braking in ACE’s 2026 test", "Made in 17 inch sizes too"], ["Loudest tyre in Tyre Reviews’ 2026 test"], top=True),
+   P("Michelin Pilot Sport 4S", "Michelin", RD["ps4s"], "Our pick", "For a fast road car that does track days, and the most miles from a set", "Road, and occasional track",
+     ["Won ACE’s 2026 summer test", "Treadwear 300 (UTQG)"], ["Less grip on track than a track tyre"], top=True),
+   P("Bridgestone Potenza Sport Evo", "Bridgestone", RD["pse"], "sport auto winner", "For a fast road car of any size that does track days", "Road, with track grip",
+     ["Won sport auto’s 2026 summer test", "Shortest dry braking in ACE’s 2026 test", "Made in 17 inch sizes too"], ["Loudest tyre in Tyre Reviews’ 2026 test"]),
    P("Pirelli P Zero R", "Pirelli", RD["pzr"], "Test winner", "For sports cars and supercars on big wheels", "Road, and occasional track",
      ["Won Tyre Reviews’ 2026 performance test", "Best in the dry, quickest in the wet there"], ["Sizes from 19 inch only", "Pirelli: not a dedicated track tyre"]),
-   P("Michelin Pilot Sport 4S", "Michelin", RD["ps4s"], "Long-lasting", "For the most miles from a set", "Road, and occasional track",
-     ["Won ACE’s 2026 summer test", "Treadwear 300 (UTQG)"], ["Less grip on track than a track tyre"]),
   ],
-  table=dict(cols=["Potenza Sport Evo", "P Zero R", "Pilot Sport 4S"], pick=0,
-   names=["Bridgestone Potenza Sport Evo", "Pirelli P Zero R", "Michelin Pilot Sport 4S"], rows=[
-   ("Made for", ["Fast road cars, EV ready", "Sports cars and supercars", "Road and occasional track"], []),
-   ("Rain", ["Top wet and dry score, sport auto 2026", "Quickest in the wet, Tyre Reviews 2026", "Wet and dry"], [1]),
-   ("Independent test, 2026", ["1st, sport auto; 2nd, Tyre Reviews", "1st of 8, Tyre Reviews", "1st of 10, ACE"], []),
-   ("Price", [price("pse"), price("pzr"), price("ps4s")], []),
+  table=dict(cols=["Pilot Sport 4S", "Potenza Sport Evo", "P Zero R"], pick=0,
+   names=["Michelin Pilot Sport 4S", "Bridgestone Potenza Sport Evo", "Pirelli P Zero R"], rows=[
+   ("Made for", ["Road and occasional track", "Fast road cars, EV ready", "Sports cars and supercars"], []),
+   ("Rain", ["Wet and dry", "Top wet and dry score, sport auto 2026", "Quickest in the wet, Tyre Reviews 2026"], [2]),
+   ("Independent test, 2026", ["1st of 10, ACE", "1st, sport auto; 2nd, Tyre Reviews", "1st of 8, Tyre Reviews"], []),
+   ("Price", [price("ps4s"), price("pse"), price("pzr")], []),
   ]),
   own="<b>Why not a track tyre?</b> A semi-slick wears fast on the road and has far less grip in the rain. If the car is your daily driver, a tyre from this group is the safer choice."),
 

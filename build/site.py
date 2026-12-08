@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261208"  # bump to refresh cached CSS and JS
+VERSION = "20261208c"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Join the beta", "/#join")
@@ -106,6 +106,20 @@ def lap_path():
     return d, sf, (sx, sy)
 
 
+# Owner, 8 December 2026: show that there are many overlays, not one. The four drawn looks replay at
+# once, side by side (they were behind tabs). The app has 20 (18 instrument clusters, Track Pro, Linear Track).
+LOOK_NAMES = [("trackpro", "Track Pro"), ("dials", "Three dials"), ("race", "Race display"), ("lcd", "Sage LCD")]
+
+def looks_grid():
+    svg = re.search(r"<svg[^>]*>.*?</svg>", part("looks_stage"), re.S).group(0)
+    tiles = []
+    for key, name in LOOK_NAMES:
+        one = re.sub(r'(<g class="look[^"]*" data-look="[^"]*")( hidden)?>', lambda m: m.group(1) + ('>' if f'data-look="{key}"' in m.group(1) else ' hidden>'), svg)
+        one = re.sub(r'aria-label="[^"]*"', f'aria-label="{name} overlay replaying a real lap of Achna Speedway"', one, count=1)
+        tiles.append(f'<figure class="look-tile"><div class="frame-16">{one}</div><figcaption>{name}</figcaption></figure>')
+    return ('<div class="looks-grid">' + "".join(tiles) + '</div>'
+            '<p class="caption">A real lap, replayed: Achna Speedway, 1:11.572. Tracky has 20 overlays, from twin dials to segmented displays; four are shown here.</p>')
+
 def home():
     tour = part("tour_grid")
     hero = f"""<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-stack">
@@ -126,9 +140,9 @@ def home():
 </div></section>"""
 
     looks = f"""<section class="sec looks-sec" aria-labelledby="looks-h"><div class="wrap">
-  <div class="sec-head"><h2 id="looks-h">Your lap. Your overlay.</h2>
-    <p class="lede">Film with a GoPro or the phone's own camera. Tracky draws your speed, revs, gap and the map over every lap, lined up to the frame, in the look you choose. The same real lap as above.</p></div>
-  {part("looks_stage")}
+  <div class="sec-head"><h2 id="looks-h">Your lap. 20 overlays to choose from.</h2>
+    <p class="lede">Film with a GoPro or the phone's own camera. Tracky draws your speed, revs, gap and the map over every lap, lined up to the frame. Pick the overlay that suits your car: here are four of them, replaying the same real lap.</p></div>
+  {looks_grid()}
 </div></section>"""
 
     phones = f"""<section class="sec phones-sec" id="phones" aria-labelledby="phones-h"><div class="wrap">
