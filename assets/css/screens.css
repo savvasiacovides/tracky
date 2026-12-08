@@ -389,3 +389,47 @@
 .big2 .two .t.sm b { font-size: 26px; text-align: center; font-variant-numeric: tabular-nums; }
 .big2 .flash { top: 12px; }
 
+
+/* CarPlay as it looks in a car (owner, 8 Dec 2026: "realistic"): the screen set in a dashboard, CarPlay's
+   own status rail and dock, and the Big gap page as the app draws it: the gap over four cards, then
+   LAST LAP | time | BEST LAP | time. */
+.cp-car { position: relative; padding: 18px 18px 0; border-radius: 30px 30px 18px 18px;
+  background: radial-gradient(120% 90% at 50% 0%, #2a2f37 0%, #15181d 55%, #0b0d10 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 50px 80px -40px rgba(0,0,0,.9); }
+.cp-bezel { position: relative; padding: 10px; border-radius: 18px; background: #050506;
+  box-shadow: inset 0 0 0 1px #24272c, inset 0 2px 3px rgba(255,255,255,.06), 0 10px 24px rgba(0,0,0,.6); }
+.cp-glare { position: absolute; inset: 10px; border-radius: 10px; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 28%, transparent 40%); }
+.cp-car .cp-screen { container-type: inline-size; aspect-ratio: 2.1 / 1; border-radius: 10px; grid-template-columns: 11% 1fr; background: #000; }
+.cp-car .cp-rail { background: #1c1c1e; padding: 5% 0 6%; justify-content: space-between; }
+.cp-status { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.cp-car .cp-clock { font-size: 2.6cqw; font-weight: 600; }
+.cp-net { display: flex; align-items: flex-end; gap: 1.5px; font-size: 1.7cqw; font-weight: 600; }
+.cp-net i { width: 2.5px; background: #fff; border-radius: 1px; }
+.cp-net i:nth-child(1) { height: 3px; } .cp-net i:nth-child(2) { height: 5px; } .cp-net i:nth-child(3) { height: 7px; } .cp-net i:nth-child(4) { height: 9px; margin-right: 2px; }
+.cp-dock { display: flex; flex-direction: column; align-items: center; gap: 11%; width: 100%; }
+.cp-car .cp-dock i { width: 62%; aspect-ratio: 1; border-radius: 24%; display: grid; place-items: center; overflow: hidden; }
+.cp-dock i svg { width: 58%; } .cp-dock i img { width: 100%; height: 100%; display: block; }
+.cp-dock .maps { background: linear-gradient(160deg, #4cd964, #1f9e3e); }
+.cp-dock .music { background: linear-gradient(160deg, #ff5e6c, #e4253b); }
+.cp-dock .tel { background: linear-gradient(160deg, #5ee46a, #23b33a); }
+.cp-dock .me { box-shadow: 0 0 0 2px #1c1c1e, 0 0 0 3.5px #fff; }
+.cp-car .cp-main { padding: 1.8% 2.2% 2.2%; gap: 2.4%; display: flex; flex-direction: column; }
+.cp-car .cp-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-size: 2.3cqw; }
+.cp-car .cp-bar b { font-weight: 600; }
+.cp-left, .cp-right { display: flex; gap: 1cqw; } .cp-right { justify-content: flex-end; }
+.cp-car .cp-btn { background: #2c2c2e; border-radius: 999px; padding: .45em 1.1em; font-weight: 600; display: inline-flex; align-items: center; }
+.cp-car .cp-btn.stop { color: #ff6961; }
+.cp-car .cp-btn.icon { padding: .45em .7em; } .cp-car .cp-btn.icon svg { width: 1.15em; height: 1.15em; }
+.cp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4%; }
+.cp-row.gap { flex: 58; } .cp-row.times { flex: 42; }
+.cp-cell { display: grid; place-items: center; border-radius: 9px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2c2c2e;
+  font-variant-numeric: tabular-nums; line-height: 1; text-align: center; }
+.cp-row.gap .cp-cell { background: #29a34a; font-size: 12.5cqw; font-weight: 800; box-shadow: none; transition: background-color .35s ease; }
+.cp2[data-tone="behind"] .cp-row.gap .cp-cell { background: #cc302b; }
+.cp-row.times .lbl { font-size: 3.4cqw; font-weight: 800; line-height: 1.15; }
+.cp-row.times .t { font-size: 4.6cqw; font-weight: 700; }
+.cp-row.times .best { color: #94e64d; }
+.cp-vents { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; padding: 16px 22px 18px; }
+.cp-vents span:not(.knob) { height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, #07080a 0 3px, #1b1e23 3px 9px); box-shadow: inset 0 1px 2px rgba(0,0,0,.8); }
+.cp-vents .knob { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4f57, #16181c 70%); box-shadow: 0 0 0 2px #0b0c0e, 0 3px 6px rgba(0,0,0,.6); }
