@@ -186,8 +186,11 @@
       call("rest/v1/my_consents", { auth: true, query: { select: "kind,granted" } }).catch(function () { return []; }),
       call("rest/v1/synced_files", { auth: true, query: { select: "name,media_key,bytes,modified_at", order: "modified_at.desc" } }).catch(function () { return []; }),
       call("rest/v1/shared_sessions", { auth: true, query: { select: "*", owner: "eq." + uid, order: "created_at.desc" } }).catch(function () { return []; }),
-      rpc("my_pro").catch(function () { return null; })
+      rpc("my_pro").catch(function () { return null; }),
+      // Sessions other drivers shared with a file this driver may open (the media service checks again).
+      call("rest/v1/shared_sessions", { auth: true, query: { select: "*", owner: "neq." + uid, media_key: "not.is.null", order: "created_at.desc", limit: "60" } }).catch(function () { return []; })
     ]);
+    data.inbox = got[6] || [];
     me = (got[0] && got[0][0]) || { id: uid, driver_name: "" };
     data.cars = got[1] || []; data.files = (got[3] || []).filter(function (f) { return /\.tracky$/i.test(f.name); });
     data.shared = got[4] || []; data.pro = got[5];
@@ -475,8 +478,60 @@
     a.appendChild(right);
     return a;
   }
+  // A session file from this computer into the account, as the app's own sync does: the file to the
+  // media service (private, s/<id>/…), then its row in synced_files. Only Tracky session files.
+  async function uploadSession(f, line) {
+    if (!/\.tracky$/i.test(f.name)) { line.textContent = f.name + " isn't a Tracky session file (.tracky)."; return; }
+    if (f.size > 95 * 1048576) { line.textContent = f.name + " is larger than 95 MB."; return; }
+    line.textContent = "Checking " + f.name + "…";
+    var h;
+    try { h = await window.TrackyFile.header(await f.slice(0, 8 * 1048576).arrayBuffer()); if (!h) throw new Error("too short"); }
+    catch (e) { line.textContent = f.name + " isn't a Tracky session file this page can read."; return; }
+    var id = String((h.summary && h.summary.id) || (h.legacy && h.legacy.id) || f.name.replace(/\.tracky$/i, ""));
+    var name = ("session." + id + ".tracky").replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 100);
+    if (data.files.some(function (x) { return x.name === name; })) { line.textContent = f.name + " is already in your account."; return; }
+    line.textContent = "Adding " + f.name + "…";
+    await fresh();
+    var res = await fetch(MEDIA + "/upload?kind=sync&ext=tracky&name=" + encodeURIComponent(name), { method: "PUT", headers: { Authorization: "Bearer " + session.access_token }, body: f });
+    if (!res.ok) { line.textContent = "Couldn't add " + f.name + " (" + res.status + "). Please try again."; return; }
+    var key = (await res.json()).key;
+    var row = { name: name, media_key: key, bytes: f.size, modified_at: new Date(f.lastModified || Date.now()).toISOString() };
+    await call("rest/v1/synced_files", { method: "POST", auth: true, prefer: "return=minimal,resolution=merge-duplicates", body: row });
+    data.files.unshift(row);
+    line.textContent = f.name + " is in your account. A phone signed in to it gets it the next time it restores from the account.";
+    await loadSessions();
+  }
+  function addBox() {
+    var d = el("div", "add-session"), b = el("label", "btn ghost", "Add a session from this computer"), inp = el("input");
+    inp.type = "file"; inp.accept = ".tracky"; inp.multiple = true; inp.className = "sr-only"; b.appendChild(inp);
+    var line = el("p", "hint");
+    inp.addEventListener("change", async function () {
+      var files = Array.prototype.slice.call(inp.files || []); inp.value = "";
+      for (var i = 0; i < files.length; i++) { try { await uploadSession(files[i], line); } catch (e) { line.textContent = e.message; } }
+    });
+    d.appendChild(b); d.appendChild(line);
+    return d;
+  }
+  function drawInbox(box) {
+    if (!data.inbox || !data.inbox.length) return;
+    box.appendChild(el("h2", "month", "Shared with you"));
+    var list = el("div", "slist");
+    data.inbox.forEach(function (r) {
+      var a = el("a", "srow"); a.href = "#session/" + encodeURIComponent("shared:" + r.id);
+      var mid = el("span", "mid");
+      mid.appendChild(el("b", null, r.title || r.track_name || "Session"));
+      mid.appendChild(el("span", null, [r.track_name, r.car_name, day(Date.parse(r.started_at || r.created_at), true)].filter(Boolean).join(", ")));
+      mid.appendChild(el("span", null, r.scope === "lap" ? "One lap" : "Whole session"));
+      a.appendChild(mid);
+      var right = el("span", "right"); right.appendChild(el("b", "fig", lap(r.best_lap_ms))); a.appendChild(right);
+      list.appendChild(a);
+    });
+    box.appendChild(list);
+  }
   function drawSessions() {
     var box = $("sessions"); box.textContent = "";
+    box.appendChild(addBox());
+    drawInbox(box);
     $("s-note").textContent = noSessionsText();
     if (!data.sessions.length) { box.appendChild(emptyState()); return; }
     var best = bestByTrack(), group = null, list = null;
@@ -504,8 +559,11 @@
   // driven, purple is the session's fastest, green beat every earlier lap, yellow did not. Invalid
   // laps get no colour and never count.
   function drawOne(key) {
-    var box = $("one"); box.textContent = "";
+    var box = $("one");
+    if (key.indexOf("shared:") === 0) return drawShared(key.slice(7));
     var s = data.sessions.find(function (x) { return x.key === key; });
+    if (box.dataset.key === key && box.dataset.full === "1" && s) return;   // already drawn: keep the open graphs
+    box.textContent = ""; box.dataset.key = key; box.dataset.full = s ? "1" : "";
     if (!s) { box.appendChild(el("p", "empty", data.files.length ? "Reading this session…" : "This session isn't in your account.")); return; }
     var head = el("div", "one-head");
     head.appendChild(outline(s.outline, "big"));
@@ -527,6 +585,51 @@
     box.appendChild(head);
     if (s.notes) box.appendChild(el("p", "notes", s.notes));
     box.appendChild(lapTable(s));
+    var f = data.files.find(function (x) { return x.name === s.file; });
+    if (f) box.appendChild(graphs(s, function () { return media(f.media_key); }));
+  }
+
+  // The session's charts and map, opened on request (the whole file is downloaded: a few MB to tens of MB).
+  function graphs(s, load) {
+    var sec = el("section", "tv"), h = el("h2", null, "Graphs"); sec.appendChild(h);
+    var go = el("button", "btn primary", "Open the graphs" + (s.bytes ? " (" + (s.bytes / 1048576).toFixed(1) + " MB)" : "")); go.type = "button";
+    var note = el("p", "hint", "Every lap along the track with speed, revs, pedals and g, compared with another lap. Opens here in your browser.");
+    sec.appendChild(note); sec.appendChild(go);
+    go.addEventListener("click", async function () {
+      go.disabled = true; go.textContent = "Opening…";
+      try {
+        var file = await window.TrackyTelemetry.read(await load());
+        sec.removeChild(go); sec.removeChild(note);
+        var laps = (s.laps.length ? s.laps.map(function (l) { return { number: l.number, startMs: l.startMs, endMs: l.startMs + l.ms, ms: l.ms, invalid: l.invalid }; })
+          : (file.insights.laps || []).map(function (l) { return { number: l.number, startMs: l.startMs, endMs: l.endMs, ms: l.endMs - l.startMs, invalid: !!l.invalid }; }));
+        var others = data.sessions.filter(function (o) { return o !== s && s.trackID && o.trackID === s.trackID && o.bestMs; })
+          .sort(function (a, b) { return a.bestMs - b.bestMs; }).slice(0, 10).map(function (o) {
+            var of = data.files.find(function (x) { return x.name === o.file; });
+            return { label: [day(o.startedAt), o.car, lap(o.bestMs)].filter(Boolean).join(" · "),
+              load: async function () { if (!of) throw new Error("not in your account"); var b = window.TrackyTelemetry.bestLapOf(await window.TrackyTelemetry.read(await media(of.media_key))); if (!b) throw new Error("no lap with GPS positions"); return b; } };
+          });
+        var host = el("div"); sec.appendChild(host);
+        window.TrackyTelemetry.Viewer(host, { file: file, laps: laps, others: others });
+      } catch (e) { go.disabled = false; go.textContent = "Try again"; note.textContent = "The session could not be opened: " + e.message; }
+    });
+    return sec;
+  }
+
+  // A session another driver shared with a file: its laps and graphs, read from the file itself.
+  function drawShared(id) {
+    var box = $("one");
+    if (box.dataset.key === "shared:" + id && box.dataset.full === "1") return;
+    box.textContent = ""; box.dataset.key = "shared:" + id;
+    var r = (data.inbox || []).find(function (x) { return x.id === id; });
+    if (!r) { box.appendChild(el("p", "empty", data.inbox ? "This shared session isn't available to you." : "Reading…")); return; }
+    box.dataset.full = "1";
+    var head = el("div", "one-head"), t = el("div");
+    t.appendChild(el("h1", null, r.title || r.track_name || "Shared session"));
+    t.appendChild(el("p", "sub", ["Shared with you", day(Date.parse(r.started_at || r.created_at), true), r.track_name, r.car_name].filter(Boolean).join(", ")));
+    head.appendChild(t); box.appendChild(head);
+    var file = null;
+    var sec = graphs({ laps: [] }, async function () { if (!file) file = await media(r.media_key); return file; });
+    box.appendChild(sec);
   }
   function lapTable(s) {
     var wrap = el("div", "laps-wrap"), table = el("table", "laps");
