@@ -304,7 +304,7 @@
       if (r.ok || r.status === 409) {
         form.reset(); choose(which);
         say((r.status === 409 ? "You're already signed up. Check your inbox." : which === "android"
-          ? "You're in. Check your inbox: we'll email you the Google Play link as soon as Tracky for Android opens for testing."
+          ? "You're in. Check your inbox: your Google Play link is on its way."
           : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok");
       }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }

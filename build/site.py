@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261209b"  # bump to refresh cached CSS and JS
+VERSION = "20261209c"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Join the beta", "/#join")
@@ -161,9 +161,9 @@ def home():
       </article>
       <article class="phone-card" aria-labelledby="ph-and">
         <h3 id="ph-and">Tracky for Android</h3>
-        <p class="state">Open testing on Google Play, after Google's review</p>
-        <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Open to everyone once Google has reviewed it</li></ul>
-        <a class="btn" href="#join" data-platform="android">Hear when it opens</a>
+        <p class="state">Public beta on Google Play</p>
+        <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Google Play link by email, straight after you sign up</li></ul>
+        <a class="btn primary" href="#join" data-platform="android">Join the Android beta</a>
       </article>
     </div>
     <div>{part("carplay")}</div>
@@ -191,7 +191,7 @@ def home():
     <h3 class="steps-h">iPhone</h3>
     <ol class="tf-steps"><li>Sign up here.</li><li>Open our email: it has your install link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
     <h3 class="steps-h">Android</h3>
-    <p>Tracky for Android opens for testing on Google Play once Google has reviewed it.</p>
+    <ol class="tf-steps"><li>Sign up here.</li><li>Open our email: it has your Google Play link.</li><li>On your Android phone, open the link, tap Become a tester, then install Tracky from Google Play.</li></ol>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
   <div><h3 class="form-h" id="form-h">Join the beta</h3>
   {part("tester_form")}</div>
