@@ -19,6 +19,9 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
+  // The sign-in a reset link gave (owner, 9 December 2026): the new password goes with it alone,
+  // whatever sign-in this browser holds besides (on 8 December one went to another account).
+  var recovering = null;
   var session = load(), me = null, data = { sessions: [], files: [], cars: [], shared: [], posts: [], pro: null };
 
   // ---------------------------------------------------------------- storage
@@ -912,13 +915,20 @@
     try { await call("auth/v1/recover", { method: "POST", query: { redirect_to: HERE }, body: { email: email } }); say("If there is an account for " + email + ", we've sent it a link to choose a new password."); }
     catch (e) { say(e.message, true); }
   });
+  function askNewPassword() {
+    var who = recovering && recovering.user && recovering.user.email;
+    say(who ? "Choose a new password for " + who + "." : "Choose a new password for your account.");
+    return show("password");
+  }
   async function setPassword(ev) {
     ev.preventDefault(); var f = ev.target;
     if (f.password.value.length < SHORTEST_PASSWORD) return say("Please use at least " + SHORTEST_PASSWORD + " characters.", true);
     if (f.password2 && f.password.value !== f.password2.value) return say("The two passwords don't match. Type the same new password twice.", true);
     busy(f, true);
     try {
+      if (recovering) session = recovering;
       await call("auth/v1/user", { method: "PUT", auth: true, body: { password: f.password.value } });
+      recovering = null;
       f.reset();
       // Owner, 8 December 2026: a changed password signs the account out everywhere (the phones too, within the hour),
       // and here at once, so the new one is used to sign in again.
@@ -981,7 +991,7 @@
       }
       try {
         keep(await call("auth/v1/verify", { method: "POST", body: { type: type, token_hash: q.get("token_hash") } }));
-        if (type === "recovery") { say("Choose a new password for your account."); return show("password"); }
+        if (type === "recovery") { recovering = session; return askNewPassword(); }
         say("Your email is confirmed. Welcome to Tracky. You can sign in with this account in the app too.");
       } catch (e) { say(/expired|invalid/i.test(e.message) ? "This link has expired or was already used. Sign in, or ask for a new link." : e.message, true); }
       return show();
@@ -993,7 +1003,7 @@
         expires_at: Number(h.get("expires_at")) || Math.floor(Date.now() / 1000) + Number(h.get("expires_in") || 3600), user: null });
       history.replaceState(null, "", HERE);
       try { session.user = await call("auth/v1/user", { auth: true }); save(session); } catch (e) { say(e.message, true); }
-      if (h.get("type") === "recovery") { say("Choose a new password for your account."); return show("password"); }
+      if (h.get("type") === "recovery") { recovering = session; return askNewPassword(); }
       say("Your email is confirmed. Welcome to Tracky.");
     }
     show();
