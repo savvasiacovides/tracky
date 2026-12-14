@@ -1,0 +1,5 @@
+# Tracky (trackyapp.eu): every search engine and AI assistant may read the public pages.
+User-agent: *
+Allow: /
+
+Sitemap: https://trackyapp.eu/sitemap.xml
