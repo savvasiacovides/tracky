@@ -13,12 +13,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261209b"  # bump to refresh cached CSS and JS
+VERSION = "20261214a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
-JOIN = ("Join the beta", "/#join")
+JOIN = ("Get Tracky", "/#join")
 FOOT = [
-    ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Join the beta", "/#join")]),
+    ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
     ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996")]),
@@ -75,7 +75,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
   <div class="grid">
     <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
-      <p>Telemetry, redefined. On iPhone and Android, in testing now.</p></div>
+      <p>Telemetry, redefined. On Google Play now; iPhone in public beta.</p></div>
     {foot}
   </div>
   <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
@@ -126,13 +126,13 @@ def looks_grid():
 def home():
     tour = part("tour_grid")
     hero = f"""<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-stack">
-  <h1 class="mega" id="hero-h"><img src="/assets/icon-512.png" alt="" width="512" height="512"><span>Tracky</span></h1>
+  <h1 class="mega with-get" id="hero-h"><img src="/assets/icon-512.png" alt="" width="512" height="512"><span>Tracky</span></h1>
+  <div class="cta store-cta hero-get"><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dhero" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a><a class="btn primary" href="#join" data-platform="iphone">iPhone: join the beta</a></div>
   <div class="stage">{part("hero_phone")}</div>
   <div class="pitch">
     <p class="tagline">Telemetry, redefined.</p>
     <p class="lede">Lap times, sectors, engine data and video for every lap of your track day. On iPhone and Android.</p>
-    <div class="cta"><a class="btn primary" href="#join">Join the beta</a><a class="btn" href="#app">See the app</a></div>
-    <p class="platforms"><a href="#phones">iPhone: public beta on TestFlight. Android: open testing on Google Play, after Google's review.</a></p>
+    <p class="platforms"><a href="#phones">Android: on Google Play now. iPhone: public beta on TestFlight.</a></p>
   </div>
 </div></section>"""
 
@@ -150,7 +150,7 @@ def home():
 
     phones = f"""<section class="sec phones-sec" id="phones" aria-labelledby="phones-h"><div class="wrap">
   <div class="sec-head"><h2 id="phones-h">iPhone and Android.</h2>
-    <p class="lede">One Tracky on both phones: the same timing, devices, graphs, video, coach and Paddock, with one account. Everything is free while Tracky is in testing.</p></div>
+    <p class="lede">One Tracky on both phones: the same timing, devices, graphs, video, coach and Paddock, with one account. Everything is free.</p></div>
   <div class="plans-grid">
     <div class="phone-cards">
       <article class="phone-card" aria-labelledby="ph-ios">
@@ -161,9 +161,9 @@ def home():
       </article>
       <article class="phone-card" aria-labelledby="ph-and">
         <h3 id="ph-and">Tracky for Android</h3>
-        <p class="state">Open testing on Google Play, after Google's review</p>
-        <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Open to everyone once Google has reviewed it</li></ul>
-        <a class="btn" href="#join" data-platform="android">Hear when it opens</a>
+        <p class="state">On Google Play now</p>
+        <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Install it straight from Google Play, no sign-up needed</li></ul>
+        <a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dphones" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
       </article>
     </div>
     <div>{part("carplay")}</div>
@@ -187,13 +187,15 @@ def home():
 
     join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
   <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">Tracky is in testing and free. Choose your phone, leave your details, and we'll email you the way in.</p>
+    <p class="lede">Android: install Tracky from Google Play. iPhone: leave your details and we'll email you the way into the free beta.</p>
     <h3 class="steps-h">iPhone</h3>
     <ol class="tf-steps"><li>Sign up here.</li><li>Open our email: it has your install link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
     <h3 class="steps-h">Android</h3>
-    <p>Tracky for Android opens for testing on Google Play once Google has reviewed it.</p>
+    <p>Tracky is on Google Play. Tap the button, then Install.</p>
+    <a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Djoin" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
+    <p class="fine">Google Play and the Google Play logo are trademarks of Google LLC.</p>
     <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
-  <div><h3 class="form-h" id="form-h">Join the beta</h3>
+  <div><h3 class="form-h" id="form-h">Join the iPhone beta</h3>
   {part("tester_form")}</div>
 </div></section>"""
 
