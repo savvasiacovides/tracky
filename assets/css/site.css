@@ -705,3 +705,14 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .looks-sec .look-tile { margin: 0; }
 .looks-sec .look-tile figcaption { margin-top: 8px; font-weight: 600; font-size: 15px; }
 @media (max-width: 760px) { .looks-sec .looks-grid { grid-template-columns: 1fr; } }
+
+/* Google Play's own badge (owner, 14 December 2026): one button, easy to find. The image has Google's padding built in. */
+.play-badge { display: inline-flex; align-items: center; line-height: 0; border-radius: 10px; }
+.play-badge img { height: 74px; width: auto; margin: -11px -9px; }
+.play-badge:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.store-cta { align-items: center; }
+.phone-card .play-badge, .join-grid .play-badge, .form .tf-android .play-badge { margin: 4px 0 6px; }
+@media (max-width: 600px) { .play-badge img { height: 66px; } }
+.hero .mega.with-get { margin-bottom: 6px; }
+.hero .hero-get { justify-content: center; margin: 0 0 22px; position: relative; z-index: 2; }
+@media (max-width: 640px) { .hero .mega.with-get { margin-bottom: 10px; } }

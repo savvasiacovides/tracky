@@ -201,9 +201,9 @@
 // Beta sign-up: the form adds one request to the tester list (insert only; nobody can read the list
 // through the website). The server emails the invite with the TestFlight link at once.
 // A repeat of the same email counts as already on the list.
-// Platform (8 December 2026): "platform" goes into the insert (column added by RUN ME 46). The server sends an
-// Android sign-up "you're on the list" until Google has approved open testing, then the Google Play link.
-// PLATFORM_COLUMN false would close Android sign-ups again (shows the "email us" note instead).
+// Platform (8 December 2026): "platform" goes into the insert (column added by RUN ME 46).
+// Android is on Google Play (owner, 14 December 2026: "make it very easy for clients to download it"):
+// choosing Android shows the Google Play button instead of the sign-up, so nobody waits for an email.
 (function () {
   var PLATFORM_COLUMN = true;
   var form = document.querySelector(".tester-form");
@@ -214,7 +214,7 @@
 
   function platform() { var c = form.querySelector("input[name=platform]:checked"); return c ? c.value : "iphone"; }
   function showPlatform() {
-    var android = platform() === "android", closed = android && !PLATFORM_COLUMN;
+    var android = platform() === "android", closed = android;
     details.hidden = closed; androidNote.hidden = !closed;
     button.textContent = android ? "Join the Android beta" : "Join the iPhone beta";
     say("");
