@@ -305,7 +305,7 @@
         form.reset(); choose(which);
         say((r.status === 409 ? "You're already signed up. Check your inbox." : which === "android"
           ? "You're in. Check your inbox: we'll email you the Google Play link as soon as Tracky for Android opens for testing."
-          : "You're in. Check your inbox: your install link is on its way.") + " Not there? Look in Promotions, Updates or spam.", "ok");
+          : "You're in. Check your inbox: your install link is on its way.") + " Not there? Check your Junk or Spam folder just in case, and in Gmail also Promotions and Updates.", "ok");
       }
       else { say("That didn't go through. Try again, or write to info@trackyapp.eu.", "bad"); }
     }).catch(function () { say("No connection. Try again, or write to info@trackyapp.eu.", "bad"); })
