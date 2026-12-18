@@ -45,7 +45,7 @@ KINDS = [
 
  dict(id="obd", nav="Engine data", icon="obd", title="OBD reader: see what the engine did",
   why="Your lap tells you where you were slow. The OBD reader tells you why: revs, throttle, speed and temperatures from the car itself, on the same graph as every lap.",
-  verdict=[("Our pick: OBDLink MX+.", "It is the reader we use in our own cars. In our own car it delivered about 30 rev readings a second. It also reads more of a car’s networks than the others here. If you want to spend less, the Carista OBD works with Tracky and is a fraction of the price. The OBDLink CX suits BMW and MINI owners who also code their car with BimmerCode.")],
+  verdict=[("Our pick: OBDLink MX+.", "It is the reader we use in our own cars. In our own car it delivered about 30 rev readings a second. It also reads more of a car’s networks than the others here. If you want to spend less, the Carista OBD works with Tracky and is a fraction of the price. The Dragy OBD II is new: we have one and are testing it with Tracky now.")],
   prods=[
    dict(name="OBDLink MX+", shown="OBDLink® MX+™", brand="OBDLink", asin="B07JFRFJG6", badge="Our pick", top=True, forwho="For the fastest engine data",
         status=("yes","Tested with Tracky in our cars"), facts=[("~30 / s","rev readings in our car"),("STN2255","chip, faster than ELM327"),("MS-CAN, SW-CAN","extra networks"),("Classic","Bluetooth, made for iPhone")],
@@ -53,16 +53,16 @@ KINDS = [
    dict(name="Carista OBD", brand="Carista", asin="B0BBS73F6J", badge="Best value", forwho="For engine data on a budget",
         status=("yes","Tested with Tracky"), facts=[("Bluetooth LE","connects to iPhone and Android"),("ELM327","v1.4 command set"),("Diagnostics","in Carista’s own app")],
         pros=["Works with Tracky out of the box","Costs a fraction of the MX+"], cons=["We have not measured its data rate yet"]),
-   dict(name="OBDLink CX", shown="OBDLink® CX™", brand="OBDLink", asin="B08NFLL3NT", badge="For BMW and MINI", forwho="For BMW and MINI owners who code",
-        status=("","Supported by Tracky, not yet tested by us"), facts=[("Bluetooth 5.1","LE"),("HS-CAN","pins 6 and 14 only"),("<1 mA","sleep current"),("BimmerCode","co-developed")],
-        pros=["Made with BimmerCode for coding","Can stay plugged in"], cons=["Does not support every OBD-II protocol","Not yet tested with Tracky"]),
+   dict(name="Dragy OBD II", brand="Dragy", url="https://godragy.com/dragy-obd", badge="Testing now", forwho="For Dragy owners who want engine data too",
+        status=("soon","Being tested with Tracky now"), facts=[("Bluetooth 5.0","LE"),("CAN","optimised for CAN cars, maker’s word"),("Standard OBD","modes in other apps")],
+        pros=["Works with apps that read standard BLE OBD II","Optimised for CAN cars, maker’s word"], cons=["Its fastest modes work only in Dragy’s own app","Maker: needs a Dragy GPS meter for now"]),
   ],
-  table=dict(cols=["OBDLink MX+","Carista OBD","OBDLink CX"], pick=0, rows=[
-   ("Connection",["Classic Bluetooth","Bluetooth LE","Bluetooth LE 5.1"],[]),
-   ("Car coverage",["All OBD-II, plus MS-CAN and SW-CAN","OBD-II","HS-CAN only"],[0]),
+  table=dict(cols=["OBDLink MX+","Carista OBD","Dragy OBD II"], pick=0, rows=[
+   ("Connection",["Classic Bluetooth","Bluetooth LE","Bluetooth LE 5.0"],[]),
+   ("Car coverage",["All OBD-II, plus MS-CAN and SW-CAN","OBD-II","OBD-II, optimised for CAN"],[0]),
    ("Data rate with Tracky",["~30 rev readings / s (our car)","Not measured yet","Not measured yet"],[0]),
-   ("Tested with Tracky",["Yes","Yes","Not yet"],[0,1]),
-   ("Price",["AMZ:B07JFRFJG6","AMZ:B0BBS73F6J","AMZ:B08NFLL3NT"],[]),
+   ("Tested with Tracky",["Yes","Yes","Testing now"],[0,1]),
+   ("Price",["AMZ:B07JFRFJG6","AMZ:B0BBS73F6J","From Dragy"],[]),
   ]),
   own="<b>Already have a reader?</b> Most Bluetooth LE OBD readers that speak the ELM327 language work with Tracky, whatever they are called. Plug it in, switch the ignition on and add it in Tracky. Not every car sends gear or oil pressure over standard OBD.",
   note="OBDLink® is a registered trademark of OBD Solutions, LLC."),
