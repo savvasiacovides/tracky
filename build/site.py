@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261215a"  # bump to refresh cached CSS and JS
+VERSION = "20261218a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -151,8 +151,7 @@ def home():
     phones = f"""<section class="sec phones-sec" id="phones" aria-labelledby="phones-h"><div class="wrap">
   <div class="sec-head"><h2 id="phones-h">iPhone and Android.</h2>
     <p class="lede">One Tracky on both phones: the same timing, devices, graphs, video, coach and Paddock, with one account. Everything is free.</p></div>
-  <div class="plans-grid">
-    <div class="phone-cards">
+  <div class="phone-cards three">
       <article class="phone-card" aria-labelledby="ph-ios">
         <h3 id="ph-ios">Tracky for iPhone</h3>
         <p class="state">Public beta on Apple's TestFlight</p>
@@ -165,8 +164,12 @@ def home():
         <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Install it straight from Google Play, no sign-up needed</li></ul>
         <a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dphones" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
       </article>
-    </div>
-    <div>{part("carplay")}</div>
+      <article class="phone-card" aria-labelledby="ph-cp">
+        <h3 id="ph-cp">Tracky on CarPlay</h3>
+        <p class="state">With iPhone, on the car's own screen</p>
+        <ul><li>Your gap to your best lap, as large as CarPlay allows</li><li>Green when you are ahead, red when you are behind</li><li>Your last lap and your best lap beside it</li></ul>
+        <a class="btn" href="#join" data-platform="iphone">Join the iPhone beta</a>
+      </article>
   </div>
 </div></section>"""
 
