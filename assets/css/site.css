@@ -759,3 +759,4 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .prose th { color: var(--text-2); font-weight: 650; white-space: nowrap; }
 .prose-grid > * { min-width: 0; }
 .prose table th, .prose table td { min-width: 7.5em; }
+.prose .tm { font-size: 14px; color: var(--text-2); }

@@ -300,10 +300,10 @@ dict(
  category="tested",
  publish="2026-12-31",
  nav="OBDLink MX+ tested",
- title="OBDLink MX+ tested on track day data: how fast car data really comes in",
- h1="OBDLink MX+ tested",
- desc="Our test of the OBDLink MX+ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.",
- lede="An OBD reader plugs into your car's diagnostic port and passes on what the car's computers report: revs, throttle, speed, temperatures. We recorded the OBDLink MX+ with Tracky on several drives and measured how fresh each value really is.",
+ title="OBDLink® MX+™ tested on track day data: how fast car data really comes in",
+ h1="OBDLink® MX+™ tested",
+ desc="Our test of the OBDLink® MX+™ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.",
+ lede="An OBD reader plugs into your car's diagnostic port and passes on what the car's computers report: revs, throttle, speed, temperatures. We recorded the OBDLink® MX+™ with Tracky on several drives and measured how fresh each value really is.",
  keywords=["obdlink mx+", "obdlink mx+ review", "obd2 data logger", "obd reader for track days", "obd2 lap timer", "car data logger"],
  related=["how-we-test-equipment", "how-to-read-telemetry", "racebox-mini-tested", "lap-timer"],
  disclosure=DISCLOSE_OBD,
@@ -344,6 +344,7 @@ dict(
 <li><strong>Bluetooth LE readers</strong> such as the Veepeak OBDCheck BLE+ connect to an iPhone without Apple's accessory programme and usually cost less. Our side-by-side speed test of these readers is next; we will add the numbers here.</li>
 <li><strong>A wired data logger</strong> reading the car's network directly gives far higher rates and more channels. It is the right tool for racing; it costs much more and needs fitting.</li>
 </ul>
+<p class="tm">OBDLink® is a registered trademark of OBD Solutions, LLC.</p>
 """,
  faqs=[
   ("How fast is the OBDLink MX+?", "In our tests it answered about 50 to 56 requests a second, giving revs, speed and pedal position about 23 times a second each."),
