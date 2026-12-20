@@ -814,3 +814,9 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .gcards.compact .gcard-meta { justify-content: flex-start; }
 .gcards.compact .gcard-meta > span:last-child { display: none; }
 .gcards.compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+
+/* Invite page (/i/), Bring a driver: 20 December 2026 */
+.invite { text-align: left; }
+.invite-mark { border-radius: 14px; display: block; margin-bottom: 18px; }
+.invite .store-cta { margin-top: 26px; }
+.invite-note { margin-top: 18px; color: var(--text-2); font-size: 15px; max-width: 34em; }

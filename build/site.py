@@ -18,7 +18,7 @@ import guide, tyres_data, guides_content, guide_art  # noqa: E402
 # guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 
-VERSION = "20261220e"  # bump to refresh cached CSS and JS
+VERSION = "20261220f"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -557,6 +557,43 @@ def sitemap_and_llms():
     print("wrote llms.txt")
 
 
+# ---------------------------------------------------------------- Invite links
+
+def raw_write(rel, text):
+    """A page that is not listed in the sitemap (invite page, not-found page)."""
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(text)
+    print("wrote", rel, len(text))
+
+
+def invite():
+    """trackyapp.eu/i/<username> (owner, 19 December 2026: Bring a driver; spec claude/referral-spec.md).
+    GitHub Pages has no per-driver pages: /i/<username> is answered by 404.html, which sends the visitor
+    here as /i/?u=<username>&src=invite; on an iPhone with Tracky, iOS opens the app instead (applinks /i/*).
+    No reward is offered to the invited driver (App Store and Google Play rules); the inviter's name is
+    not looked up, only the @username in the link is shown."""
+    body = f"""<div class="wrap page-head invite">
+  <img class="invite-mark" src="/assets/icon-96.png" alt="" width="64" height="64">
+  <h1 data-invite-title>You're invited to Tracky</h1>
+  <p class="lede">Lap timing, telemetry and video for track days. Free on iPhone and Android.</p>
+  {store_badges("invite")}
+  <p class="invite-note" data-invite-note hidden>On iPhone: when you create your account, add <b data-invite-name></b> as who invited you. On Android it is filled in for you.</p>
+</div>"""
+    raw_write("i/index.html", shell("invite", "You're invited to Tracky", "Lap timing, telemetry and video for track days. Free on iPhone and Android.",
+                                    "/i/", body, js=("/assets/invite.js",), head_extra='<meta name="robots" content="noindex">'))
+
+
+def not_found():
+    body = """<div class="wrap page-head">
+  <h1>This page isn't here</h1>
+  <p class="lede">It may have moved. <a href="/">Go to the home page</a> or <a href="/guides/">read the guides</a>.</p>
+</div>"""
+    raw_write("404.html", shell("notfound", "Tracky: lap timing, telemetry and video for track days",
+                                "Lap timing, telemetry and video for track days. Free on iPhone and Android.", "/", body,
+                                js=("/assets/notfound.js",), head_extra='<meta name="robots" content="noindex">'))
+
+
 # ---------------------------------------------------------------- Account
 
 def account():
@@ -571,4 +608,4 @@ def account_delete():
 
 
 if __name__ == "__main__":
-    home(); guides(); gear(); tyres(); support(); privacy(); account(); account_delete(); sitemap_and_llms()
+    home(); guides(); gear(); tyres(); support(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
