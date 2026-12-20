@@ -8,12 +8,18 @@
 - [Tracky on Google Play](https://play.google.com/store/apps/details?id=eu.trackyapp.tracky): Android
 - [Features](https://trackyapp.eu/#app): lap and sector timing, live gap to your best lap, engine data from OBD readers, video overlays, the coach, the Paddock
 
-## Track day guides
+## Start here
 
 - [Your first track day](https://trackyapp.eu/guides/first-track-day/): What a track day is, how HPDE and open pit lane days work, what happens on the day, the flags, overtaking rules and how to get faster safely.
 - [Track day checklist](https://trackyapp.eu/guides/track-day-checklist/): How to prepare your car for a track day (tyres, brakes, fluids, wheels) and everything to bring on the day, as a checklist you can work through the week before.
+
+## Drive faster
+
 - [The racing line explained](https://trackyapp.eu/guides/racing-line/): What the racing line is, why it is faster, and how to find the braking point, turn-in, apex and exit of a corner on a track day.
 - [Trail braking explained](https://trackyapp.eu/guides/trail-braking/): What trail braking is, why it helps the car turn, and how to practise it safely on a track day, step by step.
+
+## Lap timing and data
+
 - [How lap timers work](https://trackyapp.eu/guides/lap-timer/): How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.
 - [How to read telemetry](https://trackyapp.eu/guides/how-to-read-telemetry/): A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.
 

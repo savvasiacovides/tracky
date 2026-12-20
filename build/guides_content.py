@@ -10,9 +10,20 @@ circuit's own rules always come first, and every guide says so. Tracky's own cla
 UPDATED = "2026-12-20"
 UPDATED_TEXT = "20 December 2026"
 
+CATEGORIES = [("start", "Start here"), ("driving", "Drive faster"), ("prep", "Car preparation and mods"),
+              ("data", "Lap timing and data"), ("tested", "Equipment we tested")]
+CATEGORY_BLURBS = [
+    ("start", "New to track days? How the day works, what to bring and the rules on track."),
+    ("driving", "Technique that finds time: lines, braking, vision and how to use your laps to learn."),
+    ("prep", "What to check, change and pack before the car goes on track, starting with the changes that matter most."),
+    ("data", "How lap timers, GPS receivers and car data work, and how to read what they record."),
+    ("tested", "Gear we have used with Tracky ourselves: how we tested it, what we measured, what it does well and where something else is better."),
+]
+
 GUIDES = [
 dict(
  slug="first-track-day",
+ category="start",
  nav="First track day",
  title="Your first track day: a complete beginner's guide (and what HPDE means)",
  h1="Your first track day",
@@ -54,9 +65,10 @@ dict(
 <tr><td>Black</td><td>Come into the pit lane, often with your number shown.</td></tr>
 <tr><td>Chequered</td><td>The session is over: do a slow lap and come in.</td></tr>
 </table>
+<p>Every flag, and what to do when you see it: <a href="/guides/track-day-flags/">track day flags explained</a>.</p>
 
 <h2 id="overtaking">Overtaking and etiquette</h2>
-<p>Most track days only allow overtaking on straights, and some only on the left or the right. Many ask the car behind to wait for the car in front to signal it past with an indicator or a hand. Check your mirrors often, especially on straights, and let faster cars through early. A clean, predictable day matters more than a fast one.</p>
+<p>Most track days only allow overtaking on straights, and some only on the left or the right. Many ask the car behind to wait for the car in front to signal it past with an indicator or a hand. Check your mirrors often, especially on straights, and let faster cars through early. A clean, predictable day matters more than a fast one. More in <a href="/guides/track-day-etiquette/">track day etiquette and overtaking</a>.</p>
 
 <h2 id="faster">How to get faster, safely</h2>
 <ul>
@@ -81,6 +93,7 @@ dict(
 
 dict(
  slug="track-day-checklist",
+ category="start",
  nav="Track day checklist",
  title="Track day checklist: how to prepare your car and what to bring",
  h1="Track day checklist",
@@ -92,13 +105,13 @@ dict(
 <h3>Tyres</h3>
 <ul>
 <li>Check the tread depth and look for cuts, bulges and uneven wear on both edges.</li>
-<li>Note your normal cold pressures. On track, pressures rise as the tyres heat up, so you will check them again after each session.</li>
+<li>Note your normal cold pressures. On track, pressures rise as the tyres heat up, so you will check them again after each session (see <a href="/guides/track-day-tyre-pressures/">track day tyre pressures</a>).</li>
 <li>Track tyres are optional for a first day. A good road tyre in good condition is fine. Compare tyres for track use on our <a href="/tyres/">tyres page</a>.</li>
 </ul>
 <h3>Brakes</h3>
 <ul>
 <li>Check the pad thickness on every wheel. A track day can use as much pad as weeks on the road.</li>
-<li>Change the brake fluid if it is old or you don't know its age. Fluid absorbs water over time, and wet fluid boils at a lower temperature, which feels like a soft or long pedal.</li>
+<li>Change the brake fluid if it is old or you don't know its age. Fluid absorbs water over time, and wet fluid boils at a lower temperature, which feels like a soft or long pedal. More in <a href="/guides/brake-fluid-track-days/">brake fluid for track days</a>.</li>
 <li>Look at the discs for deep grooves or cracks.</li>
 </ul>
 <h3>Fluids and the engine</h3>
@@ -116,7 +129,7 @@ dict(
 <h2 id="night">The night before: what to bring</h2>
 <ul>
 <li>Driving licence (the card), booking confirmation and the organiser's rules.</li>
-<li>Helmet to the standard the organiser names, or book a hire helmet.</li>
+<li>Helmet to the standard the organiser names, or book a hire helmet (see <a href="/guides/track-day-helmets/">helmets for track days</a>).</li>
 <li>Long sleeves and trousers, and thin-soled shoes for good pedal feel. Gloves if you like them.</li>
 <li>Tyre pressure gauge, torque wrench and the right socket.</li>
 <li>Fuel: track driving uses far more than road driving. Arrive with a full tank and know where to refuel.</li>
@@ -153,6 +166,7 @@ dict(
 
 dict(
  slug="racing-line",
+ category="driving",
  nav="The racing line",
  title="The racing line explained: braking point, turn-in, apex and exit",
  h1="The racing line explained",
@@ -197,6 +211,7 @@ dict(
 
 dict(
  slug="trail-braking",
+ category="driving",
  nav="Trail braking",
  title="Trail braking explained: what it is and how to learn it on a track day",
  h1="Trail braking explained",
@@ -240,6 +255,7 @@ dict(
 
 dict(
  slug="lap-timer",
+ category="data",
  nav="How lap timers work",
  title="Lap timer apps and GPS lap timers: how they work and how accurate they are",
  h1="How lap timers work",
@@ -260,7 +276,7 @@ dict(
 </table>
 
 <h2 id="phone">Is a phone good enough?</h2>
-<p>For a first track day, yes. It shows your lap times, how consistent you are and which laps were best. If you want to compare small changes, sector by sector, add a GPS receiver. See the receivers we compare on our <a href="/gear/">gear page</a>.</p>
+<p>For a first track day, yes. It shows your lap times, how consistent you are and which laps were best. If you want to compare small changes, sector by sector, add a GPS receiver. See the receivers we compare on our <a href="/gear/">gear page</a> and <a href="/guides/racebox-mini-tested/">our RaceBox Mini test</a>; for mounting and heat, <a href="/guides/phone-lap-timer-mount-heat/">using your phone as a lap timer</a>.</p>
 
 <h2 id="features">What to look for in a lap timer app</h2>
 <ul>
@@ -285,6 +301,7 @@ dict(
 
 dict(
  slug="how-to-read-telemetry",
+ category="data",
  nav="Reading telemetry",
  title="How to read telemetry: speed traces, braking points and time gained",
  h1="How to read telemetry",
@@ -321,7 +338,7 @@ dict(
 <p>One change at a time makes it clear what worked.</p>
 
 <h2 id="obd">Engine data: what an OBD reader adds</h2>
-<p>Most cars sold in the US since the late 1990s and in Europe since the early 2000s have an OBD port, usually under the dashboard. A Bluetooth OBD reader plugged into it sends revs, throttle, speed and temperatures to your phone. Not every car sends every value: gear and oil pressure, for example, are often missing on standard OBD. See the readers we compare on our <a href="/gear/">gear page</a>.</p>
+<p>Most cars sold in the US since the late 1990s and in Europe since the early 2000s have an OBD port, usually under the dashboard. A Bluetooth OBD reader plugged into it sends revs, throttle, speed and temperatures to your phone. Not every car sends every value: gear and oil pressure, for example, are often missing on standard OBD. See the readers we compare on our <a href="/gear/">gear page</a> and <a href="/guides/obdlink-mx-plus-tested/">our OBDLink MX+ test</a>.</p>
 
 <h2 id="tracky">Telemetry in Tracky</h2>
 <p>Tracky draws speed, revs, pedal and time gained against any other lap, beside the map or the lap's video, and its coach finds the corner where you lose the most time and what your quickest pass did differently there. It imports VBO, GPX, NMEA and CSV logs and .rcz sessions from other loggers. For the driving side, read <a href="/guides/racing-line/">the racing line explained</a>.</p>
@@ -333,3 +350,6 @@ dict(
   ("Should I compare laps by time or by distance?", "By distance, so each corner lines up on both laps."),
  ]),
 ]
+
+from guides_library import LIBRARY  # noqa: E402  (dated library articles; each goes live on its publish date)
+GUIDES = GUIDES + LIBRARY
