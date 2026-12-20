@@ -511,7 +511,7 @@ def guides():
         blocks.append(f'<section class="guide-cat" id="{key}"><div class="cat-head"><h2>{e(name)}</h2><span class="cat-count">{count}</span></div>'
                       f'<p class="cat-blurb">{e(blurb)}</p><ul class="gcards">{items}</ul></section>')
     newest = max(g_dates(g)[1] for g in LIVE)
-    guide_art.write_covers(ROOT, [g["slug"] for g in LIVE])
+    guide_art.write_covers(ROOT, [(g["slug"], g.get("category", "start")) for g in LIVE])
     page = f"""<div class="wrap page-head"><h1>Track day guides</h1>
   <p class="lede">Plain answers for drivers: how track days work, how to get faster, how to prepare the car, how to read your data, and the gear we have tested ourselves. Written by the team behind Tracky, the free lap timer and telemetry app.</p>
   <ul class="cat-jump">{"".join(jumps)}</ul></div>
