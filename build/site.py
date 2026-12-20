@@ -13,17 +13,42 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261218a"  # bump to refresh cached CSS and JS
+VERSION = "20261220a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
-# The one way in to the beta, in the menu of every page (owner, 8 December 2026: "easily accessible").
+# The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
     ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
-    ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996")]),
+    ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996"),
+                ("LinkedIn", "https://www.linkedin.com/company/trackyapp/"), ("YouTube", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng")]),
 ]
 e = html.escape
+
+# Store links (owner, 20 December 2026: Apple approved Tracky for iPhone; the beta form goes, both stores everywhere).
+APP_STORE_URL = "https://apps.apple.com/app/id6834075653"
+
+
+def apple_badge(where):
+    return (f'<a class="apple-badge" href="{APP_STORE_URL}" rel="noopener" data-store="ios" data-where="{where}">'
+            '<img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" '
+            'alt="Download on the App Store" width="120" height="40"></a>')
+
+
+def play_badge(where):
+    return ('<a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer='
+            f'utm_source%3Dtrackyapp.eu%26utm_medium%3D{where}" rel="noopener" data-store="android" data-where="{where}">'
+            '<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" '
+            'alt="Get it on Google Play" width="646" height="250"></a>')
+
+
+def store_badges(where):
+    return f'<div class="cta store-cta">{apple_badge(where)}{play_badge(where)}</div>'
+
+
+STORE_FINE = ("Apple, the Apple logo, iPhone and CarPlay are trademarks of Apple Inc., registered in the U.S. and other "
+              "countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.")
 
 
 def part(name):
@@ -75,7 +100,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
   <div class="grid">
     <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
-      <p>Telemetry, redefined. On Google Play now; iPhone in public beta.</p></div>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
     {foot}
   </div>
   <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
@@ -127,12 +152,12 @@ def home():
     tour = part("tour_grid")
     hero = f"""<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-stack">
   <h1 class="mega with-get" id="hero-h"><img src="/assets/icon-512.png" alt="" width="512" height="512"><span>Tracky</span></h1>
-  <div class="cta store-cta hero-get"><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dhero" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a><a class="btn primary" href="#join" data-platform="iphone">iPhone: join the beta</a></div>
+  <div class="cta store-cta hero-get">{apple_badge("hero")}{play_badge("hero")}</div>
   <div class="stage">{part("hero_phone")}</div>
   <div class="pitch">
     <p class="tagline">Telemetry, redefined.</p>
     <p class="lede">Lap times, sectors, engine data and video for every lap of your track day. On iPhone and Android.</p>
-    <p class="platforms"><a href="#phones">Android: on Google Play now. iPhone: public beta on TestFlight.</a></p>
+    <p class="platforms"><a href="#phones">Free on the App Store and Google Play.</a></p>
   </div>
 </div></section>"""
 
@@ -154,21 +179,21 @@ def home():
   <div class="phone-cards three">
       <article class="phone-card" aria-labelledby="ph-ios">
         <h3 id="ph-ios">Tracky for iPhone</h3>
-        <p class="state">Public beta on Apple's TestFlight</p>
-        <ul><li>iPhone on iOS 26</li><li>CarPlay: the gap to your best, large, on the car's screen</li><li>Install link by email, straight after you sign up</li></ul>
-        <a class="btn primary" href="#join" data-platform="iphone">Join the iPhone beta</a>
+        <p class="state">On the App Store now</p>
+        <ul><li>iPhone on iOS 26</li><li>CarPlay: the gap to your best, large, on the car's screen</li><li>Install it straight from the App Store, free</li></ul>
+        {apple_badge("phones")}
       </article>
       <article class="phone-card" aria-labelledby="ph-and">
         <h3 id="ph-and">Tracky for Android</h3>
         <p class="state">On Google Play now</p>
         <ul><li>Android 10 or later</li><li>Bluetooth GPS receivers and OBD readers, classic Bluetooth ones too, such as the OBDLink MX+ and VBOX Sport</li><li>Install it straight from Google Play, no sign-up needed</li></ul>
-        <a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dphones" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
+        {play_badge("phones")}
       </article>
       <article class="phone-card" aria-labelledby="ph-cp">
         <h3 id="ph-cp">Tracky on CarPlay</h3>
         <p class="state">With iPhone, on the car's own screen</p>
         <ul><li>Your gap to your best lap, as large as CarPlay allows</li><li>Green when you are ahead, red when you are behind</li><li>Your last lap and your best lap beside it</li></ul>
-        <a class="btn" href="#join" data-platform="iphone">Join the iPhone beta</a>
+        {apple_badge("carplay")}
       </article>
   </div>
 </div></section>"""
@@ -188,18 +213,12 @@ def home():
   <div class="wrap"><p class="fine">Outlines from the <a href="https://github.com/TUMFTM/racetrack-database">TUM racetrack-database</a> (LGPL-3.0), based on © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p></div>
 </section>"""
 
-    join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid">
-  <div><h2 id="join-h">Get on the grid early.</h2>
-    <p class="lede">Android: install Tracky from Google Play. iPhone: leave your details and we'll email you the way into the free beta.</p>
-    <h3 class="steps-h">iPhone</h3>
-    <ol class="tf-steps"><li>Sign up here.</li><li>Open our email: it has your install link.</li><li>Get Apple's TestFlight, tap the link, tap Install.</li></ol>
-    <h3 class="steps-h">Android</h3>
-    <p>Tracky is on Google Play. Tap the button, then Install.</p>
-    <a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Djoin" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a>
-    <p class="fine">Google Play and the Google Play logo are trademarks of Google LLC.</p>
-    <ul class="perks"><li>New builds as soon as they are ready</li><li>Your devices and your circuits shape what comes next</li><li>Free while it is in testing</li></ul></div>
-  <div><h3 class="form-h" id="form-h">Join the iPhone beta</h3>
-  {part("tester_form")}</div>
+    join = f"""<section class="sec on-dark" id="join" aria-labelledby="join-h"><span id="test"></span><div class="wrap join-grid get-grid">
+  <div><h2 id="join-h">Get Tracky.</h2>
+    <p class="lede">Free on iPhone and Android. One account on both: your sessions, cars and the Paddock go with you.</p>
+    {store_badges("join")}
+    <p class="fine">{STORE_FINE}</p></div>
+  <div><ul class="perks"><li>iPhone: from the App Store, with CarPlay</li><li>Android: from Google Play</li><li>Lap timing, graphs, video and the Paddock, free</li></ul></div>
 </div></section>"""
 
     body = hero + app + looks + phones + gear + circuits + join + part("lap_data")
