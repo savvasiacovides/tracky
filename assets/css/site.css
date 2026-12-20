@@ -714,9 +714,15 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .play-badge { display: inline-flex; align-items: center; line-height: 0; border-radius: 10px; }
 .play-badge img { height: 74px; width: auto; margin: -11px -9px; }
 .play-badge:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.apple-badge { display: inline-flex; align-items: center; line-height: 0; border-radius: 9px; margin-right: 12px; }
+.apple-badge img { height: 50px; width: auto; }
+.apple-badge:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.phone-card .apple-badge, .join-grid .apple-badge { margin: 4px 12px 6px 0; }
+.join-grid .store-cta { display: flex; flex-wrap: wrap; align-items: center; margin: 18px 0 8px; }
+.join-grid .store-cta .play-badge, .join-grid .store-cta .apple-badge { margin-top: 0; margin-bottom: 0; }
 .store-cta { align-items: center; }
 .phone-card .play-badge, .join-grid .play-badge, .form .tf-android .play-badge { margin: 4px 0 6px; }
-@media (max-width: 600px) { .play-badge img { height: 66px; } }
+@media (max-width: 600px) { .play-badge img { height: 66px; } .apple-badge img { height: 44px; } }
 .hero .mega.with-get { margin-bottom: 6px; }
 .hero .hero-get { justify-content: center; margin: 0 0 22px; position: relative; z-index: 2; }
 @media (max-width: 640px) { .hero .mega.with-get { margin-bottom: 10px; } }
