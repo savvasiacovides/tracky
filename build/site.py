@@ -12,13 +12,13 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import guide, tyres_data, guides_content  # noqa: E402
+import guide, tyres_data, guides_content, guide_art  # noqa: E402
 
 # A guide goes live on its own publish date (Cyprus time). The daily GitHub Action rebuilds the site, so dated
 # guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 
-VERSION = "20261220d"  # bump to refresh cached CSS and JS
+VERSION = "20261220e"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -405,6 +405,33 @@ def cat_name(key):
     return dict(G.CATEGORIES)[key]
 
 
+def short_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1][:3]} {y}"
+
+
+def read_minutes(g):
+    """Reading time at about 220 words a minute, body and questions included."""
+    text = re.sub(r"<[^>]+>", " ", g["body"]) + " " + " ".join(q + " " + a for q, a in g["faqs"])
+    return max(2, round(len(text.split()) / 220))
+
+
+ARROW = '<svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def guide_card(g, heading="h3", compact=False):
+    """One guide as a post: its own circuit cover, date and reading time, title, summary and a read link
+    (owner, 20 December 2026: the list did not look like posts or links)."""
+    pub = g_dates(g)[0]
+    summary = "" if compact else f'<p class="gcard-sum">{e(g["desc"])}</p>'
+    return (f'<li class="gcard{" compact" if compact else ""}"><a href="/guides/{g["slug"]}/">'
+            f'<span class="gcard-cover"><img src="/assets/guides/{g["slug"]}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span>'
+            f'<span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">{e(cat_name(g.get("category", "start")))}</span>'
+            f'<span><time datetime="{pub}">{short_date(pub)}</time> · {read_minutes(g)} min read</span></span>'
+            f'<{heading} class="gcard-title">{e(g["h1"])}</{heading}>{summary}'
+            f'<span class="gcard-go">Read the guide {ARROW}</span></span></a></li>')
+
+
 def related_for(g, n=6):
     """Guides named in the article's related list first, then the same category, then the newest; live guides only."""
     pinned = [s for s in g.get("related", []) if s in LIVE_SLUGS and s != g["slug"]]
@@ -428,7 +455,7 @@ def guide_article(g):
     if src:
         heads.append(("sources", "Sources"))
     toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in heads)
-    related = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["h1"])}</a></li>' for o in related_for(g))
+    related = "".join(guide_card(o, compact=True) for o in related_for(g, 4))
     pub, upd = g_dates(g)
     when = f"Published {long_date(pub)}" + (f", updated {long_date(upd)}" if upd != pub else "")
     cat = g.get("category", "start")
@@ -455,7 +482,7 @@ def guide_article(g):
 </div>
 <p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
 <h2 id="more" class="more-h">More guides</h2>
-<ul class="guide-more">{related}</ul>
+<ul class="gcards compact">{related}</ul>
 </article></div>"""
     art = {"@type": "Article", "@id": "https://trackyapp.eu" + path + "#article", "headline": g["title"], "description": g["desc"],
            "datePublished": pub, "dateModified": upd, "inLanguage": "en", "articleSection": cat_name(cat),
@@ -472,17 +499,22 @@ def guide_article(g):
 
 
 def guides():
-    blocks = []
+    blocks, jumps = [], []
     for key, name in G.CATEGORIES:
         gs = sorted([g for g in LIVE if g.get("category", "start") == key], key=lambda g: g_dates(g)[0], reverse=key != "start")
         if not gs:
             continue
-        items = "".join(f"""<li><a href="/guides/{g['slug']}/"><h3>{e(g['h1'])}</h3><p>{e(g['desc'])}</p></a></li>""" for g in gs)
+        items = "".join(guide_card(g) for g in gs)
         blurb = dict(G.CATEGORY_BLURBS).get(key, "")
-        blocks.append(f'<section class="guide-cat" id="{key}"><h2>{e(name)}</h2><p class="cat-blurb">{e(blurb)}</p><ul class="guide-list">{items}</ul></section>')
+        count = f'{len(gs)} guide{"s" if len(gs) != 1 else ""}'
+        jumps.append(f'<li><a href="#{key}">{e(name)}<span>{len(gs)}</span></a></li>')
+        blocks.append(f'<section class="guide-cat" id="{key}"><div class="cat-head"><h2>{e(name)}</h2><span class="cat-count">{count}</span></div>'
+                      f'<p class="cat-blurb">{e(blurb)}</p><ul class="gcards">{items}</ul></section>')
     newest = max(g_dates(g)[1] for g in LIVE)
+    guide_art.write_covers(ROOT, [(g["slug"], g.get("category", "start")) for g in LIVE])
     page = f"""<div class="wrap page-head"><h1>Track day guides</h1>
-  <p class="lede">Plain answers for drivers: how track days work, how to get faster, how to prepare the car, how to read your data, and the gear we have tested ourselves. Written by the team behind Tracky, the free lap timer and telemetry app.</p></div>
+  <p class="lede">Plain answers for drivers: how track days work, how to get faster, how to prepare the car, how to read your data, and the gear we have tested ourselves. Written by the team behind Tracky, the free lap timer and telemetry app.</p>
+  <ul class="cat-jump">{"".join(jumps)}</ul></div>
 <div class="wrap">{"".join(blocks)}
 <p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first.</p></div>"""
     ld = [{"@type": "CollectionPage", "@id": "https://trackyapp.eu/guides/#page", "name": "Track day guides", "url": "https://trackyapp.eu/guides/",
