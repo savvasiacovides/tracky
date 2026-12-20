@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How to read telemetry: speed traces, braking points and time gained | Tracky</title>
+<meta name="description" content="A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.">
+<meta property="og:title" content="How to read telemetry: speed traces, braking points and time gained | Tracky">
+<meta property="og:description" content="A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.">
+<meta property="og:url" content="https://trackyapp.eu/guides/how-to-read-telemetry/">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trackyapp.eu/guides/how-to-read-telemetry/">
+<meta name="theme-color" content="#e4e6e1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261220c"><link rel="stylesheet" href="/assets/css/site.css?v=20261220c">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://trackyapp.eu/guides/how-to-read-telemetry/#article","headline":"How to read telemetry: speed traces, braking points and time gained","description":"A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","author":{"@id":"https://trackyapp.eu/#org"},"publisher":{"@id":"https://trackyapp.eu/#org"},"mainEntityOfPage":"https://trackyapp.eu/guides/how-to-read-telemetry/","image":"https://trackyapp.eu/assets/share-1024x500.png","keywords":"how to read telemetry, racing telemetry, car telemetry, speed trace, obd2 data logger, car data logger"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a speed trace?","acceptedAnswer":{"@type":"Answer","text":"A graph of your speed along the lap. Each dip is a corner: where it starts is your braking point, the bottom is your minimum corner speed and the climb is your exit."}},{"@type":"Question","name":"What is a delta in telemetry?","acceptedAnswer":{"@type":"Answer","text":"A graph of how far ahead or behind your reference lap you are at each point of the lap. It shows where you gain and lose time."}},{"@type":"Question","name":"What does an OBD reader record?","acceptedAnswer":{"@type":"Answer","text":"Data the car itself reports, such as revs, throttle, speed and temperatures. Not every car reports every value over standard OBD."}},{"@type":"Question","name":"Should I compare laps by time or by distance?","acceptedAnswer":{"@type":"Answer","text":"By distance, so each corner lines up on both laps."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tracky","item":"https://trackyapp.eu/"},{"@type":"ListItem","position":2,"name":"Track day guides","item":"https://trackyapp.eu/guides/"},{"@type":"ListItem","position":3,"name":"How to read telemetry","item":"https://trackyapp.eu/guides/how-to-read-telemetry/"}]},{"@type":"Organization","@id":"https://trackyapp.eu/#org","name":"Altivox Operations OÜ","brand":{"@type":"Brand","name":"Tracky"},"url":"https://trackyapp.eu/","logo":"https://trackyapp.eu/assets/icon-512.png","email":"support@trackyapp.eu","address":{"@type":"PostalAddress","streetAddress":"Ahtri tn 12","postalCode":"15551","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.instagram.com/tracky.app/","https://www.facebook.com/profile.php?id=61597247720996","https://www.linkedin.com/company/trackyapp/","https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng","https://apps.apple.com/app/id6834075653","https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
+</head>
+<body class="light page-guides">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Get Tracky</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
+</div></header>
+<main id="main">
+<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a></p>
+  <h1>How to read telemetry</h1><p class="lede">Telemetry shows what the car actually did on every lap. You don&#x27;t need an engineer to read it. Start with three graphs: speed, time gained and throttle.</p>
+  <p class="updated">Updated 20 December 2026. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#speed">The speed trace</a></li><li><a href="#delta">Time gained or lost</a></li><li><a href="#inputs">Throttle</a></li><li><a href="#method">A simple method after each session</a></li><li><a href="#obd">Engine data: what an OBD reader adds</a></li><li><a href="#tracky">Telemetry in Tracky</a></li><li><a href="#faq">Questions</a></li></ul></aside><article class="prose">
+
+<h2 id="speed">The speed trace</h2>
+<p>The speed trace draws your speed along the lap: up on the straights, down into each corner. Each dip is a corner. Compare two laps on top of each other, against distance rather than time, so the corners line up.</p>
+<ul>
+<li><strong>Where the line starts to fall</strong> is your braking point. A later drop means you braked later.</li>
+<li><strong>The bottom of the dip</strong> is your minimum corner speed. A higher minimum, with the same exit, usually means a faster corner.</li>
+<li><strong>The climb after the dip</strong> shows the exit. A steeper, earlier climb means you got back to the throttle sooner.</li>
+</ul>
+
+<h2 id="delta">Time gained or lost</h2>
+<p>A time graph, often called the delta, shows how far ahead or behind your best lap you are at each point. Where the line goes down you are gaining time, where it goes up you are losing it. It points you straight to the corners worth working on.</p>
+
+<h2 id="inputs">Throttle</h2>
+<p>With an OBD reader, the car's own throttle and, in many cars, the accelerator pedal can be recorded next to your speed. Together with the speed trace they show:</p>
+<ul>
+<li>how long you coast between braking and throttle, which is usually lost time,</li>
+<li>whether you are back to full throttle at the exit,</li>
+<li>where you lift on a straight or in a fast corner.</li>
+</ul>
+
+<h2 id="method">A simple method after each session</h2>
+<ol>
+<li>Pick your best lap and one slower lap.</li>
+<li>Look at the delta: find the one corner where the slower lap lost the most time.</li>
+<li>Look at the speed trace in that corner: braking point, minimum speed, exit.</li>
+<li>Choose one change for the next session, for example "brake at the same marker, carry more speed to the apex".</li>
+</ol>
+<p>One change at a time makes it clear what worked.</p>
+
+<h2 id="obd">Engine data: what an OBD reader adds</h2>
+<p>Most cars sold in the US since the late 1990s and in Europe since the early 2000s have an OBD port, usually under the dashboard. A Bluetooth OBD reader plugged into it sends revs, throttle, speed and temperatures to your phone. Not every car sends every value: gear and oil pressure, for example, are often missing on standard OBD. See the readers we compare on our <a href="/gear/">gear page</a>.</p>
+
+<h2 id="tracky">Telemetry in Tracky</h2>
+<p>Tracky draws speed, revs, pedal and time gained against any other lap, beside the map or the lap's video, and its coach finds the corner where you lose the most time and what your quickest pass did differently there. It imports VBO, GPX, NMEA and CSV logs and .rcz sessions from other loggers. For the driving side, read <a href="/guides/racing-line/">the racing line explained</a>.</p>
+
+<h2 id="faq">Questions</h2>
+<details><summary>What is a speed trace?</summary><p>A graph of your speed along the lap. Each dip is a corner: where it starts is your braking point, the bottom is your minimum corner speed and the climb is your exit.</p></details><details><summary>What is a delta in telemetry?</summary><p>A graph of how far ahead or behind your reference lap you are at each point of the lap. It shows where you gain and lose time.</p></details><details><summary>What does an OBD reader record?</summary><p>Data the car itself reports, such as revs, throttle, speed and temperatures. Not every car reports every value over standard OBD.</p></details><details><summary>Should I compare laps by time or by distance?</summary><p>By distance, so each corner lines up on both laps.</p></details>
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  <div class="cta store-cta"><a class="apple-badge" href="https://apps.apple.com/app/id6834075653" rel="noopener" data-store="ios" data-where="guide-how-to-read-telemetry"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dguide-how-to-read-telemetry" rel="noopener" data-store="android" data-where="guide-how-to-read-telemetry"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="guide-more"><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/guides/racing-line/">The racing line explained</a></li><li><a href="/guides/trail-braking/">Trail braking explained</a></li><li><a href="/guides/lap-timer/">How lap timers work</a></li></ul>
+</article></div>
+</main>
+<footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Get Tracky</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/">Track day guides</a></li><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li><li><a href="https://www.linkedin.com/company/trackyapp/">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
+</div></footer>
+<script src="/assets/site.js?v=20261220c" defer></script>
+</body>
+</html>

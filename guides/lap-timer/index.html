@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lap timer apps and GPS lap timers: how they work and how accurate they are | Tracky</title>
+<meta name="description" content="How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.">
+<meta property="og:title" content="Lap timer apps and GPS lap timers: how they work and how accurate they are | Tracky">
+<meta property="og:description" content="How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.">
+<meta property="og:url" content="https://trackyapp.eu/guides/lap-timer/">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trackyapp.eu/guides/lap-timer/">
+<meta name="theme-color" content="#e4e6e1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261220c"><link rel="stylesheet" href="/assets/css/site.css?v=20261220c">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://trackyapp.eu/guides/lap-timer/#article","headline":"Lap timer apps and GPS lap timers: how they work and how accurate they are","description":"How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","author":{"@id":"https://trackyapp.eu/#org"},"publisher":{"@id":"https://trackyapp.eu/#org"},"mainEntityOfPage":"https://trackyapp.eu/guides/lap-timer/","image":"https://trackyapp.eu/assets/share-1024x500.png","keywords":"lap timer, lap timer app, gps lap timer, best lap timer app, motorcycle lap timer"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a phone as a lap timer?","acceptedAnswer":{"@type":"Answer","text":"A phone's GPS usually reports about one position a second, which is fine for lap times and consistency on a first track day but too coarse for comparing small changes sector by sector."}},{"@type":"Question","name":"What is a 10 Hz or 25 Hz GPS?","acceptedAnswer":{"@type":"Answer","text":"It reports your position 10 or 25 times a second instead of about once. Positions closer together give more exact crossing times, speeds and lines."}},{"@type":"Question","name":"Do I need a beacon or transponder for lap timing?","acceptedAnswer":{"@type":"Answer","text":"Not with a GPS lap timer. It knows where the start line is and times the moment you cross it."}},{"@type":"Question","name":"What is an ideal lap?","acceptedAnswer":{"@type":"Answer","text":"Your best sectors added together. It shows the lap you could do if you put your best sector times into one lap."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tracky","item":"https://trackyapp.eu/"},{"@type":"ListItem","position":2,"name":"Track day guides","item":"https://trackyapp.eu/guides/"},{"@type":"ListItem","position":3,"name":"How lap timers work","item":"https://trackyapp.eu/guides/lap-timer/"}]},{"@type":"Organization","@id":"https://trackyapp.eu/#org","name":"Altivox Operations OÜ","brand":{"@type":"Brand","name":"Tracky"},"url":"https://trackyapp.eu/","logo":"https://trackyapp.eu/assets/icon-512.png","email":"support@trackyapp.eu","address":{"@type":"PostalAddress","streetAddress":"Ahtri tn 12","postalCode":"15551","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.instagram.com/tracky.app/","https://www.facebook.com/profile.php?id=61597247720996","https://www.linkedin.com/company/trackyapp/","https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng","https://apps.apple.com/app/id6834075653","https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
+</head>
+<body class="light page-guides">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Get Tracky</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
+</div></header>
+<main id="main">
+<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a></p>
+  <h1>How lap timers work</h1><p class="lede">A modern lap timer does not need a beacon at the side of the track. It knows where the start line is and uses GPS to see when you cross it. How exact the time is depends mostly on how often the GPS reports your position.</p>
+  <p class="updated">Updated 20 December 2026. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#how">How a GPS lap timer works</a></li><li><a href="#rate">Why the update rate matters</a></li><li><a href="#phone">Is a phone good enough?</a></li><li><a href="#features">What to look for in a lap timer app</a></li><li><a href="#tracky">Tracky as your lap timer</a></li><li><a href="#faq">Questions</a></li></ul></aside><article class="prose">
+
+<h2 id="how">How a GPS lap timer works</h2>
+<p>The timer knows the circuit's start and finish line, and the lines that split the lap into sectors. As you drive, it receives your position many times a second. When two positions fall either side of a line, the timer works out where between them you crossed it, and when. That moment starts and ends each lap and each sector.</p>
+
+<h2 id="rate">Why the update rate matters</h2>
+<p>A phone's own GPS usually gives about one position a second. At 160 km/h that is 44 metres between positions, so the exact crossing point, your line and the sector times are partly estimated. A dedicated receiver at 25 positions a second gives one about every 1.8 metres at the same speed. Positions closer together mean crossing times, speeds and lines you can trust.</p>
+<table>
+<tr><th>Positions a second</th><th>Distance between them at 160 km/h</th></tr>
+<tr><td>1 (typical phone GPS)</td><td>about 44 m</td></tr>
+<tr><td>10</td><td>about 4.4 m</td></tr>
+<tr><td>25</td><td>about 1.8 m</td></tr>
+</table>
+
+<h2 id="phone">Is a phone good enough?</h2>
+<p>For a first track day, yes. It shows your lap times, how consistent you are and which laps were best. If you want to compare small changes, sector by sector, add a GPS receiver. See the receivers we compare on our <a href="/gear/">gear page</a>.</p>
+
+<h2 id="features">What to look for in a lap timer app</h2>
+<ul>
+<li><strong>Automatic circuit detection</strong>, so you don't set the line by hand at known tracks.</li>
+<li><strong>Sector times</strong> and an <strong>ideal lap</strong> built from your best sectors.</li>
+<li><strong>A live gap</strong> to your best lap while you drive, large enough to read at a glance.</li>
+<li><strong>External GPS support</strong> for 10 Hz or faster receivers.</li>
+<li><strong>Engine data</strong> from an OBD reader, on the same graphs as your laps.</li>
+<li><strong>Video</strong> with your data drawn on, lined up with each lap.</li>
+<li><strong>Import</strong> of logs from other loggers, so your older sessions are not lost.</li>
+</ul>
+
+<h2 id="tracky">Tracky as your lap timer</h2>
+<p>Tracky does all of the above, free, on iPhone and Android. It finds the circuit by itself among more than a thousand known circuits, lets you draw your own lines anywhere else, and works with the phone alone or with Bluetooth GPS receivers such as RaceBox. On iPhone, CarPlay shows your gap to your best lap on the car's own screen.</p>
+
+<h2 id="faq">Questions</h2>
+<details><summary>How accurate is a phone as a lap timer?</summary><p>A phone&#x27;s GPS usually reports about one position a second, which is fine for lap times and consistency on a first track day but too coarse for comparing small changes sector by sector.</p></details><details><summary>What is a 10 Hz or 25 Hz GPS?</summary><p>It reports your position 10 or 25 times a second instead of about once. Positions closer together give more exact crossing times, speeds and lines.</p></details><details><summary>Do I need a beacon or transponder for lap timing?</summary><p>Not with a GPS lap timer. It knows where the start line is and times the moment you cross it.</p></details><details><summary>What is an ideal lap?</summary><p>Your best sectors added together. It shows the lap you could do if you put your best sector times into one lap.</p></details>
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  <div class="cta store-cta"><a class="apple-badge" href="https://apps.apple.com/app/id6834075653" rel="noopener" data-store="ios" data-where="guide-lap-timer"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dguide-lap-timer" rel="noopener" data-store="android" data-where="guide-lap-timer"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="guide-more"><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/guides/racing-line/">The racing line explained</a></li><li><a href="/guides/trail-braking/">Trail braking explained</a></li><li><a href="/guides/how-to-read-telemetry/">How to read telemetry</a></li></ul>
+</article></div>
+</main>
+<footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Get Tracky</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/">Track day guides</a></li><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li><li><a href="https://www.linkedin.com/company/trackyapp/">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
+</div></footer>
+<script src="/assets/site.js?v=20261220c" defer></script>
+</body>
+</html>
