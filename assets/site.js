@@ -48,3 +48,60 @@
   if (Date.now() < Date.UTC(2027, 0, 1)) return;
   document.querySelectorAll("[data-deal]").forEach(function (el) { el.textContent = "15 % off"; });
 })();
+
+// Where visitors come from and whether they go on to a store (owner, 20 December 2026: "record where they
+// click from, if they continue to downloads"). One row per page view and one per App Store or Google Play
+// click, in Tracky's own database: the link's src, ad and pl tags, the badge's place on the page, the phone
+// type, language and time zone. No cookies, nothing kept on the device, no name, address or IP in the row.
+// The same tags go on to the stores: Google Play's referrer (Play Console > acquisition by UTM) and the
+// App Store's campaign token (App Store Connect > Analytics > Campaigns), so downloads can be counted per source.
+(function () {
+  "use strict";
+  var API = "https://xswidfhggjivmahccxef.supabase.co/rest/v1/site_events";
+  var KEY = "sb_publishable_uoJ7UwEpx-ZEwZ-58ZhVDQ_hDtlmd4u";
+  var APPLE_PT = "129791019"; // Altivox Operations OÜ's provider token for App Store campaign links
+  var q = new URLSearchParams(location.search);
+  function tag(names, max) {
+    for (var i = 0; i < names.length; i++) {
+      var v = q.get(names[i]);
+      if (v) { v = v.replace(/[^\w .+|:\/-]/g, "").trim().slice(0, max); if (v) return v; }
+    }
+    return null;
+  }
+  var src = tag(["src", "utm_source"], 40), ad = tag(["ad", "utm_content", "utm_campaign"], 100), pl = tag(["pl", "utm_term"], 60);
+  var refHost = null;
+  try { if (document.referrer) { var h = new URL(document.referrer).hostname; if (h !== location.hostname) refHost = h.slice(0, 100); } } catch (e) {}
+  var ua = navigator.userAgent || "";
+  var device = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : /Android/.test(ua) ? "android" : "other";
+  var tz = null; try { tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").slice(0, 50) || null; } catch (e) {}
+  var pageId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
+  var base = { page_id: pageId, src: src, ad: ad, placement: pl, path: location.pathname.slice(0, 100), referrer_host: refHost,
+    device: device, lang: (navigator.language || "").slice(0, 10) || null, tz: tz };
+  function send(extra) {
+    var row = {}; for (var k in base) row[k] = base[k]; for (var x in extra) row[x] = extra[x];
+    try {
+      fetch(API, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", apikey: KEY,
+        Authorization: "Bearer " + KEY, Prefer: "return=minimal" }, body: JSON.stringify(row) }).catch(function () {});
+    } catch (e) {}
+  }
+  // Automated checks and link previews are not visitors.
+  if (/bot|crawl|spider|preview|facebookexternalhit|lighthouse|headless/i.test(ua)) return;
+  send({ kind: "visit" });
+
+  var short = ad ? (ad.match(/reel\s*(\d+)/i) ? "r" + ad.match(/reel\s*(\d+)/i)[1] : ad.replace(/[^\w]/g, "").slice(0, 10)) : "";
+  document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com/store/apps"]').forEach(function (a) {
+    var store = /apps\.apple\.com/.test(a.href) ? "ios" : "android", where = (a.getAttribute("data-where") || "link").slice(0, 30);
+    try {
+      var u = new URL(a.href);
+      if (store === "ios") {
+        u.searchParams.set("pt", APPLE_PT);
+        u.searchParams.set("ct", [src || "web", where, short].filter(Boolean).join("-").slice(0, 40));
+        u.searchParams.set("mt", "8");
+      } else {
+        u.searchParams.set("referrer", "utm_source=" + (src || "trackyapp.eu") + "&utm_medium=" + where + "&utm_campaign=" + (short || src || "direct"));
+      }
+      a.href = u.toString();
+    } catch (e) {}
+    a.addEventListener("click", function () { send({ kind: "store_click", store: store, where_on_page: where }); });
+  });
+})();

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data  # noqa: E402
 
-VERSION = "20261220a"  # bump to refresh cached CSS and JS
+VERSION = "20261220b"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -326,7 +326,7 @@ def support():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 9 December 2026, version 4.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 20 December 2026, version 5.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
