@@ -760,3 +760,57 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .prose-grid > * { min-width: 0; }
 .prose table th, .prose table td { min-width: 7.5em; }
 .prose .tm { font-size: 14px; color: var(--text-2); }
+
+/* ---------- Guides as posts (owner, 20 Dec 2026: "not identifiable as blog posts and as hyperlinks";
+   titles branded with the lime and the chequered flag) ----------
+   Category titles fly a lime chequered flag and sit on a kerb; every guide is a card with its own circuit,
+   date, reading time and a lime "Read the guide" link. */
+.cat-jump { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 26px 0 0; padding: 0; }
+.cat-jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--hair); text-decoration: none; font-weight: 650; font-size: 15px; }
+.cat-jump a span { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+  background: var(--lime); color: var(--ink-on); font-size: 13px; font-weight: 750; }
+.cat-jump a:hover { border-color: var(--lime); }
+.guide-cat { padding: 40px 0 8px; scroll-margin-top: 84px; }
+.cat-head { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; position: relative; }
+.cat-head::before { content: ""; flex: none; width: 44px; height: 33px; background: url(/assets/flag.svg) no-repeat center / contain; }
+.cat-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--lime) 0 24px, transparent 24px 48px); }
+.guide-cat .cat-head h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 0; }
+.guide-cat .cat-head h2::before { content: none; }
+.cat-count { margin-left: auto; color: var(--text-2); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.guide-cat .cat-blurb { margin: 16px 0 22px; }
+.gcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; }
+.gcards > li { margin: 0; }
+.gcard a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--hair); border-radius: 10px; overflow: hidden;
+  text-decoration: none; color: var(--text); background: var(--bg); transition: border-color .15s; }
+.gcard a:hover, .gcard a:focus-visible { border-color: var(--lime); }
+.gcard-cover { display: block; aspect-ratio: 2 / 1; background: var(--panel); border-bottom: 1px solid var(--hair); }
+.gcard-cover img { width: 100%; height: 100%; object-fit: cover; }
+.gcard-body { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 18px 20px 20px; }
+.gcard-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; font-size: 13px; color: var(--text-2); }
+.gcard-cat { color: var(--lime); font-weight: 700; }
+.gcard-title { font-size: clamp(24px, 2.2vw, 28px); line-height: 1.05; margin: 0; }
+.gcard-sum { margin: 0; color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.gcard-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; color: var(--lime); font-weight: 700; font-size: 16px; }
+.gcard a:hover .gcard-go { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.go-arrow { transition: transform .15s; }
+.gcard a:hover .go-arrow { transform: translateX(3px); }
+.gcards.compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 18px; padding: 0; }
+.gcards.compact .gcard-body { padding: 14px 16px 16px; gap: 8px; }
+.gcards.compact .gcard-title { font-size: 21px; }
+.gcards.compact .gcard-go { font-size: 15px; }
+@media (max-width: 600px) {
+  .guide-cat { padding-top: 32px; }
+  .cat-head::before { width: 36px; height: 27px; }
+  .gcard-body { padding: 16px 16px 18px; }
+}
+/* More guides at the end of an article: smaller cards, cover beside the title */
+.prose .gcards { padding: 0; }
+.prose .gcard-title { margin: 0; }
+.gcards.compact .gcard a { flex-direction: row; }
+.gcards.compact .gcard-cover { flex: none; width: 42%; aspect-ratio: 2 / 1; align-self: center; margin: 12px 0 12px 12px; border: 1px solid var(--hair); border-radius: 6px; overflow: hidden; }
+.gcards.compact .gcard-body { padding-left: 14px; }
+.gcards.compact .gcard-meta { justify-content: flex-start; }
+.gcards.compact .gcard-meta > span:last-child { display: none; }
+.gcards.compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
