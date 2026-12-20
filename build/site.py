@@ -180,7 +180,7 @@ def home():
       <article class="phone-card" aria-labelledby="ph-ios">
         <h3 id="ph-ios">Tracky for iPhone</h3>
         <p class="state">On the App Store now</p>
-        <ul><li>iPhone on iOS 26</li><li>CarPlay: the gap to your best, large, on the car's screen</li><li>Install it straight from the App Store, free</li></ul>
+        <ul><li>iPhone on iOS 17 or later</li><li>CarPlay: the gap to your best, large, on the car's screen</li><li>Install it straight from the App Store, free</li></ul>
         {apple_badge("phones")}
       </article>
       <article class="phone-card" aria-labelledby="ph-and">
