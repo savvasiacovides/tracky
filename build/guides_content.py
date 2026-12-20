@@ -22,7 +22,7 @@ dict(
  body="""
 <h2 id="what">What is a track day?</h2>
 <p>A track day is an organised day on a race circuit for ordinary drivers in their own cars (or bikes). It is not a race: there is no grid, no winner and no lap time that counts. You drive at your own pace, in sessions shared with other drivers of a similar level, with marshals, flags and medical cover in place.</p>
-<p>In the United States the same idea is usually called <strong>HPDE</strong>, High Performance Driving Education. HPDE days are run by clubs and organisers in groups by experience, and beginners normally drive with an instructor in the passenger seat. In the UK, Europe and Australia, track days are often <strong>open pit lane</strong> (you go out whenever you like during the day) or run in <strong>sessions</strong> by experience group.</p>
+<p>In the United States the same idea is often called <strong>HPDE</strong>, High Performance Driving Education. HPDE days are run by clubs and organisers in groups by experience, and beginners normally drive with an instructor in the passenger seat. In the UK, Europe and Australia, track days are often <strong>open pit lane</strong> (you go out whenever you like during the day) or run in <strong>sessions</strong> by experience group.</p>
 
 <h2 id="who">Who can do one?</h2>
 <p>Anyone with a full driving licence and a roadworthy car can usually book a track day. You do not need a race licence, a race car or previous experience. Most organisers ask for:</p>
