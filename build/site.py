@@ -11,15 +11,15 @@ import html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import guide, tyres_data  # noqa: E402
+import guide, tyres_data, guides_content  # noqa: E402
 
-VERSION = "20261220b"  # bump to refresh cached CSS and JS
-NAV = [("features", "Features", "/#app"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
+VERSION = "20261220c"  # bump to refresh cached CSS and JS
+NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
-    ("Guides", [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
+    ("Guides", [("Track day guides", "/guides/"), ("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/"), ("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996"),
                 ("LinkedIn", "https://www.linkedin.com/company/trackyapp/"), ("YouTube", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng")]),
@@ -51,11 +51,43 @@ STORE_FINE = ("Apple, the Apple logo, iPhone and CarPlay are trademarks of Apple
               "countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.")
 
 
+def ld_tag(ld):
+    """Structured data for search engines and AI assistants (lost on 16 Dec 2026 when it was edited into
+    index.html by hand; now built here so every rebuild keeps it)."""
+    if not ld:
+        return ""
+    return '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
+ORG = {"@type": "Organization", "@id": "https://trackyapp.eu/#org", "name": "Altivox Operations OÜ", "brand": {"@type": "Brand", "name": "Tracky"},
+       "url": "https://trackyapp.eu/", "logo": "https://trackyapp.eu/assets/icon-512.png", "email": "support@trackyapp.eu",
+       "address": {"@type": "PostalAddress", "streetAddress": "Ahtri tn 12", "postalCode": "15551", "addressLocality": "Tallinn", "addressCountry": "EE"},
+       "sameAs": ["https://www.instagram.com/tracky.app/", "https://www.facebook.com/profile.php?id=61597247720996",
+                  "https://www.linkedin.com/company/trackyapp/", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng",
+                  "https://apps.apple.com/app/id6834075653", "https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}
+SITE = {"@type": "WebSite", "@id": "https://trackyapp.eu/#site", "name": "Tracky", "url": "https://trackyapp.eu/", "publisher": {"@id": "https://trackyapp.eu/#org"}}
+APP_DESC = ("Tracky is a free lap timer and telemetry app for track days: it times every lap and sector at more than a thousand known circuits, "
+            "records engine data from an OBD reader and video, and shows where the time went.")
+APPS = [
+    {"@type": "MobileApplication", "@id": "https://trackyapp.eu/#ios", "name": "Tracky: Track Day Telemetry", "alternateName": "Tracky",
+     "description": APP_DESC, "operatingSystem": "iOS 17 or later", "applicationCategory": "SportsApplication",
+     "url": "https://apps.apple.com/app/id6834075653", "installUrl": "https://apps.apple.com/app/id6834075653",
+     "image": "https://trackyapp.eu/assets/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+     "publisher": {"@id": "https://trackyapp.eu/#org"}},
+    {"@type": "MobileApplication", "@id": "https://trackyapp.eu/#android", "name": "Tracky: Lap Timer & Telemetry", "alternateName": "Tracky",
+     "description": APP_DESC, "operatingSystem": "Android 10 or later", "applicationCategory": "SportsApplication",
+     "url": "https://play.google.com/store/apps/details?id=eu.trackyapp.tracky", "installUrl": "https://play.google.com/store/apps/details?id=eu.trackyapp.tracky",
+     "image": "https://trackyapp.eu/assets/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+     "publisher": {"@id": "https://trackyapp.eu/#org"}},
+]
+PAGES = []  # (path, lastmod) for sitemap.xml
+
+
 def part(name):
     return open(os.path.join(HERE, "parts", name + ".html")).read()
 
 
-def shell(key, title, description, path, body, css=(), js=(), dark=False, head_extra="", body_extra=""):
+def shell(key, title, description, path, body, css=(), js=(), dark=False, head_extra="", body_extra="", ld=None, og_type="website"):
     links = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if k == key else ""}>{e(label)}</a></li>' for k, label, href in NAV)
     links += f'<li class="nav-join"><a class="nav-cta" href="{JOIN[1]}">{e(JOIN[0])}</a></li>'
@@ -77,13 +109,18 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="https://trackyapp.eu{path}">
-<meta property="og:image" content="https://trackyapp.eu/assets/icon-512.png">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://trackyapp.eu{path}">
 <meta name="theme-color" content="{'#181b1f' if dark else '#e4e6e1'}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-{sheets}{head_extra}
+{sheets}{head_extra}{ld_tag(ld)}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "e4aba04328e44c40b4e5ca9dd2594708"}}'></script>
 </head>
 <body class="{'dark' if dark else 'light'} page-{key}{(" " + body_extra) if body_extra else ""}">
@@ -112,6 +149,8 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 
 
 def write(rel, text):
+    if rel.endswith("index.html") and not rel.startswith("account/"):
+        PAGES.append("/" + rel[:-len("index.html")])
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
@@ -224,7 +263,7 @@ def home():
     body = hero + app + looks + phones + gear + circuits + join + part("lap_data")
     write("index.html", shell("home", "Tracky: telemetry, redefined. Lap timing, data and video for track days, on iPhone and Android",
                               "Telemetry, redefined. Tracky times every lap and sector on iPhone and Android, records engine data and video, and shows where the time went.",
-                              "/", body, js=("/account/config.js", "/assets/home.js")))
+                              "/", body, js=("/account/config.js", "/assets/home.js"), ld=[ORG, SITE] + APPS))
 
 
 # ---------------------------------------------------------------- Gear and tyres
@@ -330,6 +369,102 @@ def privacy():
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
+
+# ---------------------------------------------------------------- Track day guides (Growth, 20 Dec 2026)
+
+G = guides_content
+
+
+def crumbs(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://trackyapp.eu" + u} for i, (n, u) in enumerate(items)]}
+
+
+def guide_article(g):
+    path = f"/guides/{g['slug']}/"
+    body = g["body"]
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in g["faqs"])
+    heads.append(("faq", "Questions"))
+    toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in heads)
+    others = [o for o in G.GUIDES if o["slug"] != g["slug"]]
+    related = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["h1"])}</a></li>' for o in others)
+    page = f"""<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a></p>
+  <h1>{e(g['h1'])}</h1><p class="lede">{e(g['lede'])}</p>
+  <p class="updated">Updated {G.UPDATED_TEXT}. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul>{toc}</ul></aside><article class="prose">
+{body}
+<h2 id="faq">Questions</h2>
+{faq_html}
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  {store_badges("guide-" + g['slug'])}
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="guide-more">{related}</ul>
+</article></div>"""
+    ld = [
+        {"@type": "Article", "@id": "https://trackyapp.eu" + path + "#article", "headline": g["title"], "description": g["desc"],
+         "datePublished": G.UPDATED, "dateModified": G.UPDATED, "inLanguage": "en",
+         "author": {"@id": "https://trackyapp.eu/#org"}, "publisher": {"@id": "https://trackyapp.eu/#org"},
+         "mainEntityOfPage": "https://trackyapp.eu" + path, "image": "https://trackyapp.eu/assets/share-1024x500.png",
+         "keywords": ", ".join(g["keywords"])},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faqs"]]},
+        crumbs([("Tracky", "/"), ("Track day guides", "/guides/"), (g["h1"], path)]),
+        ORG,
+    ]
+    write(path.strip("/") + "/index.html", shell("guides", g["title"] + " | Tracky", g["desc"], path, page, ld=ld, og_type="article"))
+
+
+def guides():
+    items = "".join(f"""<li><a href="/guides/{g['slug']}/"><h2>{e(g['h1'])}</h2><p>{e(g['desc'])}</p></a></li>""" for g in G.GUIDES)
+    page = f"""<div class="wrap page-head"><h1>Track day guides</h1>
+  <p class="lede">Plain answers for drivers: how track days work, how to prepare the car, how to drive a corner and how to read your data. Written by the team behind Tracky, the free lap timer and telemetry app.</p></div>
+<div class="wrap"><ul class="guide-list">{items}</ul>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first.</p></div>"""
+    ld = [{"@type": "CollectionPage", "@id": "https://trackyapp.eu/guides/#page", "name": "Track day guides", "url": "https://trackyapp.eu/guides/",
+           "hasPart": [{"@id": f"https://trackyapp.eu/guides/{g['slug']}/#article"} for g in G.GUIDES], "publisher": {"@id": "https://trackyapp.eu/#org"}},
+          crumbs([("Tracky", "/"), ("Track day guides", "/guides/")]), ORG]
+    write("guides/index.html", shell("guides", "Track day guides: first track day, preparation, racing line, telemetry | Tracky",
+                                      "Free track day guides: your first track day and HPDE, a car preparation checklist, the racing line, trail braking, lap timers and reading telemetry.",
+                                      "/guides/", page, ld=ld))
+    for g in G.GUIDES:
+        guide_article(g)
+
+
+def sitemap_and_llms():
+    """sitemap.xml from the pages this build wrote; llms.txt as a plain map of the site for AI assistants."""
+    seen, urls = set(), []
+    for pth in PAGES:
+        if pth not in seen:
+            seen.add(pth); urls.append(pth)
+    today = G.UPDATED
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml += [f"  <url><loc>https://trackyapp.eu{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    xml.append("</urlset>")
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(xml) + "\n")
+    print("wrote sitemap.xml", len(urls), "urls")
+    lines = ["# Tracky", "",
+             "> " + APP_DESC + " Free on the App Store (iPhone, iOS 17 or later, with CarPlay) and on Google Play (Android 10 or later). Made by Altivox Operations OÜ, Tallinn, Estonia.", "",
+             "## App", "",
+             "- [Tracky on the App Store](https://apps.apple.com/app/id6834075653): iPhone, with CarPlay",
+             "- [Tracky on Google Play](https://play.google.com/store/apps/details?id=eu.trackyapp.tracky): Android",
+             "- [Features](https://trackyapp.eu/#app): lap and sector timing, live gap to your best lap, engine data from OBD readers, video overlays, the coach, the Paddock", "",
+             "## Track day guides", ""]
+    lines += [f"- [{g['h1']}](https://trackyapp.eu/guides/{g['slug']}/): {g['desc']}" for g in G.GUIDES]
+    lines += ["", "## Gear", "",
+              "- [Gear that works with Tracky](https://trackyapp.eu/gear/): GPS receivers, OBD readers, cameras and heart-rate straps compared",
+              "- [Track-day tyres](https://trackyapp.eu/tyres/): tyres for track days compared by use, on independent tests", "",
+              "## Help", "",
+              "- [Support](https://trackyapp.eu/support/)", "- [Privacy Policy](https://trackyapp.eu/privacy/)", "- Contact: info@trackyapp.eu", ""]
+    open(os.path.join(ROOT, "llms.txt"), "w").write("\n".join(lines))
+    print("wrote llms.txt")
+
+
 # ---------------------------------------------------------------- Account
 
 def account():
@@ -344,4 +479,4 @@ def account_delete():
 
 
 if __name__ == "__main__":
-    home(); gear(); tyres(); support(); privacy(); account(); account_delete()
+    home(); guides(); gear(); tyres(); support(); privacy(); account(); account_delete(); sitemap_and_llms()
