@@ -1,0 +1,47 @@
+# Publishes dated guides on their day (owner, 20 Dec 2026: many more articles, paced).
+# Every morning: rebuild the site with today's Cyprus date; if a guide's publish date has come, commit the new
+# pages, ask GitHub Pages to rebuild, and tell Bing and other IndexNow search engines about the new URLs.
+name: Publish scheduled guides
+on:
+  schedule:
+    - cron: "41 4 * * *"   # 06:41 Cyprus in winter (UTC+2), 07:41 in summer
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: publish-scheduled
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build with today's date
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 build/site.py
+      - name: Commit pages that went live
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new today."; echo "new=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          NEW=$(git diff --cached --name-status | awk '$1=="A" && $2 ~ /^guides\/.*\/index\.html$/ {sub("index.html","",$2); print "https://trackyapp.eu/" $2}' | paste -sd, -)
+          git commit -m "Publish scheduled guides ($(TZ=Europe/Nicosia date +%F))"
+          git push
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.new != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Tell IndexNow (Bing, Yandex, Seznam, Naver)
+        if: steps.commit.outputs.new != ''
+        run: |
+          sleep 120
+          URLS=$(echo "${{ steps.commit.outputs.new }},https://trackyapp.eu/guides/,https://trackyapp.eu/sitemap.xml" | python3 -c "import sys,json;print(json.dumps([u for u in sys.stdin.read().strip().split(',') if u]))")
+          curl -s -o /dev/null -w "IndexNow %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"trackyapp.eu\",\"key\":\"20c9ff4426ce940fdea362f07f3f75e6\",\"keyLocation\":\"https://trackyapp.eu/20c9ff4426ce940fdea362f07f3f75e6.txt\",\"urlList\":$URLS}"

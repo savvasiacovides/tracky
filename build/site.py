@@ -6,14 +6,19 @@ Writes index.html, gear/, tyres/, support/, privacy/ and account/ at the reposit
 NAV below and nowhere else (25 November 2026: each page had kept its own copy, and they had drifted:
 Tyres twice on the tyres page, Privacy missing from some, Gear and Tyres from others).
 """
-import html, json, os, re, sys
+import datetime, html, json, os, re, sys
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import guide, tyres_data, guides_content  # noqa: E402
 
-VERSION = "20261220c"  # bump to refresh cached CSS and JS
+# A guide goes live on its own publish date (Cyprus time). The daily GitHub Action rebuilds the site, so dated
+# guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
+BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
+
+VERSION = "20261220d"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -80,7 +85,8 @@ APPS = [
      "image": "https://trackyapp.eu/assets/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
      "publisher": {"@id": "https://trackyapp.eu/#org"}},
 ]
-PAGES = []  # (path, lastmod) for sitemap.xml
+PAGES = []  # paths for sitemap.xml
+PAGE_DATES = {}  # path -> lastmod, where a page knows its own date
 
 
 def part(name):
@@ -148,9 +154,11 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 """
 
 
-def write(rel, text):
+def write(rel, text, lastmod=None):
     if rel.endswith("index.html") and not rel.startswith("account/"):
         PAGES.append("/" + rel[:-len("index.html")])
+        if lastmod:
+            PAGE_DATES["/" + rel[:-len("index.html")]] = lastmod
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
@@ -373,6 +381,19 @@ def privacy():
 # ---------------------------------------------------------------- Track day guides (Growth, 20 Dec 2026)
 
 G = guides_content
+LIVE = [g for g in G.GUIDES if g.get("publish", G.UPDATED) <= BUILD_DATE]
+LIVE_SLUGS = {g["slug"] for g in LIVE}
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def long_date(iso):
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
+
+
+def g_dates(g):
+    pub = g.get("publish", G.UPDATED)
+    return pub, max(pub, g.get("updated", pub))
 
 
 def crumbs(items):
@@ -380,24 +401,53 @@ def crumbs(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://trackyapp.eu" + u} for i, (n, u) in enumerate(items)]}
 
 
+def cat_name(key):
+    return dict(G.CATEGORIES)[key]
+
+
+def related_for(g, n=6):
+    """Guides named in the article's related list first, then the same category, then the newest; live guides only."""
+    pinned = [s for s in g.get("related", []) if s in LIVE_SLUGS and s != g["slug"]]
+    by_slug = {o["slug"]: o for o in LIVE}
+    rest = [o for o in LIVE if o["slug"] != g["slug"] and o["slug"] not in pinned]
+    rest.sort(key=lambda o: g_dates(o)[0], reverse=True)
+    rest.sort(key=lambda o: o.get("category") != g.get("category"))
+    return ([by_slug[s] for s in pinned] + rest)[:n]
+
+
 def guide_article(g):
     path = f"/guides/{g['slug']}/"
     body = g["body"]
+    # a link to a guide that is not live yet would 404: keep the words, drop the link until it goes live
+    body = re.sub(r'<a href="/guides/([a-z0-9-]+)/(#[a-z0-9-]+)?">(.*?)</a>',
+                  lambda m: m.group(0) if m.group(1) in LIVE_SLUGS else m.group(3), body)
     heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
     faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in g["faqs"])
     heads.append(("faq", "Questions"))
+    src = g.get("sources") or []
+    if src:
+        heads.append(("sources", "Sources"))
     toc = "".join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>' for i, t in heads)
-    others = [o for o in G.GUIDES if o["slug"] != g["slug"]]
-    related = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["h1"])}</a></li>' for o in others)
+    related = "".join(f'<li><a href="/guides/{o["slug"]}/">{e(o["h1"])}</a></li>' for o in related_for(g))
+    pub, upd = g_dates(g)
+    when = f"Published {long_date(pub)}" + (f", updated {long_date(upd)}" if upd != pub else "")
+    cat = g.get("category", "start")
+    src_html = ""
+    if src:
+        src_html = '<h2 id="sources">Sources</h2><ul class="sources">' + "".join(
+            f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in src) + "</ul>"
+    disclose = f'<p class="disclose">{e(g["disclosure"])}</p>' if g.get("disclosure") else ""
     page = f"""<div class="wrap page-head guide-page-head">
-  <p class="crumbs"><a href="/guides/">Track day guides</a></p>
+  <p class="crumbs"><a href="/guides/">Track day guides</a> › <a href="/guides/#{cat}">{e(cat_name(cat))}</a></p>
   <h1>{e(g['h1'])}</h1><p class="lede">{e(g['lede'])}</p>
-  <p class="updated">Updated {G.UPDATED_TEXT}. By the Tracky team.</p>
+  <p class="updated">{when}. By the Tracky team.</p>
 </div>
 <div class="wrap prose-grid"><aside aria-label="On this page"><ul>{toc}</ul></aside><article class="prose">
+{disclose}
 {body}
 <h2 id="faq">Questions</h2>
 {faq_html}
+{src_html}
 <div class="guide-get">
   <h2>Get Tracky</h2>
   <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
@@ -407,32 +457,41 @@ def guide_article(g):
 <h2 id="more" class="more-h">More guides</h2>
 <ul class="guide-more">{related}</ul>
 </article></div>"""
-    ld = [
-        {"@type": "Article", "@id": "https://trackyapp.eu" + path + "#article", "headline": g["title"], "description": g["desc"],
-         "datePublished": G.UPDATED, "dateModified": G.UPDATED, "inLanguage": "en",
-         "author": {"@id": "https://trackyapp.eu/#org"}, "publisher": {"@id": "https://trackyapp.eu/#org"},
-         "mainEntityOfPage": "https://trackyapp.eu" + path, "image": "https://trackyapp.eu/assets/share-1024x500.png",
-         "keywords": ", ".join(g["keywords"])},
-        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faqs"]]},
-        crumbs([("Tracky", "/"), ("Track day guides", "/guides/"), (g["h1"], path)]),
-        ORG,
-    ]
-    write(path.strip("/") + "/index.html", shell("guides", g["title"] + " | Tracky", g["desc"], path, page, ld=ld, og_type="article"))
+    art = {"@type": "Article", "@id": "https://trackyapp.eu" + path + "#article", "headline": g["title"], "description": g["desc"],
+           "datePublished": pub, "dateModified": upd, "inLanguage": "en", "articleSection": cat_name(cat),
+           "author": {"@id": "https://trackyapp.eu/#org"}, "publisher": {"@id": "https://trackyapp.eu/#org"},
+           "mainEntityOfPage": "https://trackyapp.eu" + path, "image": "https://trackyapp.eu/assets/share-1024x500.png",
+           "keywords": ", ".join(g["keywords"])}
+    if src:
+        art["citation"] = [u for _, u in src]
+    ld = [art,
+          {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faqs"]]},
+          crumbs([("Tracky", "/"), ("Track day guides", "/guides/"), (cat_name(cat), "/guides/#" + cat), (g["h1"], path)]),
+          ORG]
+    write(path.strip("/") + "/index.html", shell("guides", g["title"] + " | Tracky", g["desc"], path, page, ld=ld, og_type="article"), lastmod=upd)
 
 
 def guides():
-    items = "".join(f"""<li><a href="/guides/{g['slug']}/"><h2>{e(g['h1'])}</h2><p>{e(g['desc'])}</p></a></li>""" for g in G.GUIDES)
+    blocks = []
+    for key, name in G.CATEGORIES:
+        gs = sorted([g for g in LIVE if g.get("category", "start") == key], key=lambda g: g_dates(g)[0], reverse=key != "start")
+        if not gs:
+            continue
+        items = "".join(f"""<li><a href="/guides/{g['slug']}/"><h3>{e(g['h1'])}</h3><p>{e(g['desc'])}</p></a></li>""" for g in gs)
+        blurb = dict(G.CATEGORY_BLURBS).get(key, "")
+        blocks.append(f'<section class="guide-cat" id="{key}"><h2>{e(name)}</h2><p class="cat-blurb">{e(blurb)}</p><ul class="guide-list">{items}</ul></section>')
+    newest = max(g_dates(g)[1] for g in LIVE)
     page = f"""<div class="wrap page-head"><h1>Track day guides</h1>
-  <p class="lede">Plain answers for drivers: how track days work, how to prepare the car, how to drive a corner and how to read your data. Written by the team behind Tracky, the free lap timer and telemetry app.</p></div>
-<div class="wrap"><ul class="guide-list">{items}</ul>
+  <p class="lede">Plain answers for drivers: how track days work, how to get faster, how to prepare the car, how to read your data, and the gear we have tested ourselves. Written by the team behind Tracky, the free lap timer and telemetry app.</p></div>
+<div class="wrap">{"".join(blocks)}
 <p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first.</p></div>"""
     ld = [{"@type": "CollectionPage", "@id": "https://trackyapp.eu/guides/#page", "name": "Track day guides", "url": "https://trackyapp.eu/guides/",
-           "hasPart": [{"@id": f"https://trackyapp.eu/guides/{g['slug']}/#article"} for g in G.GUIDES], "publisher": {"@id": "https://trackyapp.eu/#org"}},
+           "dateModified": newest, "hasPart": [{"@id": f"https://trackyapp.eu/guides/{g['slug']}/#article"} for g in LIVE], "publisher": {"@id": "https://trackyapp.eu/#org"}},
           crumbs([("Tracky", "/"), ("Track day guides", "/guides/")]), ORG]
-    write("guides/index.html", shell("guides", "Track day guides: first track day, preparation, racing line, telemetry | Tracky",
-                                      "Free track day guides: your first track day and HPDE, a car preparation checklist, the racing line, trail braking, lap timers and reading telemetry.",
-                                      "/guides/", page, ld=ld))
-    for g in G.GUIDES:
+    write("guides/index.html", shell("guides", "Track day guides: first track day, driving faster, car prep, telemetry, gear tests | Tracky",
+                                      "Free track day guides: your first track day, how to get faster, car preparation and mods, lap timing and telemetry, and equipment we tested.",
+                                      "/guides/", page, ld=ld), lastmod=newest)
+    for g in LIVE:
         guide_article(g)
 
 
@@ -442,9 +501,8 @@ def sitemap_and_llms():
     for pth in PAGES:
         if pth not in seen:
             seen.add(pth); urls.append(pth)
-    today = G.UPDATED
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f"  <url><loc>https://trackyapp.eu{u}</loc><lastmod>{today}</lastmod></url>" for u in urls]
+    xml += [f"  <url><loc>https://trackyapp.eu{u}</loc><lastmod>{PAGE_DATES.get(u, G.UPDATED)}</lastmod></url>" for u in urls]
     xml.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(xml) + "\n")
     print("wrote sitemap.xml", len(urls), "urls")
@@ -453,10 +511,12 @@ def sitemap_and_llms():
              "## App", "",
              "- [Tracky on the App Store](https://apps.apple.com/app/id6834075653): iPhone, with CarPlay",
              "- [Tracky on Google Play](https://play.google.com/store/apps/details?id=eu.trackyapp.tracky): Android",
-             "- [Features](https://trackyapp.eu/#app): lap and sector timing, live gap to your best lap, engine data from OBD readers, video overlays, the coach, the Paddock", "",
-             "## Track day guides", ""]
-    lines += [f"- [{g['h1']}](https://trackyapp.eu/guides/{g['slug']}/): {g['desc']}" for g in G.GUIDES]
-    lines += ["", "## Gear", "",
+             "- [Features](https://trackyapp.eu/#app): lap and sector timing, live gap to your best lap, engine data from OBD readers, video overlays, the coach, the Paddock", ""]
+    for key, name in G.CATEGORIES:
+        gs = [g for g in LIVE if g.get("category", "start") == key]
+        if gs:
+            lines += [f"## {name}", ""] + [f"- [{g['h1']}](https://trackyapp.eu/guides/{g['slug']}/): {g['desc']}" for g in gs] + [""]
+    lines += ["## Gear", "",
               "- [Gear that works with Tracky](https://trackyapp.eu/gear/): GPS receivers, OBD readers, cameras and heart-rate straps compared",
               "- [Track-day tyres](https://trackyapp.eu/tyres/): tyres for track days compared by use, on independent tests", "",
               "## Help", "",
