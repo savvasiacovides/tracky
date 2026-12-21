@@ -1,13 +1,27 @@
 {
   "webcredentials": {
-    "apps": ["27YPW3J58Q.com.savvasiacovides.tracktelemetry"]
+    "apps": [
+      "27YPW3J58Q.com.savvasiacovides.tracktelemetry"
+    ]
   },
   "applinks": {
     "details": [
       {
-        "appIDs": ["27YPW3J58Q.com.savvasiacovides.tracktelemetry"],
+        "appIDs": [
+          "27YPW3J58Q.com.savvasiacovides.tracktelemetry"
+        ],
         "components": [
-          { "/": "/account/*", "?": { "token_hash": "?*" }, "comment": "Account email links open Tracky" }
+          {
+            "/": "/account/*",
+            "?": {
+              "token_hash": "?*"
+            },
+            "comment": "Account email links open Tracky"
+          },
+          {
+            "/": "/i/*",
+            "comment": "Invite links (Bring a driver) open Tracky"
+          }
         ]
       }
     ]
