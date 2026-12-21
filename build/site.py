@@ -26,7 +26,7 @@ JOIN = ("Get Tracky", "/#join")
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
     ("Guides", [("Track day guides", "/guides/")] + ([("Circuit guides", "/circuits/")] if CIRCUITS_LIVE else []) + [("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/"), ("Gear", "/gear/"), ("Tyres", "/tyres/")]),
-    ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
+    ("Help", [("Support", "/support/"), ("Press", "/press/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996"),
                 ("LinkedIn", "https://www.linkedin.com/company/trackyapp/"), ("YouTube", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng")]),
 ]
@@ -374,6 +374,13 @@ def support():
                "Tracky – Support", "Help with Tracky: lap timing, connecting GPS receivers and OBD readers, video, and your account.", t)
 
 
+def press():
+    def t(b):
+        return re.sub(r'<div class="contact">\s*(<a[^>]*>[^<]*</a>)\s*(<p>.*?</p>)\s*</div>', r'<div class="contact-card">\1\2</div>', b, flags=re.S)
+    prose_page("press", "press_body", "Press", "Facts, images and our own test data for articles, videos and podcasts about Tracky.",
+               "Tracky – Press kit", "Tracky press kit: what the lap timer does, a fact sheet, data from our own testing at Achna Speedway, images and contact.", t)
+
+
 def privacy():
     prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 21 December 2026, version 6.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
@@ -611,4 +618,4 @@ def account_delete():
 
 
 if __name__ == "__main__":
-    home(); guides(); circuits.build(sys.modules[__name__], ROOT, BUILD_DATE); gear(); tyres(); support(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
+    home(); guides(); circuits.build(sys.modules[__name__], ROOT, BUILD_DATE); gear(); tyres(); support(); press(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
