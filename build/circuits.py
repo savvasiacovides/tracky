@@ -58,7 +58,7 @@ def card(c, x, heading="h3", compact=False):
     pub = c["publish"]
     summary = "" if compact else f'<p class="gcard-sum">{e(c["lede"])}</p>'
     return (f'<li class="gcard{" compact" if compact else ""}"><a href="/circuits/{c["slug"]}/">'
-            f'<span class="gcard-cover"><img src="/assets/circuits/{c["slug"]}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span>'
+            f'<span class="gcard-cover"><img src="/assets/circuits/{c["slug"]}.svg" alt="{html.escape(c["name"])} drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span>'
             f'<span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">{e(c["country"])}</span>'
             f'<span><time datetime="{pub}">{x.short_date(pub)}</time></span></span>'
             f'<{heading} class="gcard-title">{e(c["name"])}</{heading}>{summary}'

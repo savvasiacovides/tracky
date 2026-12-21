@@ -134,7 +134,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 <body class="{'dark' if dark else 'light'} page-{key}{(" " + body_extra) if body_extra else ""}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
-  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
   <nav class="mainnav" id="site-menu" aria-label="Main"><ul>{links}</ul></nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
   <a class="acct out" href="/account/"{acct_current} data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
@@ -144,7 +144,7 @@ def shell(key, title, description, path, body, css=(), js=(), dark=False, head_e
 </main>
 <footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
   <div class="grid">
-    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32"><span>Tracky</span></a>
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
       <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
     {foot}
   </div>
@@ -200,7 +200,7 @@ def looks_grid():
 def home():
     tour = part("tour_grid")
     hero = f"""<section class="hero" aria-labelledby="hero-h"><div class="wrap hero-stack">
-  <h1 class="mega with-get" id="hero-h"><img src="/assets/icon-512.png" alt="" width="512" height="512"><span>Tracky</span></h1>
+  <h1 class="mega with-get" id="hero-h"><img src="/assets/icon-512.png" alt="Tracky logo" aria-hidden="true" width="512" height="512"><span>Tracky</span></h1>
   <div class="cta store-cta hero-get">{apple_badge("hero")}{play_badge("hero")}</div>
   <div class="stage">{part("hero_phone")}</div>
   <div class="pitch">
@@ -427,7 +427,7 @@ def guide_card(g, heading="h3", compact=False):
     pub = g_dates(g)[0]
     summary = "" if compact else f'<p class="gcard-sum">{e(g["desc"])}</p>'
     return (f'<li class="gcard{" compact" if compact else ""}"><a href="/guides/{g["slug"]}/">'
-            f'<span class="gcard-cover"><img src="/assets/guides/{g["slug"]}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span>'
+            f'<span class="gcard-cover"><img src="/assets/guides/{g["slug"]}.svg" alt="{e(g["title"])} drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span>'
             f'<span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">{e(cat_name(g.get("category", "start")))}</span>'
             f'<span><time datetime="{pub}">{short_date(pub)}</time> · {read_minutes(g)} min read</span></span>'
             f'<{heading} class="gcard-title">{e(g["h1"])}</{heading}>{summary}'
@@ -577,7 +577,7 @@ def invite():
     No reward is offered to the invited driver (App Store and Google Play rules); the inviter's name is
     not looked up, only the @username in the link is shown."""
     body = f"""<div class="wrap page-head invite">
-  <img class="invite-mark" src="/assets/icon-96.png" alt="" width="64" height="64">
+  <img class="invite-mark" src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="64" height="64">
   <h1 data-invite-title>You're invited to Tracky</h1>
   <p class="lede">Lap timing, telemetry and video for track days. Free on iPhone and Android.</p>
   {store_badges("invite")}
