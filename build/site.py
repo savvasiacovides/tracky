@@ -18,7 +18,7 @@ import guide, tyres_data, guides_content, guide_art  # noqa: E402
 # guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 
-VERSION = "20261220f"  # bump to refresh cached CSS and JS
+VERSION = "20261221a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -373,7 +373,7 @@ def support():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 20 December 2026, version 5.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 21 December 2026, version 6.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
