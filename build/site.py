@@ -12,11 +12,12 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import guide, tyres_data, guides_content, guide_art  # noqa: E402
+import guide, tyres_data, guides_content, guide_art, circuits  # noqa: E402
 
 # A guide goes live on its own publish date (Cyprus time). The daily GitHub Action rebuilds the site, so dated
 # guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
+CIRCUITS_LIVE = circuits.live(BUILD_DATE)  # circuit guides go live on their own dates, like the guides
 
 VERSION = "20261221a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
@@ -24,7 +25,7 @@ NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("ge
 JOIN = ("Get Tracky", "/#join")
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
-    ("Guides", [("Track day guides", "/guides/"), ("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/"), ("Gear", "/gear/"), ("Tyres", "/tyres/")]),
+    ("Guides", [("Track day guides", "/guides/")] + ([("Circuit guides", "/circuits/")] if CIRCUITS_LIVE else []) + [("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/"), ("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996"),
                 ("LinkedIn", "https://www.linkedin.com/company/trackyapp/"), ("YouTube", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng")]),
@@ -548,6 +549,7 @@ def sitemap_and_llms():
         gs = [g for g in LIVE if g.get("category", "start") == key]
         if gs:
             lines += [f"## {name}", ""] + [f"- [{g['h1']}](https://trackyapp.eu/guides/{g['slug']}/): {g['desc']}" for g in gs] + [""]
+    lines += circuits.llms_lines(CIRCUITS_LIVE)
     lines += ["## Gear", "",
               "- [Gear that works with Tracky](https://trackyapp.eu/gear/): GPS receivers, OBD readers, cameras and heart-rate straps compared",
               "- [Track-day tyres](https://trackyapp.eu/tyres/): tyres for track days compared by use, on independent tests", "",
@@ -608,4 +610,4 @@ def account_delete():
 
 
 if __name__ == "__main__":
-    home(); guides(); gear(); tyres(); support(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
+    home(); guides(); circuits.build(sys.modules[__name__], ROOT, BUILD_DATE); gear(); tyres(); support(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
