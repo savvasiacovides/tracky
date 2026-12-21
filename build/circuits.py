@@ -9,6 +9,7 @@ import re
 
 import circuits_data as D
 import guide_art as A
+import seo_titles
 
 e = html.escape
 
@@ -142,9 +143,7 @@ def page(c, x, cs):
     ld = [art, place,
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faqs"]]},
           x.crumbs([("Tracky", "/"), ("Circuit guides", "/circuits/"), (c["name"], path)]), x.ORG]
-    title = f"{c['name']} track days: layouts, lengths, noise and lap timing | Tracky"
-    if len(title) > 95:
-        title = f"{c['short']} track days: layouts, lengths, noise and lap timing | Tracky"
+    title = seo_titles.circuit(c)
     x.write(path.strip("/") + "/index.html", x.shell("circuits", title, c["desc"], path, html_page, ld=ld, og_type="article"),
             lastmod=c.get("updated", c["publish"]))
 
@@ -177,7 +176,7 @@ def hub(x, cs):
            "dateModified": newest, "hasPart": [{"@id": f"https://trackyapp.eu/circuits/{c['slug']}/#article"} for c in cs],
            "publisher": {"@id": "https://trackyapp.eu/#org"}},
           x.crumbs([("Tracky", "/"), ("Circuit guides", "/circuits/")]), x.ORG]
-    x.write("circuits/index.html", x.shell("circuits", "Circuit guides: track days, layouts, lengths and noise limits | Tracky",
+    x.write("circuits/index.html", x.shell("circuits", seo_titles.CIRCUITS_HUB,
                                           "Circuit guides for track days: layouts and lengths, how track days work, noise limits and lap timing, from each circuit's own website.",
                                           "/circuits/", page_html, ld=ld), lastmod=newest)
 

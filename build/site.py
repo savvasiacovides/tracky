@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import guide, tyres_data, guides_content, guide_art, circuits  # noqa: E402
+import guide, tyres_data, guides_content, guide_art, circuits, seo_titles  # noqa: E402
 
 # A guide goes live on its own publish date (Cyprus time). The daily GitHub Action rebuilds the site, so dated
 # guides appear without anyone pushing (owner, 20 December 2026: many more articles, paced, all checked).
@@ -95,6 +95,7 @@ def part(name):
 
 
 def shell(key, title, description, path, body, css=(), js=(), dark=False, head_extra="", body_extra="", ld=None, og_type="website"):
+    seo_titles.check(title, path)
     links = "".join(
         f'<li><a href="{href}"{" aria-current=\"page\"" if k == key else ""}>{e(label)}</a></li>' for k, label, href in NAV)
     links += f'<li class="nav-join"><a class="nav-cta" href="{JOIN[1]}">{e(JOIN[0])}</a></li>'
@@ -270,7 +271,7 @@ def home():
 </div></section>"""
 
     body = hero + app + looks + phones + gear + circuits + join + part("lap_data")
-    write("index.html", shell("home", "Tracky: telemetry, redefined. Lap timing, data and video for track days, on iPhone and Android",
+    write("index.html", shell("home", seo_titles.HOME,
                               "Telemetry, redefined. Tracky times every lap and sector on iPhone and Android, records engine data and video, and shows where the time went.",
                               "/", body, js=("/account/config.js", "/assets/home.js"), ld=[ORG, SITE] + APPS))
 
@@ -496,7 +497,7 @@ def guide_article(g):
           {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faqs"]]},
           crumbs([("Tracky", "/"), ("Track day guides", "/guides/"), (cat_name(cat), "/guides/#" + cat), (g["h1"], path)]),
           ORG]
-    write(path.strip("/") + "/index.html", shell("guides", g["title"] + " | Tracky", g["desc"], path, page, ld=ld, og_type="article"), lastmod=upd)
+    write(path.strip("/") + "/index.html", shell("guides", seo_titles.guide(g), g["desc"], path, page, ld=ld, og_type="article"), lastmod=upd)
 
 
 def guides():
@@ -521,7 +522,7 @@ def guides():
     ld = [{"@type": "CollectionPage", "@id": "https://trackyapp.eu/guides/#page", "name": "Track day guides", "url": "https://trackyapp.eu/guides/",
            "dateModified": newest, "hasPart": [{"@id": f"https://trackyapp.eu/guides/{g['slug']}/#article"} for g in LIVE], "publisher": {"@id": "https://trackyapp.eu/#org"}},
           crumbs([("Tracky", "/"), ("Track day guides", "/guides/")]), ORG]
-    write("guides/index.html", shell("guides", "Track day guides: first track day, driving faster, car prep, telemetry, gear tests | Tracky",
+    write("guides/index.html", shell("guides", seo_titles.GUIDES_HUB,
                                       "Free track day guides: your first track day, how to get faster, car preparation and mods, lap timing and telemetry, and equipment we tested.",
                                       "/guides/", page, ld=ld), lastmod=newest)
     for g in LIVE:
