@@ -306,6 +306,9 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .contact-card { background: var(--tarmac); color: var(--on-dark); border-radius: var(--radius); padding: 24px 26px; margin-bottom: 8px; }
 .contact-card a { font-stretch: var(--cond); font-weight: 800; font-size: clamp(26px, 3vw, 34px); color: var(--lime); text-decoration: none; }
 .contact-card p { color: var(--on-dark-2); margin: 8px 0 0; font-size: 15px; }
+.press-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+.press-shots img { width: 100%; height: auto; display: block; border-radius: 10px; }
+@media (min-width: 900px) { .press-shots { grid-template-columns: repeat(6, 1fr); } }
 
 /* ---------- Gear and tyres ---------- */
 .guide-head { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 32px; }
