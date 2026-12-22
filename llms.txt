@@ -45,10 +45,19 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 - [The racing line explained](https://trackyapp.eu/guides/racing-line/): What the racing line is, why it is faster, and how to find the braking point, turn-in, apex and exit of a corner on a track day.
 - [Trail braking explained](https://trackyapp.eu/guides/trail-braking/): What trail braking is, why it helps the car turn, and how to practise it safely on a track day, step by step.
 
+## Car preparation and mods
+
+- [The most underrated track day mods](https://trackyapp.eu/guides/underrated-track-day-mods/): The changes that make the biggest difference on track for the least money: brake fluid, pads, tyres, pressures, alignment, seating and tuition.
+
 ## Lap timing and data
 
 - [How lap timers work](https://trackyapp.eu/guides/lap-timer/): How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.
 - [How to read telemetry](https://trackyapp.eu/guides/how-to-read-telemetry/): A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.
+
+## Circuit guides
+
+- [All circuit guides](https://trackyapp.eu/circuits/): layouts, track days, noise limits and lap timing
+- [Achna Speedway](https://trackyapp.eu/circuits/achna-speedway/): Achna Speedway in Cyprus: the 2.2 km full track, public track days, the 100 dB noise limit, what to bring and how to time your laps with Tracky.
 
 ## Gear
 
