@@ -19,7 +19,7 @@ import guide, tyres_data, guides_content, guide_art, circuits, seo_titles  # noq
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 CIRCUITS_LIVE = circuits.live(BUILD_DATE)  # circuit guides go live on their own dates, like the guides
 
-VERSION = "20261221a"  # bump to refresh cached CSS and JS
+VERSION = "20261223a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -455,6 +455,15 @@ def related_for(g, n=6):
     return ([by_slug[s] for s in pinned] + rest)[:n]
 
 
+def buy_box(name):
+    """A tested product with its maker's shop button, as on the Gear page (owner, 23 December 2026: "we should have the button")."""
+    p = next(p for k in guide.KINDS for p in k["prods"] if p["name"] == name)
+    slug = name.lower().replace(" ", "-")
+    return (f'<div class="buy-box"><img src="/gear/img/{slug}.webp" alt="{e(name)}" width="72" height="72" decoding="async">'
+            f'<div class="buy-what"><strong>{e(name)}</strong><p><span data-deal>20 % off</span> with code <b>{e(p["code"])}</b>, applied by the link</p></div>'
+            f'{guide.link(p["url"], "Buy from " + p["shop"], "btn primary")}</div>')
+
+
 def guide_article(g):
     path = f"/guides/{g['slug']}/"
     body = g["body"]
@@ -476,7 +485,9 @@ def guide_article(g):
     if src:
         src_html = '<h2 id="sources">Sources</h2><ul class="sources">' + "".join(
             f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(t)}</a></li>' for t, u in src) + "</ul>"
-    disclose = f'<p class="disclose">{e(g["disclosure"])}</p>' if g.get("disclosure") else ""
+    # site.js changes the discount on 1 January 2027 wherever it is marked data-deal
+    disclose = f'<p class="disclose">{e(g["disclosure"]).replace("20 % off", "<span data-deal>20 % off</span>")}</p>' if g.get("disclosure") else ""
+    buy = buy_box(g["buy"]) if g.get("buy") else ""
     page = f"""<div class="wrap page-head guide-page-head">
   <p class="crumbs"><a href="/guides/">Track day guides</a> › <a href="/guides/#{cat}">{e(cat_name(cat))}</a></p>
   <h1>{e(g['h1'])}</h1><p class="lede">{e(g['lede'])}</p>
@@ -484,7 +495,9 @@ def guide_article(g):
 </div>
 <div class="wrap prose-grid"><aside aria-label="On this page"><ul>{toc}</ul></aside><article class="prose">
 {disclose}
+{buy}
 {body}
+{buy}
 <h2 id="faq">Questions</h2>
 {faq_html}
 {src_html}
