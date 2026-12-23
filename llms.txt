@@ -54,6 +54,11 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 - [How lap timers work](https://trackyapp.eu/guides/lap-timer/): How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.
 - [How to read telemetry](https://trackyapp.eu/guides/how-to-read-telemetry/): A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.
 
+## Equipment we tested
+
+- [How we test equipment](https://trackyapp.eu/guides/how-we-test-equipment/): Our method for testing lap timers, GPS receivers, OBD readers and cameras with Tracky: what we record, what we measure and what we disclose.
+- [RaceBox Mini tested](https://trackyapp.eu/guides/racebox-mini-tested/): Our test of the RaceBox Mini 25 Hz GPS receiver with Tracky: update rate, satellites, gaps, accuracy estimate, what it does well and where others are better.
+
 ## Circuit guides
 
 - [All circuit guides](https://trackyapp.eu/circuits/): layouts, track days, noise limits and lap timing

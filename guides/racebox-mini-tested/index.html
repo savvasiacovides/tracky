@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RaceBox Mini tested: 25 Hz GPS on track and road | Tracky</title>
+<meta name="description" content="Our test of the RaceBox Mini 25 Hz GPS receiver with Tracky: update rate, satellites, gaps, accuracy estimate, what it does well and where others are better.">
+<meta property="og:title" content="RaceBox Mini tested: 25 Hz GPS on track and road | Tracky">
+<meta property="og:description" content="Our test of the RaceBox Mini 25 Hz GPS receiver with Tracky: update rate, satellites, gaps, accuracy estimate, what it does well and where others are better.">
+<meta property="og:url" content="https://trackyapp.eu/guides/racebox-mini-tested/">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trackyapp.eu/guides/racebox-mini-tested/">
+<meta name="theme-color" content="#e4e6e1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261221a"><link rel="stylesheet" href="/assets/css/site.css?v=20261221a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://trackyapp.eu/guides/racebox-mini-tested/#article","headline":"RaceBox Mini tested: 25 Hz GPS on track and road with Tracky","description":"Our test of the RaceBox Mini 25 Hz GPS receiver with Tracky: update rate, satellites, gaps, accuracy estimate, what it does well and where others are better.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","articleSection":"Equipment we tested","author":{"@id":"https://trackyapp.eu/#org"},"publisher":{"@id":"https://trackyapp.eu/#org"},"mainEntityOfPage":"https://trackyapp.eu/guides/racebox-mini-tested/","image":"https://trackyapp.eu/assets/share-1024x500.png","keywords":"racebox mini, racebox mini review, racebox mini test, 25hz gps, gps lap timer, racebox","citation":["https://racebox.pro/products/racebox-mini/tech-specs","https://www.racebox.pro/info/faq","https://www.racebox.pro/mini","https://www.dualav.com/product/gps-receivers/xgps160/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the RaceBox Mini really 25 Hz?","acceptedAnswer":{"@type":"Answer","text":"In our sessions with Tracky it delivered 25 readings a second throughout, on track and on the road."}},{"@type":"Question","name":"Does the RaceBox Mini work with iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. It connects by Bluetooth, and Tracky supports it on both."}},{"@type":"Question","name":"What is the difference between the RaceBox Mini and Mini S?","acceptedAnswer":{"@type":"Answer","text":"The Mini S adds its own storage, so it can record without a phone connected. RaceBox lists 130 minutes at 25 Hz."}},{"@type":"Question","name":"Why does the RaceBox take time to start?","acceptedAnswer":{"@type":"Answer","text":"After reconnecting, a GPS receiver has to find satellites again. In our tests that took 10 to 30 seconds; connect it before you leave the pits."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tracky","item":"https://trackyapp.eu/"},{"@type":"ListItem","position":2,"name":"Track day guides","item":"https://trackyapp.eu/guides/"},{"@type":"ListItem","position":3,"name":"Equipment we tested","item":"https://trackyapp.eu/guides/#tested"},{"@type":"ListItem","position":4,"name":"RaceBox Mini tested","item":"https://trackyapp.eu/guides/racebox-mini-tested/"}]},{"@type":"Organization","@id":"https://trackyapp.eu/#org","name":"Altivox Operations OÜ","brand":{"@type":"Brand","name":"Tracky"},"url":"https://trackyapp.eu/","logo":"https://trackyapp.eu/assets/icon-512.png","email":"support@trackyapp.eu","address":{"@type":"PostalAddress","streetAddress":"Ahtri tn 12","postalCode":"15551","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.instagram.com/tracky.app/","https://www.facebook.com/profile.php?id=61597247720996","https://www.linkedin.com/company/trackyapp/","https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng","https://apps.apple.com/app/id6834075653","https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
+</head>
+<body class="light page-guides">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Get Tracky</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
+</div></header>
+<main id="main">
+<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a> › <a href="/guides/#tested">Equipment we tested</a></p>
+  <h1>RaceBox Mini tested</h1><p class="lede">The RaceBox Mini is a small 25 Hz GPS receiver that connects to your phone by Bluetooth. We used it at Achna Speedway and on the road with Tracky and looked at what actually arrived, reading by reading.</p>
+  <p class="updated">Published 23 December 2026. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#verdict">Verdict</a></li><li><a href="#what">What it is</a></li><li><a href="#how">How we tested</a></li><li><a href="#results">What we measured</a></li><li><a href="#why25">Why 25 Hz matters</a></li><li><a href="#good">What it does well</a></li><li><a href="#watch">What to watch</a></li><li><a href="#alternatives">Where something else is better</a></li><li><a href="#faq">Questions</a></li><li><a href="#sources">Sources</a></li></ul></aside><article class="prose">
+<p class="disclose">We bought the RaceBox Mini used in this test ourselves. RaceBox pays Tracky a commission when you buy with our code TRACKY20, which also gives you 20 % off. RaceBox did not pay for this test or see it before it was published.</p>
+
+<h2 id="verdict">Verdict</h2>
+<p>In every session we recorded, the RaceBox Mini delivered its 25 readings a second with 13 to 16 satellites on track, and lap after lap of clean data. It is the receiver we use ourselves. Its one habit to know: after Tracky let it go between sessions, it needed 10 to 30 seconds to find its position again. Connect it a minute before you leave the pits.</p>
+
+<h2 id="what">What it is</h2>
+<p>A palm-sized GPS receiver with its own motion sensors and battery. RaceBox lists 25 Hz updates, all four satellite systems (GPS, GLONASS, Galileo and BeiDou), Bluetooth 5.2, a battery rated for more than 20 hours, and IP54 splash resistance. The Mini needs a phone connected to record; the Mini S adds its own storage.</p>
+
+<h2 id="how">How we tested</h2>
+<p>Firmware 1.4, with Tracky on iPhone. Three sessions, each read from Tracky's device records (method: <a href="/guides/how-we-test-equipment/">how we test</a>):</p>
+<ul>
+<li><strong>Achna Speedway</strong>, a session of four laps;</li>
+<li><strong>a 340-second road drive</strong> with an OBD reader and a camera connected at the same time;</li>
+<li><strong>a 12.8 km mountain road run</strong> by one of our testers, a harder place for satellites.</li>
+</ul>
+
+<h2 id="results">What we measured</h2>
+<table>
+<tr><th>Session</th><th>Readings per second</th><th>Satellites</th><th>Accuracy estimate</th><th>Longest gap</th></tr>
+<tr><td>Achna Speedway</td><td>25</td><td>13 to 16</td><td>0.43 m or better</td><td>no gap over 80 ms</td></tr>
+<tr><td>Road, with OBD and camera</td><td>25.0</td><td>13 to 16</td><td>about 0.3 m</td><td>6 gaps of 80 to 240 ms in 340 s</td></tr>
+<tr><td>Mountain road</td><td>25.0 for the whole run</td><td>9 to 15</td><td>0.9 to 1.7 m</td><td>no gap over 80 ms</td></tr>
+</table>
+<p>The accuracy column is the receiver's own estimate. On the mountain road, where hillsides block part of the sky, it reported fewer satellites and a wider estimate, but no missing readings. The sideways force from its own sensor matched the force worked out from its positions almost exactly (correlation 0.99), which is a good sign that both are right.</p>
+<p>On an earlier day at Achna with the same receiver we recorded 21 laps of the 1.92 km circuit at 25 Hz, with a best of 1:10.548 and a top speed of 183.6 km/h.</p>
+
+<h2 id="why25">Why 25 Hz matters</h2>
+<p>At 160 km/h a car covers about 44 m a second. A phone's own GPS, which usually updates about once a second, places the car at points 44 m apart; at 25 Hz the points are under 2 m apart. That is the difference between a lap time that is close and one you can trust to a few hundredths, and between a speed trace that shows the shape of a corner and one that cuts across it. More in <a href="/guides/lap-timer/">how lap timers work</a>.</p>
+
+<h2 id="good">What it does well</h2>
+<ul>
+<li>Steady 25 readings a second, even with other devices connected.</li>
+<li>Small, light and runs on its own battery, so no cables across the dash.</li>
+<li>Its own motion sensors add smooth G-force data.</li>
+<li>Works with Tracky on iPhone and Android.</li>
+</ul>
+
+<h2 id="watch">What to watch</h2>
+<ul>
+<li><strong>Time to find its position.</strong> After reconnecting, it searched for 10 to 30 seconds before giving positions. If you press START straight away, the first part may have no position. Connect it early.</li>
+<li><strong>It needs the phone.</strong> The Mini records only while connected; if your phone has to stay out of the car, look at the Mini S.</li>
+<li><strong>Short gaps on one drive.</strong> On the road drive with three devices connected, we saw six gaps of 80 to 240 ms in nearly six minutes. Our track session had none over 80 ms.</li>
+</ul>
+
+<h2 id="alternatives">Where something else is better</h2>
+<ul>
+<li><strong>RaceBox Mini S</strong>: the same receiver with its own storage (RaceBox lists 130 minutes at 25 Hz). Better if you ride a bike or do not want to rely on the phone during a session. We have not tested it.</li>
+<li><strong>Dual XGPS160</strong>: a 10 Hz GPS and GLONASS receiver that Tracky supports on iPhone. Fewer readings a second, but a good choice if you already own one. We have not tested it.</li>
+<li><strong>Your phone alone</strong>: free, and fine for lap times and learning a circuit. Tracky works without any receiver.</li>
+</ul>
+
+<h2 id="faq">Questions</h2>
+<details><summary>Is the RaceBox Mini really 25 Hz?</summary><p>In our sessions with Tracky it delivered 25 readings a second throughout, on track and on the road.</p></details><details><summary>Does the RaceBox Mini work with iPhone and Android?</summary><p>Yes. It connects by Bluetooth, and Tracky supports it on both.</p></details><details><summary>What is the difference between the RaceBox Mini and Mini S?</summary><p>The Mini S adds its own storage, so it can record without a phone connected. RaceBox lists 130 minutes at 25 Hz.</p></details><details><summary>Why does the RaceBox take time to start?</summary><p>After reconnecting, a GPS receiver has to find satellites again. In our tests that took 10 to 30 seconds; connect it before you leave the pits.</p></details>
+<h2 id="sources">Sources</h2><ul class="sources"><li><a href="https://racebox.pro/products/racebox-mini/tech-specs" rel="noopener" target="_blank">RaceBox Mini and Mini S technical specifications</a></li><li><a href="https://www.racebox.pro/info/faq" rel="noopener" target="_blank">RaceBox FAQ (IP54 rating, compatibility)</a></li><li><a href="https://www.racebox.pro/mini" rel="noopener" target="_blank">RaceBox Mini product page</a></li><li><a href="https://www.dualav.com/product/gps-receivers/xgps160/" rel="noopener" target="_blank">Dual XGPS160 product page</a></li></ul>
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  <div class="cta store-cta"><a class="apple-badge" href="https://apps.apple.com/app/id6834075653" rel="noopener" data-store="ios" data-where="guide-racebox-mini-tested"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dguide-racebox-mini-tested" rel="noopener" data-store="android" data-where="guide-racebox-mini-tested"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="gcards compact"><li class="gcard compact"><a href="/guides/how-we-test-equipment/"><span class="gcard-cover"><img src="/assets/guides/how-we-test-equipment.svg" alt="How we test track day equipment: GPS receivers, OBD readers and cameras drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Equipment we tested</span><span><time datetime="2026-12-23">23 Dec 2026</time> · 2 min read</span></span><h3 class="gcard-title">How we test equipment</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/lap-timer/"><span class="gcard-cover"><img src="/assets/guides/lap-timer.svg" alt="Lap timer apps and GPS lap timers: how they work and how accurate they are drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 2 min read</span></span><h3 class="gcard-title">How lap timers work</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/how-to-read-telemetry/"><span class="gcard-cover"><img src="/assets/guides/how-to-read-telemetry.svg" alt="How to read telemetry: speed traces, braking points and time gained drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 3 min read</span></span><h3 class="gcard-title">How to read telemetry</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/underrated-track-day-mods/"><span class="gcard-cover"><img src="/assets/guides/underrated-track-day-mods.svg" alt="The most underrated track day mods (and the ones to skip at first) drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Car preparation and mods</span><span><time datetime="2026-12-22">22 Dec 2026</time> · 4 min read</span></span><h3 class="gcard-title">The most underrated track day mods</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li></ul>
+</article></div>
+</main>
+<footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Get Tracky</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/">Track day guides</a></li><li><a href="/circuits/">Circuit guides</a></li><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/press/">Press</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li><li><a href="https://www.linkedin.com/company/trackyapp/">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
+</div></footer>
+<script src="/assets/site.js?v=20261221a" defer></script>
+</body>
+</html>

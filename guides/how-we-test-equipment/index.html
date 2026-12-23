@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How we test track day GPS, OBD readers and cameras | Tracky</title>
+<meta name="description" content="Our method for testing lap timers, GPS receivers, OBD readers and cameras with Tracky: what we record, what we measure and what we disclose.">
+<meta property="og:title" content="How we test track day GPS, OBD readers and cameras | Tracky">
+<meta property="og:description" content="Our method for testing lap timers, GPS receivers, OBD readers and cameras with Tracky: what we record, what we measure and what we disclose.">
+<meta property="og:url" content="https://trackyapp.eu/guides/how-we-test-equipment/">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trackyapp.eu/guides/how-we-test-equipment/">
+<meta name="theme-color" content="#e4e6e1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261221a"><link rel="stylesheet" href="/assets/css/site.css?v=20261221a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://trackyapp.eu/guides/how-we-test-equipment/#article","headline":"How we test track day equipment: GPS receivers, OBD readers and cameras","description":"Our method for testing lap timers, GPS receivers, OBD readers and cameras with Tracky: what we record, what we measure and what we disclose.","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","articleSection":"Equipment we tested","author":{"@id":"https://trackyapp.eu/#org"},"publisher":{"@id":"https://trackyapp.eu/#org"},"mainEntityOfPage":"https://trackyapp.eu/guides/how-we-test-equipment/","image":"https://trackyapp.eu/assets/share-1024x500.png","keywords":"how we test, lap timer test, gps receiver test, obd reader test, equipment review method"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do brands pay for your tests?","acceptedAnswer":{"@type":"Answer","text":"No. We say in each test who paid for the unit and whether Tracky earns a commission from a link or code."}},{"@type":"Question","name":"Is the GPS accuracy figure measured?","acceptedAnswer":{"@type":"Answer","text":"It is the receiver's own estimate of its accuracy, reported during the session. We have not measured it against a surveyed reference point."}},{"@type":"Question","name":"Why do you test with Tracky?","acceptedAnswer":{"@type":"Answer","text":"Because it records how every device behaved during a session, so we can report real update rates and gaps rather than the figures on the box."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tracky","item":"https://trackyapp.eu/"},{"@type":"ListItem","position":2,"name":"Track day guides","item":"https://trackyapp.eu/guides/"},{"@type":"ListItem","position":3,"name":"Equipment we tested","item":"https://trackyapp.eu/guides/#tested"},{"@type":"ListItem","position":4,"name":"How we test equipment","item":"https://trackyapp.eu/guides/how-we-test-equipment/"}]},{"@type":"Organization","@id":"https://trackyapp.eu/#org","name":"Altivox Operations OÜ","brand":{"@type":"Brand","name":"Tracky"},"url":"https://trackyapp.eu/","logo":"https://trackyapp.eu/assets/icon-512.png","email":"support@trackyapp.eu","address":{"@type":"PostalAddress","streetAddress":"Ahtri tn 12","postalCode":"15551","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.instagram.com/tracky.app/","https://www.facebook.com/profile.php?id=61597247720996","https://www.linkedin.com/company/trackyapp/","https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng","https://apps.apple.com/app/id6834075653","https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
+</head>
+<body class="light page-guides">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Get Tracky</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
+</div></header>
+<main id="main">
+<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a> › <a href="/guides/#tested">Equipment we tested</a></p>
+  <h1>How we test equipment</h1><p class="lede">Every equipment test on this site comes from gear we used ourselves, in our own cars, with Tracky recording. This page explains what we measure, how, and the limits of what a test can tell you.</p>
+  <p class="updated">Published 23 December 2026. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#where">Where and how we drive</a></li><li><a href="#what">What we measure</a></li><li><a href="#rules">Our rules</a></li><li><a href="#limits">What a test cannot tell you</a></li><li><a href="#faq">Questions</a></li></ul></aside><article class="prose">
+
+
+<h2 id="where">Where and how we drive</h2>
+<p>We test on circuits and roads in Cyprus: track sessions at Achna Speedway, a closed test track, and public mountain and town roads driven within the law. Each test is a normal recording in Tracky, the same app you can download, so what we measure is what you would get.</p>
+
+<h2 id="what">What we measure</h2>
+<p>Tracky keeps a record of how every connected device behaved during a session. From it we report:</p>
+<ul>
+<li><strong>Update rate</strong>: how many readings per second actually arrived, not the number on the box.</li>
+<li><strong>Gaps</strong>: the longest time between two readings, and how often a gap happened. A short gap at the wrong moment can cost a timing line.</li>
+<li><strong>Satellites and the receiver's accuracy estimate</strong> for GPS receivers. The accuracy figure is the receiver's own estimate, not a measurement against a surveyed point; we say so every time.</li>
+<li><strong>Agreement between sources</strong>, such as speed from the GPS against speed from the car, or the receiver's own G sensor against forces worked out from its positions.</li>
+<li><strong>How fresh each car value really is</strong> for OBD readers: how often a value <em>changes</em>, which shows whether the reader or the car is the limit.</li>
+<li><strong>Everyday behaviour</strong>: pairing, reconnecting, how long a fix takes, battery, heat, anything that went wrong.</li>
+</ul>
+
+<h2 id="rules">Our rules</h2>
+<ul>
+<li>We publish the numbers we recorded, with the firmware and the setup, and we say what we have <strong>not</strong> tested.</li>
+<li>We say where another product is a better choice, including ones we sell no link for.</li>
+<li>We tell you who paid for the unit and whether we earn a commission. Brands do not pay for a test or choose what we write.</li>
+<li>When a firmware or app update changes a result, we test again and update the article with the date.</li>
+</ul>
+
+<h2 id="limits">What a test cannot tell you</h2>
+<p>One car, one phone and a few sessions are not a laboratory. Results depend on the sky view, the mounting, the phone and the car: an OBD reader can only pass on values as fast as the car's own computers produce them. Treat our numbers as a careful real-world report, not a specification.</p>
+
+<h2 id="faq">Questions</h2>
+<details><summary>Do brands pay for your tests?</summary><p>No. We say in each test who paid for the unit and whether Tracky earns a commission from a link or code.</p></details><details><summary>Is the GPS accuracy figure measured?</summary><p>It is the receiver&#x27;s own estimate of its accuracy, reported during the session. We have not measured it against a surveyed reference point.</p></details><details><summary>Why do you test with Tracky?</summary><p>Because it records how every device behaved during a session, so we can report real update rates and gaps rather than the figures on the box.</p></details>
+
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  <div class="cta store-cta"><a class="apple-badge" href="https://apps.apple.com/app/id6834075653" rel="noopener" data-store="ios" data-where="guide-how-we-test-equipment"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dguide-how-we-test-equipment" rel="noopener" data-store="android" data-where="guide-how-we-test-equipment"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="gcards compact"><li class="gcard compact"><a href="/guides/racebox-mini-tested/"><span class="gcard-cover"><img src="/assets/guides/racebox-mini-tested.svg" alt="RaceBox Mini tested: 25 Hz GPS on track and road with Tracky drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Equipment we tested</span><span><time datetime="2026-12-23">23 Dec 2026</time> · 4 min read</span></span><h3 class="gcard-title">RaceBox Mini tested</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/lap-timer/"><span class="gcard-cover"><img src="/assets/guides/lap-timer.svg" alt="Lap timer apps and GPS lap timers: how they work and how accurate they are drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 2 min read</span></span><h3 class="gcard-title">How lap timers work</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/how-to-read-telemetry/"><span class="gcard-cover"><img src="/assets/guides/how-to-read-telemetry.svg" alt="How to read telemetry: speed traces, braking points and time gained drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 3 min read</span></span><h3 class="gcard-title">How to read telemetry</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/underrated-track-day-mods/"><span class="gcard-cover"><img src="/assets/guides/underrated-track-day-mods.svg" alt="The most underrated track day mods (and the ones to skip at first) drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Car preparation and mods</span><span><time datetime="2026-12-22">22 Dec 2026</time> · 4 min read</span></span><h3 class="gcard-title">The most underrated track day mods</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li></ul>
+</article></div>
+</main>
+<footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Get Tracky</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/">Track day guides</a></li><li><a href="/circuits/">Circuit guides</a></li><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/press/">Press</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li><li><a href="https://www.linkedin.com/company/trackyapp/">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
+</div></footer>
+<script src="/assets/site.js?v=20261221a" defer></script>
+</body>
+</html>
