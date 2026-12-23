@@ -823,3 +823,12 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .invite-mark { border-radius: 14px; display: block; margin-bottom: 18px; }
 .invite .store-cta { margin-top: 26px; }
 .invite-note { margin-top: 18px; color: var(--text-2); font-size: 15px; max-width: 34em; }
+
+/* A tested product's shop button inside a guide */
+.buy-box { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 12px 0; margin: 0 0 28px; }
+.buy-box img { flex: none; width: 72px; height: auto; border-radius: 6px; }
+.buy-box .buy-what { flex: 1; min-width: 0; }
+.buy-box .buy-what p { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--text-2); }
+.buy-box .buy-what b { color: var(--text); }
+.buy-box .btn { flex: none; min-height: 40px; padding: 0 16px; font-size: 16px; white-space: nowrap; }
+@media (max-width: 480px) { .buy-box { flex-wrap: wrap; } .buy-box img { width: 56px; } .buy-box .btn { width: 100%; justify-content: center; } }

@@ -131,6 +131,7 @@ dict(
  keywords=["racebox mini", "racebox mini review", "racebox mini test", "25hz gps", "gps lap timer", "racebox"],
  related=["how-we-test-equipment", "lap-timer", "how-to-read-telemetry", "obdlink-mx-plus-tested"],
  disclosure=DISCLOSE_GPS,
+ buy="RaceBox Mini",
  body="""
 <h2 id="verdict">Verdict</h2>
 <p>In every session we recorded, the RaceBox Mini delivered its 25 readings a second with 13 to 16 satellites on track, and lap after lap of clean data. It is the receiver we use ourselves. Its one habit to know: after Tracky let it go between sessions, it needed 10 to 30 seconds to find its position again. Connect it a minute before you leave the pits.</p>
