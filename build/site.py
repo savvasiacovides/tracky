@@ -19,7 +19,7 @@ import guide, tyres_data, guides_content, guide_art, circuits, seo_titles  # noq
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 CIRCUITS_LIVE = circuits.live(BUILD_DATE)  # circuit guides go live on their own dates, like the guides
 
-VERSION = "20261223a"  # bump to refresh cached CSS and JS
+VERSION = "20261224a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
@@ -386,7 +386,7 @@ def press():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 21 December 2026, version 6.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 24 December 2026, version 7.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
