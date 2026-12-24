@@ -63,6 +63,7 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 
 - [All circuit guides](https://trackyapp.eu/circuits/): layouts, track days, noise limits and lap timing
 - [Achna Speedway](https://trackyapp.eu/circuits/achna-speedway/): Achna Speedway in Cyprus: the 2.2 km full track, public track days, the 100 dB noise limit, what to bring and how to time your laps with Tracky.
+- [Brands Hatch](https://trackyapp.eu/circuits/brands-hatch/): Brands Hatch track days: the Indy and Grand Prix layouts and their lengths, how car track days work there, and how to time your laps with Tracky.
 
 ## Gear
 
