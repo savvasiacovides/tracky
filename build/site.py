@@ -630,6 +630,19 @@ def invite():
                                     "/i/", body, js=("/assets/invite.js",), head_extra='<meta name="robots" content="noindex">'))
 
 
+def get_app():
+    """trackyapp.eu/get/ (owner, 26 December 2026): where the ads lead. A phone goes on to its own store by
+    itself (assets/get.js); a computer sees both buttons."""
+    body = f"""<div class="wrap page-head invite">
+  <img class="invite-mark" src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="64" height="64">
+  <h1>Get Tracky</h1>
+  <p class="lede">Lap timing, telemetry and video for track days. Free on iPhone and Android.</p>
+  {store_badges("get")}
+</div>"""
+    raw_write("get/index.html", shell("get", "Get Tracky, free on iPhone and Android", "Lap timing, telemetry and video for track days. Free on iPhone and Android.",
+                                      "/get/", body, js=("/assets/get.js",), head_extra='<meta name="robots" content="noindex">'))
+
+
 def not_found():
     body = """<div class="wrap page-head">
   <h1>This page isn't here</h1>
@@ -654,4 +667,4 @@ def account_delete():
 
 
 if __name__ == "__main__":
-    home(); guides(); circuits.build(sys.modules[__name__], ROOT, BUILD_DATE); gear(); tyres(); support(); press(); privacy(); account(); account_delete(); invite(); not_found(); sitemap_and_llms()
+    home(); guides(); circuits.build(sys.modules[__name__], ROOT, BUILD_DATE); gear(); tyres(); support(); press(); privacy(); account(); account_delete(); invite(); get_app(); not_found(); sitemap_and_llms()
