@@ -39,6 +39,7 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 
 - [Your first track day](https://trackyapp.eu/guides/first-track-day/): What a track day is, how HPDE and open pit lane days work, what happens on the day, the flags, overtaking rules and how to get faster safely.
 - [Track day checklist](https://trackyapp.eu/guides/track-day-checklist/): How to prepare your car for a track day (tyres, brakes, fluids, wheels) and everything to bring on the day, as a checklist you can work through the week before.
+- [Track day flags explained](https://trackyapp.eu/guides/track-day-flags/): What each flag means on a track day (yellow, red, blue, black, white, the oil flag and more) and exactly what to do when you see it.
 
 ## Drive faster
 
