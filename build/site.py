@@ -627,7 +627,7 @@ def invite():
   <p class="invite-note" data-invite-note hidden>On iPhone: when you create your account, add <b data-invite-name></b> as who invited you. On Android it is filled in for you.</p>
 </div>"""
     raw_write("i/index.html", shell("invite", "You're invited to Tracky", "Lap timing, telemetry and video for track days. Free on iPhone and Android.",
-                                    "/i/", body, js=("/assets/invite.js",), head_extra='<meta name="robots" content="noindex">'))
+                                    "/i/", body, js=("/assets/invite.js", "/assets/get.js"), head_extra='<meta name="robots" content="noindex">'))
 
 
 def get_app():
