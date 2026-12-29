@@ -33,7 +33,7 @@ online features below.</p>
 <h3>When you create an account</h3>
 <ul>
 <li><strong>Account:</strong> your email address and a password (stored only as a secure hash), an
-account identifier, and your date of birth (to confirm you are 16 or over; kept apart, never shown).</li>
+account identifier, and your confirmation that you are 16 or over (with earlier versions of the app: your date of birth or an age range; kept apart, never shown).</li>
 <li><strong>Continue with Google or Apple:</strong> if you sign in this way, Google or Apple gives us your name
 and email address, and no password. Google also sends a link to your profile photo, which Tracky does not use.
 Apple lets you hide your email address.</li>
@@ -58,6 +58,10 @@ direction driven and the date.</li>
 and blocks.</li>
 <li><strong>Track weather:</strong> the location of a track is sent to Apple Weather to fetch its forecast.
 Your own location is not sent.</li>
+<li><strong>Notifications:</strong> if notifications are on for Tracky, a code for your phone is kept with your account so we can
+tell you about messages and likes. The words of the notification (who wrote and the start of the message, or who liked your post)
+reach your phone through Apple's notification service. The code is removed when you sign out. You can switch notifications
+off in your phone's settings.</li>
 </ul>
 
 <h3>Automatically</h3>
@@ -74,6 +78,9 @@ Settings.</li>
 which parts of the app you open and for how long, which features you use, whether you have Tracky Pro and
 the app version, under a random number that is not your account. Never your name, positions, laps or
 anything you type. You can switch it off at any time in Settings.</li>
+<li><strong>Making an account, as totals</strong>: how many times each step was reached in a day (the app opened without
+an account, the page opened, Apple, Google or email chosen, the account made), on iPhone and on Android. Only
+the number goes up: no name, account, install number or time is kept with it, and nothing is stored on your phone for it.</li>
 <li><strong>Website visits</strong> (trackyapp.eu): Cloudflare Web Analytics counts page views, the page you came from, your browser, device type and country. It sets no cookies, stores nothing on your device and does not identify or follow you. Tracky also counts, in its own database, each page view, each tap on an App Store or Google Play button or another link out of the site, and how long and how far down a page was read: the tag on the link you followed (for example which ad or post) or the site you came from, your phone type, language, time zone and country. To put the pages of one visit in order, our server turns your IP address and browser into a code with a random key that is deleted the next day, so the code cannot be turned back or joined to another day. No cookies, nothing stored on your device, and no name, email or IP address in what is kept. The same tag goes on to the App Store or Google Play, so Apple and Google can tell us how many downloads each source brought, as totals.</li>
 </ul>
 
@@ -84,10 +91,10 @@ across other companies' apps or websites unless you allow it (see Advertising).<
 <table>
 <tr><th>Use</th><th>Data</th><th>Legal basis (GDPR)</th></tr>
 <tr><td>Run your account, sync, leaderboards, friends and community</td><td>Account, profile, synced sessions,
-community content</td><td>Contract: it is what you asked for</td></tr>
+community content, your phone's notification code</td><td>Contract: it is what you asked for</td></tr>
 <tr><td>Heart rate in your recordings, synced to your devices</td><td>Heart rate</td><td>Your explicit
 consent, asked separately; you can withdraw it at any time</td></tr>
-<tr><td>Confirm you are 16 or over</td><td>Date of birth</td><td>Legal obligation and legitimate
+<tr><td>Confirm you are 16 or over</td><td>Your confirmation (earlier versions of the app: date of birth or age range)</td><td>Legal obligation and legitimate
 interests</td></tr>
 <tr><td>Keep Tracky safe: stop abuse, act on reports</td><td>Account, community content, reports</td>
 <td>Legitimate interests</td></tr>
@@ -131,7 +138,7 @@ details, only whether you have bought Tracky Pro (on Android, Google Play's purc
 <li><strong>Google</strong> (Google Play and Google Play Billing, for Tracky on Android; Continue with Google, if you
 use it).</li>
 <li><strong>Apple</strong> (iCloud and CloudKit for community features and leaderboards, Apple Weather,
-the App Store).</li>
+notifications on iPhone, the App Store).</li>
 <li><strong>Cloudflare</strong> stores the photos and videos you post and the sessions you sync, and counts website visits without cookies.</li>
 <li><strong>Twilio</strong> sends the code that checks your mobile number when you create an account.</li>
 <li><strong>Unity (LevelPlay)</strong> shows advertising to drivers without Tracky Pro, using your
@@ -146,6 +153,7 @@ European Commission's Standard Contractual Clauses or an adequacy decision.</p>
 <li>Account, profile and synced sessions: while you have an account. When you delete your account they are
 deleted within 30 days, and from backups within 90 days.</li>
 <li>Community posts: until you delete them or your account.</li>
+<li>Your phone's notification code: until you sign out or delete your account. A list of the notifications sent, without their words: 7 days.</li>
 <li>Reports about abuse: up to 12 months.</li>
 <li>Problem reports and diagnostics: up to 12 months.</li>
 <li>Anonymous statistics are not personal data and may be kept.</li>
@@ -165,7 +173,7 @@ Write to <a href="mailto:privacy@trackyapp.eu">privacy@trackyapp.eu</a>. We answ
 </ul>
 
 <h2 id="children">Children</h2>
-<p>Tracky is not intended for anyone under 16, and we do not knowingly collect data from them. When an account is created we ask for the date of birth and make no account for anyone under 16. The date of birth is kept apart from the profile, is never shown to other drivers, and is used only to confirm age. If you believe a child under 16 has an account, write to privacy@trackyapp.eu and we will delete it.</p>
+<p>Tracky is not intended for anyone under 16, and we do not knowingly collect data from them. Whoever creates an account or signs in confirms being 16 or over. Earlier versions of the app ask for a date of birth or an age range instead, and make no account for anyone under 16. Either is kept apart from the profile, is never shown to other drivers, and is used only to confirm age. If you believe a child under 16 has an account, write to privacy@trackyapp.eu and we will delete it.</p>
 
 <h2 id="security">Security</h2>
 <p>Data is encrypted in transit and at rest, passwords are stored only as hashes, and access to each

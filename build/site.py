@@ -386,7 +386,7 @@ def press():
 
 
 def privacy():
-    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 29 December 2026, version 9.",
+    prose_page("privacy", "privacy_body", "Privacy Policy", "Effective 29 December 2026, version 12.",
                "Tracky – Privacy Policy", "How Tracky, provided by Altivox Operations OÜ, collects and uses personal data, and your rights.")
 
 
