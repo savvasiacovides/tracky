@@ -325,7 +325,18 @@ def learn_a_track():
     return "".join(out)
 
 
+def compared():
+    """Two phones side by side, each with its lap on the screen."""
+    out = [_phone(150, 60), _phone(380, 60)]
+    for x, c in ((150, LIME), (380, TEXT)):
+        out += [_p(f"M{x + 22},{150} C{x + 26},{104} {x + 62},{96} {x + 84},{118} C{x + 100},{136} {x + 70},{150} {x + 78},{172} C{x + 82},{196} {x + 30},{200} {x + 22},{150} Z", c, 4),
+                _p(f"M{x + 24},{222} L{x + 86},{222}", c, 5)]
+    out.append(_p("M296,130 L344,130 M330,116 L344,130 L330,144 M344,178 L296,178 M310,164 L296,178 L310,192", MUTED, 5))
+    return "".join(out)
+
+
 ART = {
+    "how-to-choose-a-lap-timer-app": lap_timer,
     "first-track-day": first_track_day,
     "track-day-checklist": checklist,
     "racing-line": racing_line,
@@ -346,7 +357,7 @@ ART = {
     "understeer-oversteer": understeer_oversteer,
     "learn-a-new-track": learn_a_track,
 }
-BY_CATEGORY = {"start": first_track_day, "driving": racing_line, "prep": checklist, "data": telemetry, "tested": equipment}
+BY_CATEGORY = {"start": first_track_day, "driving": racing_line, "prep": checklist, "data": telemetry, "tested": equipment, "compare": compared}
 
 
 def cover_svg(slug, category="start"):

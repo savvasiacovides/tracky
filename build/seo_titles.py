@@ -31,6 +31,7 @@ GUIDES = {
     "phone-lap-timer-mount-heat": "Your phone as a lap timer: mount, heat, battery",
     "track-day-helmets": "Track day helmets: Snell SA2025, FIA 8859, ECE 22.06",
     "understeer-oversteer": "Understeer and oversteer: causes and what to do",
+    "how-to-choose-a-lap-timer-app": "How to choose a lap timer app for track days",
     "learn-a-new-track": "How to learn a new track fast",
 }
 

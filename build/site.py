@@ -19,13 +19,13 @@ import guide, tyres_data, guides_content, guide_art, circuits, seo_titles  # noq
 BUILD_DATE = os.environ.get("TRACKY_BUILD_DATE") or datetime.datetime.now(ZoneInfo("Europe/Nicosia")).date().isoformat()
 CIRCUITS_LIVE = circuits.live(BUILD_DATE)  # circuit guides go live on their own dates, like the guides
 
-VERSION = "20261229a"  # bump to refresh cached CSS and JS
+VERSION = "20261230a"  # bump to refresh cached CSS and JS
 NAV = [("features", "Features", "/#app"), ("guides", "Guides", "/guides/"), ("gear", "Gear", "/gear/"), ("tyres", "Tyres", "/tyres/"), ("support", "Support", "/support/")]
 # The one way to get the app, in the menu of every page (owner, 8 December 2026: "easily accessible").
 JOIN = ("Get Tracky", "/#join")
 FOOT = [
     ("Tracky", [("Features", "/#app"), ("iPhone and Android", "/#phones"), ("Get Tracky", "/#join")]),
-    ("Guides", [("Track day guides", "/guides/")] + ([("Circuit guides", "/circuits/")] if CIRCUITS_LIVE else []) + [("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/"), ("Gear", "/gear/"), ("Tyres", "/tyres/")]),
+    ("Guides", [("Track day guides", "/guides/")] + ([("Circuit guides", "/circuits/")] if CIRCUITS_LIVE else []) + [("Your first track day", "/guides/first-track-day/"), ("Track day checklist", "/guides/track-day-checklist/")] + ([("Lap timer apps compared", "/guides/lap-timer-apps-compared/")] if any(g["slug"] == "lap-timer-apps-compared" and g["publish"] <= BUILD_DATE for g in guides_content.GUIDES if g.get("publish")) else []) + [("Gear", "/gear/"), ("Tyres", "/tyres/")]),
     ("Help", [("Support", "/support/"), ("Press", "/press/"), ("Privacy Policy", "/privacy/"), ("Your account", "/account/"), ("info@trackyapp.eu", "mailto:info@trackyapp.eu")]),
     ("Follow", [("Instagram", "https://www.instagram.com/tracky.app/"), ("Facebook", "https://www.facebook.com/profile.php?id=61597247720996"),
                 ("LinkedIn", "https://www.linkedin.com/company/trackyapp/"), ("YouTube", "https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng")]),
@@ -503,7 +503,7 @@ def guide_article(g):
 {src_html}
 <div class="guide-get">
   <h2>Get Tracky</h2>
-  <p>A free lap timer and telemetry app for track days, on iPhone and Android.</p>
+  <p>The lap timer and telemetry app for track days, free on iPhone and Android.</p>
   {store_badges("guide-" + g['slug'])}
 </div>
 <p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>

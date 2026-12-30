@@ -832,3 +832,19 @@ mark, .hl { background: linear-gradient(transparent 12%, var(--lime) 12%, var(--
 .buy-box .buy-what b { color: var(--text); }
 .buy-box .btn { flex: none; min-height: 40px; padding: 0 16px; font-size: 16px; white-space: nowrap; }
 @media (max-width: 480px) { .buy-box { flex-wrap: wrap; } .buy-box img { width: 56px; } .buy-box .btn { width: 100%; justify-content: center; } }
+
+/* Tracky beside other lap timers: every column in view, and on a phone each question over its answers */
+.prose table.vs { display: table; table-layout: fixed; overflow: visible; }
+.prose table.vs th, .prose table.vs td { min-width: 0; white-space: normal; overflow-wrap: break-word; }
+.prose table.vs td:nth-child(2) { color: var(--text); font-weight: 600; }
+.prose table.vs tr:first-child th:nth-child(2) { color: var(--lime); }
+.prose table.vs.c4 { font-size: 14.5px; }
+@media (max-width: 720px) {
+  .prose table.vs, .prose table.vs tbody { display: block; }
+  .prose table.vs tr:first-child { display: none; }
+  .prose table.vs tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+  .prose table.vs th { grid-column: 1 / -1; padding: 0; border: 0; color: var(--text); font-size: 16px; }
+  .prose table.vs td { padding: 0; border: 0; font-size: 15px; }
+  .prose table.vs td::before { content: attr(data-n); display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+  .prose table.vs td:nth-child(2)::before { color: var(--lime); }
+}

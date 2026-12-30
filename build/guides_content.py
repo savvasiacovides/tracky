@@ -11,12 +11,13 @@ UPDATED = "2026-12-20"
 UPDATED_TEXT = "20 December 2026"
 
 CATEGORIES = [("start", "Start here"), ("driving", "Drive faster"), ("prep", "Car preparation and mods"),
-              ("data", "Lap timing and data"), ("tested", "Equipment we tested")]
+              ("data", "Lap timing and data"), ("compare", "Lap timers compared"), ("tested", "Equipment we tested")]
 CATEGORY_BLURBS = [
     ("start", "New to track days? How the day works, what to bring and the rules on track."),
     ("driving", "Technique that finds time: lines, braking, vision and how to use your laps to learn."),
     ("prep", "What to check, change and pack before the car goes on track, starting with the changes that matter most."),
     ("data", "How lap timers, GPS receivers and car data work, and how to read what they record."),
+    ("compare", "Tracky beside other lap timers, from their makers' own pages, and where each is the better choice."),
     ("tested", "Gear we have used with Tracky ourselves: how we tested it, what we measured, what it does well and where something else is better."),
 ]
 
@@ -291,6 +292,7 @@ dict(
 
 <h2 id="tracky">Tracky as your lap timer</h2>
 <p>Tracky does all of the above, free, on iPhone and Android. It finds the circuit by itself among more than a thousand known circuits, lets you draw your own lines anywhere else, and works with the phone alone or with Bluetooth GPS receivers such as RaceBox. On iPhone, CarPlay shows your gap to your best lap on the car's own screen.</p>
+<p>Choosing between apps? See <a href="/guides/how-to-choose-a-lap-timer-app/">how to choose a lap timer app</a> and <a href="/guides/lap-timer-apps-compared/">lap timer apps compared</a>.</p>
 """,
  faqs=[
   ("How accurate is a phone as a lap timer?", "A phone's GPS usually reports about one position a second, which is fine for lap times and consistency on a first track day but too coarse for comparing small changes sector by sector."),
@@ -352,4 +354,5 @@ dict(
 ]
 
 from guides_library import LIBRARY  # noqa: E402  (dated library articles; each goes live on its publish date)
-GUIDES = GUIDES + LIBRARY
+from guides_compare import COMPARE  # noqa: E402  (Tracky beside other lap timers; rules at its top)
+GUIDES = GUIDES + LIBRARY + COMPARE

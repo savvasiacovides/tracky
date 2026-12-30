@@ -55,6 +55,15 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 
 - [How lap timers work](https://trackyapp.eu/guides/lap-timer/): How a GPS lap timer or lap timer app finds the start line, why phone GPS is less accurate, and what a 10 Hz or 25 Hz GPS receiver changes.
 - [How to read telemetry](https://trackyapp.eu/guides/how-to-read-telemetry/): A simple way to read car telemetry after a track day: speed traces, braking points, minimum corner speed and the time gained or lost against your best lap.
+- [How to choose a lap timer app](https://trackyapp.eu/guides/how-to-choose-a-lap-timer-app/): Eight things to check before you trust a lap timer app on a track day: circuits, GPS receivers, the live screen, analysis, video, car data, cost and your files.
+
+## Lap timers compared
+
+- [Lap timer apps for track days, compared](https://trackyapp.eu/guides/lap-timer-apps-compared/): Tracky, RaceChrono Pro, Harry's LapTimer and TrackAddict side by side: cost, circuits, GPS, OBD, video, coaching and CarPlay, from each maker's own page.
+- [Tracky and RaceChrono compared](https://trackyapp.eu/guides/tracky-vs-racechrono/): Tracky or RaceChrono Pro? Cost, circuits, GPS receivers, analysis, coaching, CarPlay, video and file export compared, and how to open RaceChrono sessions in Tracky.
+- [Tracky and Harry's LapTimer compared](https://trackyapp.eu/guides/tracky-vs-harrys-laptimer/): Tracky or Harry's LapTimer? Editions and cost, circuits, video, CarPlay, Apple Watch, coaching and online features compared, from each maker's own page.
+- [Tracky and TrackAddict compared](https://trackyapp.eu/guides/tracky-vs-trackaddict/): Tracky or TrackAddict? What the free edition limits, circuits, video, coaching, CarPlay, drag racing and engine codes compared, from each maker's own page.
+- [Tracky and the Garmin Catalyst 2 compared](https://trackyapp.eu/guides/tracky-vs-garmin-catalyst/): A free app on your phone or a dedicated device? Tracky and the Garmin Catalyst 2 compared on coaching, optimal lap, GPS, video, car data and cost.
 
 ## Equipment we tested
 
