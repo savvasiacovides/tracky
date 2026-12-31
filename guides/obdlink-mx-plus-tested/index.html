@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security (owner, 8 Dec 2026): only the site's own scripts and Cloudflare's visitor statistics may run; the page talks only to Tracky's own servers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://xswidfhggjivmahccxef.supabase.co https://tracky-media.plain-rain-f6db.workers.dev https://cloudflareinsights.com; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>OBDLink® MX+™ tested: how fast car data comes in | Tracky</title>
+<meta name="description" content="Our test of the OBDLink® MX+™ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.">
+<meta property="og:title" content="OBDLink® MX+™ tested: how fast car data comes in | Tracky">
+<meta property="og:description" content="Our test of the OBDLink® MX+™ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.">
+<meta property="og:url" content="https://trackyapp.eu/guides/obdlink-mx-plus-tested/">
+<meta property="og:image" content="https://trackyapp.eu/assets/share-1024x500.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tracky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://trackyapp.eu/guides/obdlink-mx-plus-tested/">
+<meta name="theme-color" content="#e4e6e1">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/screens.css?v=20261230a"><link rel="stylesheet" href="/assets/css/site.css?v=20261230a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://trackyapp.eu/guides/obdlink-mx-plus-tested/#article","headline":"OBDLink® MX+™ tested on track day data: how fast car data really comes in","description":"Our test of the OBDLink® MX+™ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","articleSection":"Equipment we tested","author":{"@id":"https://trackyapp.eu/#org"},"publisher":{"@id":"https://trackyapp.eu/#org"},"mainEntityOfPage":"https://trackyapp.eu/guides/obdlink-mx-plus-tested/","image":"https://trackyapp.eu/assets/share-1024x500.png","keywords":"obdlink mx+, obdlink mx+ review, obd2 data logger, obd reader for track days, obd2 lap timer, car data logger"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast is the OBDLink MX+?","acceptedAnswer":{"@type":"Answer","text":"In our tests it answered about 50 to 56 requests a second, giving revs, speed and pedal position about 23 times a second each."}},{"@type":"Question","name":"Does the OBDLink MX+ work with iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is approved by Apple's accessory programme, and Tracky supports it on iPhone and Android."}},{"@type":"Question","name":"Can an OBD reader record brake pressure?","acceptedAnswer":{"@type":"Answer","text":"Not on standard OBD. Brake pressure and steering angle are not part of the standard values cars report."}},{"@type":"Question","name":"Is OBD speed accurate?","acceptedAnswer":{"@type":"Answer","text":"It came in whole km/h, about 1 % higher than GPS and slightly behind it in our test. Use GPS speed for analysis."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tracky","item":"https://trackyapp.eu/"},{"@type":"ListItem","position":2,"name":"Track day guides","item":"https://trackyapp.eu/guides/"},{"@type":"ListItem","position":3,"name":"Equipment we tested","item":"https://trackyapp.eu/guides/#tested"},{"@type":"ListItem","position":4,"name":"OBDLink® MX+™ tested","item":"https://trackyapp.eu/guides/obdlink-mx-plus-tested/"}]},{"@type":"Organization","@id":"https://trackyapp.eu/#org","name":"Altivox Operations OÜ","brand":{"@type":"Brand","name":"Tracky"},"url":"https://trackyapp.eu/","logo":"https://trackyapp.eu/assets/icon-512.png","email":"support@trackyapp.eu","address":{"@type":"PostalAddress","streetAddress":"Ahtri tn 12","postalCode":"15551","addressLocality":"Tallinn","addressCountry":"EE"},"sameAs":["https://www.instagram.com/tracky.app/","https://www.facebook.com/profile.php?id=61597247720996","https://www.linkedin.com/company/trackyapp/","https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng","https://apps.apple.com/app/id6834075653","https://play.google.com/store/apps/details?id=eu.trackyapp.tracky"]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e4aba04328e44c40b4e5ca9dd2594708"}'></script>
+</head>
+<body class="light page-guides">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+  <nav class="mainnav" id="site-menu" aria-label="Main"><ul><li><a href="/#app">Features</a></li><li><a href="/guides/" aria-current="page">Guides</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li><li><a href="/support/">Support</a></li><li class="nav-join"><a class="nav-cta" href="/#join">Get Tracky</a></li></ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <a class="acct out" href="/account/" data-acct><span class="face" aria-hidden="true"></span><span class="who">Account</span></a>
+</div></header>
+<main id="main">
+<div class="wrap page-head guide-page-head">
+  <p class="crumbs"><a href="/guides/">Track day guides</a> › <a href="/guides/#tested">Equipment we tested</a></p>
+  <h1>OBDLink® MX+™ tested</h1><p class="lede">An OBD reader plugs into your car&#x27;s diagnostic port and passes on what the car&#x27;s computers report: revs, throttle, speed, temperatures. We recorded the OBDLink® MX+™ with Tracky on several drives and measured how fresh each value really is.</p>
+  <p class="updated">Published 31 December 2026. By the Tracky team.</p>
+</div>
+<div class="wrap prose-grid"><aside aria-label="On this page"><ul><li><a href="#verdict">Verdict</a></li><li><a href="#how">How we tested</a></li><li><a href="#results">What we measured</a></li><li><a href="#means">What this means for you</a></li><li><a href="#good">What it does well</a></li><li><a href="#watch">What to watch</a></li><li><a href="#alternatives">Where something else is better</a></li><li><a href="#faq">Questions</a></li></ul></aside><article class="prose">
+<p class="disclose">We bought the OBDLink MX+ used in this test ourselves. Veepeak sent us an OBDCheck BLE+ free of charge for testing. Some shop links on our Gear page earn Tracky a commission. No maker paid for this test or saw it before it was published.</p>
+
+
+<h2 id="verdict">Verdict</h2>
+<p>The MX+ answered about 50 questions a second on our test car, fast enough that the car, not the reader, was the limit for revs and pedal position. It is the reader we use ourselves and it works with Tracky on iPhone and Android. Know its limits: OBD speed comes in whole km/h and slightly behind GPS, and no OBD reader gives you brake pressure or steering angle on standard OBD.</p>
+
+<h2 id="how">How we tested</h2>
+<p>Firmware 2.0.0, plugged into the port of our test car (a modern sports car with a dual-clutch gearbox), with Tracky on iPhone and a 25 Hz GPS receiver connected at the same time. We measured a mountain drive, a test-track session and a session at Achna Speedway from Tracky's device records (<a href="/guides/how-we-test-equipment/">how we test</a>).</p>
+
+<h2 id="results">What we measured</h2>
+<ul>
+<li><strong>About 50 to 56 answers a second</strong> from the car's engine computers, usually 16 to 17 ms apart.</li>
+<li>Revs, speed and pedal position <strong>about 23 times a second each</strong> at Achna, throttle and torque about 21 times; the longest pause in engine data in that session was 0.3 s.</li>
+<li><strong>How often values changed</strong>: throttle and torque changed at almost every reading, so the reader set their pace. Revs changed only 7 to 11 times a second and pedal position 6 to 8 times, however often we asked: that is the car's own update rate.</li>
+<li><strong>OBD speed</strong> comes in whole km/h, read 1.2 % higher than GPS speed and arrived about 0.16 s later. Tracky keeps GPS speed and OBD speed as separate channels for exactly this reason.</li>
+<li>Slow values such as coolant and oil temperature are read about once every two seconds, which is plenty: they change slowly.</li>
+</ul>
+
+<h2 id="means">What this means for you</h2>
+<p>For a track day, around 20 readings a second of throttle, revs and speed is enough to see where you lift, how early you get back on the power and which gear you use in each corner. You will not get the hundreds of readings a second of a professional data system; for that you need a logger wired into the car's network.</p>
+
+<h2 id="good">What it does well</h2>
+<ul>
+<li>Fast enough that the car is the limit for revs and pedal.</li>
+<li>Works on iPhone (it is approved by Apple for its accessory programme) and on Android.</li>
+</ul>
+
+<h2 id="watch">What to watch</h2>
+<ul>
+<li><strong>One question at a time.</strong> Every OBD reader asks for one value at a time, so asking for more values means each comes less often.</li>
+<li><strong>It can get stuck.</strong> Once, after the app was closed and reopened, the reader stopped answering until we unplugged it and plugged it back in.</li>
+<li><strong>Not every car reports every value</strong> over standard OBD, and brake pressure and steering angle are not part of it.</li>
+</ul>
+
+<h2 id="alternatives">Where something else is better</h2>
+<ul>
+<li><strong>Bluetooth LE readers</strong> such as the Veepeak OBDCheck BLE+ connect to an iPhone without Apple's accessory programme and usually cost less. Our side-by-side speed test of these readers is next; we will add the numbers here.</li>
+<li><strong>A wired data logger</strong> reading the car's network directly gives far higher rates and more channels. It is the right tool for racing; it costs much more and needs fitting.</li>
+</ul>
+<p class="tm">OBDLink® is a registered trademark of OBD Solutions, LLC.</p>
+
+
+<h2 id="faq">Questions</h2>
+<details><summary>How fast is the OBDLink MX+?</summary><p>In our tests it answered about 50 to 56 requests a second, giving revs, speed and pedal position about 23 times a second each.</p></details><details><summary>Does the OBDLink MX+ work with iPhone?</summary><p>Yes. It is approved by Apple&#x27;s accessory programme, and Tracky supports it on iPhone and Android.</p></details><details><summary>Can an OBD reader record brake pressure?</summary><p>Not on standard OBD. Brake pressure and steering angle are not part of the standard values cars report.</p></details><details><summary>Is OBD speed accurate?</summary><p>It came in whole km/h, about 1 % higher than GPS and slightly behind it in our test. Use GPS speed for analysis.</p></details>
+
+<div class="guide-get">
+  <h2>Get Tracky</h2>
+  <p>The lap timer and telemetry app for track days, free on iPhone and Android.</p>
+  <div class="cta store-cta"><a class="apple-badge" href="https://apps.apple.com/app/id6834075653" rel="noopener" data-store="ios" data-where="guide-obdlink-mx-plus-tested"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a><a class="play-badge" href="https://play.google.com/store/apps/details?id=eu.trackyapp.tracky&amp;referrer=utm_source%3Dtrackyapp.eu%26utm_medium%3Dguide-obdlink-mx-plus-tested" rel="noopener" data-store="android" data-where="guide-obdlink-mx-plus-tested"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250"></a></div>
+</div>
+<p class="safety">Track driving has risks. The organiser's and the circuit's own rules always come first, and they can differ from what is written here.</p>
+<h2 id="more" class="more-h">More guides</h2>
+<ul class="gcards compact"><li class="gcard compact"><a href="/guides/how-we-test-equipment/"><span class="gcard-cover"><img src="/assets/guides/how-we-test-equipment.svg" alt="How we test track day equipment: GPS receivers, OBD readers and cameras drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Equipment we tested</span><span><time datetime="2026-12-23">23 Dec 2026</time> · 2 min read</span></span><h3 class="gcard-title">How we test equipment</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/how-to-read-telemetry/"><span class="gcard-cover"><img src="/assets/guides/how-to-read-telemetry.svg" alt="How to read telemetry: speed traces, braking points and time gained drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 3 min read</span></span><h3 class="gcard-title">How to read telemetry</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/racebox-mini-tested/"><span class="gcard-cover"><img src="/assets/guides/racebox-mini-tested.svg" alt="RaceBox Mini tested: 25 Hz GPS on track and road with Tracky drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Equipment we tested</span><span><time datetime="2026-12-23">23 Dec 2026</time> · 4 min read</span></span><h3 class="gcard-title">RaceBox Mini tested</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li class="gcard compact"><a href="/guides/lap-timer/"><span class="gcard-cover"><img src="/assets/guides/lap-timer.svg" alt="Lap timer apps and GPS lap timers: how they work and how accurate they are drawing" aria-hidden="true" width="640" height="320" loading="lazy" decoding="async"></span><span class="gcard-body"><span class="gcard-meta"><span class="gcard-cat">Lap timing and data</span><span><time datetime="2026-12-20">20 Dec 2026</time> · 2 min read</span></span><h3 class="gcard-title">How lap timers work</h3><span class="gcard-go">Read the guide <svg class="go-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li></ul>
+</article></div>
+</main>
+<footer class="foot"><div class="kerb" aria-hidden="true"></div><div class="wrap">
+  <div class="grid">
+    <div><a class="mark" href="/"><img src="/assets/icon-96.png" alt="Tracky logo" aria-hidden="true" width="32" height="32"><span>Tracky</span></a>
+      <p>Telemetry, redefined. Free on the App Store and Google Play.</p></div>
+    <div><h2>Tracky</h2><ul><li><a href="/#app">Features</a></li><li><a href="/#phones">iPhone and Android</a></li><li><a href="/#join">Get Tracky</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/guides/">Track day guides</a></li><li><a href="/circuits/">Circuit guides</a></li><li><a href="/guides/first-track-day/">Your first track day</a></li><li><a href="/guides/track-day-checklist/">Track day checklist</a></li><li><a href="/guides/lap-timer-apps-compared/">Lap timer apps compared</a></li><li><a href="/gear/">Gear</a></li><li><a href="/tyres/">Tyres</a></li></ul></div><div><h2>Help</h2><ul><li><a href="/support/">Support</a></li><li><a href="/press/">Press</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/account/">Your account</a></li><li><a href="mailto:info@trackyapp.eu">info@trackyapp.eu</a></li></ul></div><div><h2>Follow</h2><ul><li><a href="https://www.instagram.com/tracky.app/">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61597247720996">Facebook</a></li><li><a href="https://www.linkedin.com/company/trackyapp/">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCxij3Il_BeavOAIGYd-eVng">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Altivox Operations OÜ, Ahtri tn 12, 15551 Tallinn, Estonia</span><span>Registry code 17520583</span></div>
+</div></footer>
+<script src="/assets/site.js?v=20261230a" defer></script>
+</body>
+</html>

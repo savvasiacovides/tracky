@@ -69,6 +69,7 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 
 - [How we test equipment](https://trackyapp.eu/guides/how-we-test-equipment/): Our method for testing lap timers, GPS receivers, OBD readers and cameras with Tracky: what we record, what we measure and what we disclose.
 - [RaceBox Mini tested](https://trackyapp.eu/guides/racebox-mini-tested/): Our test of the RaceBox Mini 25 Hz GPS receiver with Tracky: update rate, satellites, gaps, accuracy estimate, what it does well and where others are better.
+- [OBDLink® MX+™ tested](https://trackyapp.eu/guides/obdlink-mx-plus-tested/): Our test of the OBDLink® MX+™ OBD reader with Tracky: answers per second, how fresh revs, throttle and speed really are, what it does well and its limits.
 
 ## Circuit guides
 
@@ -77,6 +78,7 @@ The same shared core times laps, reads the devices, analyses corners and draws t
 - [Brands Hatch](https://trackyapp.eu/circuits/brands-hatch/): Brands Hatch track days: the Indy and Grand Prix layouts and their lengths, how car track days work there, and how to time your laps with Tracky.
 - [WeatherTech Raceway Laguna Seca](https://trackyapp.eu/circuits/laguna-seca/): Laguna Seca track days: the 2.238-mile course and the Corkscrew, how HPDE days work there, sound limits by day, and how to time your laps with Tracky.
 - [Silverstone Circuit](https://trackyapp.eu/circuits/silverstone/): Silverstone track days: the Grand Prix, National and International layouts, the 102 dB drive-by limit, how the day runs and how to time laps with Tracky.
+- [Phillip Island Grand Prix Circuit](https://trackyapp.eu/circuits/phillip-island/): Phillip Island Circuit drive days: the 4.445 km circuit, who runs track days there, its published noise classes, and how to time your laps with Tracky.
 
 ## Gear
 
