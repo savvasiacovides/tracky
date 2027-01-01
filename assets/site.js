@@ -43,12 +43,6 @@
   window.trackyChip();
 })();
 
-// RaceBox's offer for Tracky drivers: 20 % off to the end of 2026, 15 % from 1 January 2027 (ticket 573713).
-(function () {
-  if (Date.now() < Date.UTC(2027, 0, 1)) return;
-  document.querySelectorAll("[data-deal]").forEach(function (el) { el.textContent = "15 % off"; });
-})();
-
 // Where visitors come from, where they go and whether they go on to a store (owner, 20 and 24 December 2026).
 // One row per page view, per App Store or Google Play tap, per other link out, and one when a page is left
 // (seconds in view, how far down), in Tracky's own database: the link's tags, the badge's place on the page,
